@@ -72,6 +72,7 @@ export interface Equipment {
   id: string;
   name: string;
   type: 'weapon' | 'armor' | 'shield';
+  equipped?: boolean;
   damage?: number;
   dr?: number;
   baseDr?: number;
@@ -135,12 +136,33 @@ export interface PortraitTint {
   brightness: number;
 }
 
+export interface PortraitPaletteOptions {
+  presetId?: string;
+  matchHairToSkin?: boolean;
+  syncBrowsAndBeardToHair?: boolean;
+  groupColors?: Partial<Record<'skin' | 'hair' | 'eyes' | 'warpaint' | 'gear' | 'cloak', string>>;
+  hairAccentHex?: string;
+  seamBlend?: number;
+  paletteSmoothing?: number;
+  harmonizeHex?: string;
+}
+
 export interface PortraitSlotOffset {
   dx: number;
   dy: number;
 }
 
-export type PortraitBackdropStyle = 'rune' | 'crimson' | 'void' | 'gold' | 'emerald';
+export type PortraitBackdropStyle =
+  | 'rune'
+  | 'crimson'
+  | 'void'
+  | 'gold'
+  | 'emerald'
+  | 'aurora'
+  | 'autumn'
+  | 'frost'
+  | 'ash'
+  | 'midnight';
 
 export type PortraitBodyType =
   | 'lean'
@@ -171,22 +193,12 @@ export type PortraitRenderAge =
   | 'elder';
 
 export interface PortraitRenderOptions {
-  usePreRenderOnly: boolean;
   bodyType: PortraitBodyType;
   customBodyNote?: string;
   expression: PortraitRenderExpression;
   customExpressionNote?: string;
   age: PortraitRenderAge;
   customAgeNote?: string;
-}
-
-export interface PortraitRenderHistoryItem {
-  id: string;
-  createdAt: string;
-  bodyType: PortraitBodyType;
-  expression: PortraitRenderExpression;
-  age: PortraitRenderAge;
-  promptSummary: string;
 }
 
 export interface PortraitConfig {
@@ -204,9 +216,13 @@ export interface PortraitConfig {
   };
   unlockAllRaces?: boolean;
   backdropStyle?: PortraitBackdropStyle;
+  earLayerOrder?: "over" | "under";
+  weaponTint?: PortraitTint;
+  offhandWeaponUrl?: string | null;
+  offhandWeaponTint?: PortraitTint;
+  autoSyncEquipment?: boolean;
   renderOptions?: PortraitRenderOptions;
-  renderedPortraitId?: string;
-  renderHistory?: PortraitRenderHistoryItem[];
+  paletteOptions?: PortraitPaletteOptions;
 }
 
 export interface Character {
@@ -249,4 +265,4 @@ export interface Character {
   customAbilities?: CustomAbility[];
 }
 
-export type CharacterTier = 'Novice' | 'Apprentice' | 'Adept' | 'Expert' | 'Master' | 'Legendary';
+export type CharacterTier = 'Novice' | 'Apprentice' | 'Adept' | 'Expert' | 'Master' | 'Mythic';

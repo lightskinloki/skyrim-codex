@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Kit } from "@/types/character";
+import { STANDARD_ADVENTURERS_PACK } from "@/data/kits";
 import { Sword, Shield, Coins, Backpack } from "lucide-react";
 import { kitArtPath } from "@/characters/creatorArt";
 import { CreatorPlate } from "./CreatorPlate";
@@ -104,6 +105,13 @@ export function KitSelection({ kits, selectedKit, onKitSelect }: KitSelectionPro
             </CardContent>
           </Card>
         ))}
+      </div>
+
+      <div className="mx-auto max-w-3xl rounded-md border border-border/60 bg-muted/20 px-4 py-2.5 text-center text-xs text-muted-foreground">
+        <span className="font-semibold text-foreground">Standard Adventurer&apos;s Pack (Included with every character): </span>
+        {STANDARD_ADVENTURERS_PACK.map((item) =>
+          item.quantity > 1 ? `${item.name} ×${item.quantity}` : item.name
+        ).join(" · ")}
       </div>
 
       {hasHouseKits && (

@@ -1,113 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PortraitConfig, PortraitTint } from "@/types/character";
+import { PortraitConfig } from "@/types/character";
 import {
-  BACKDROP_OPTIONS,
   PortraitCatalog,
   buildUrlAnchorMap,
-  computeAutoAlignmentOffset,
-  getEffectiveTintGroup,
+  getBodyBuildModifier,
+  getRaceStatureRig,
   loadPortraitCatalog,
 } from "@/lib/portraitCatalog";
-
-const imageCache = new Map<string, Promise<HTMLImageElement | null>>();
-
-function loadImage(url: string): Promise<HTMLImageElement | null> {
-  const existing = imageCache.get(url);
-  if (existing) return existing;
-
-  const promise = new Promise<HTMLImageElement | null>((resolve) => {
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => resolve(img);
-    img.onerror = () => resolve(null);
-    img.src = url;
-  });
-  imageCache.set(url, promise);
-  return promise;
-}
-
-function buildFilterString(tint?: PortraitTint): string {
-  if (!tint) return "none";
-  const { hueRotate, saturate, brightness } = tint;
-  if (hueRotate === 0 && saturate === 100 && brightness === 100) return "none";
-  return `hue-rotate(${hueRotate}deg) saturate(${saturate}%) brightness(${brightness}%)`;
-}
-
-export async function renderCleanPreRenderDataUrl(
-  portrait: PortraitConfig,
-  catalog: PortraitCatalog,
-  options: { includeFrame?: boolean } = {}
-): Promise<string> {
-  const { includeFrame = false } = options;
-  const urlAnchorMap = buildUrlAnchorMap(catalog);
-  const targetChar = catalog.characters.find((c) => c.id === portrait.baseCharacterId);
-
-  const drawTasks: Array<{
-    url: string;
-    filter: string;
-    dx: number;
-    dy: number;
-  }> = [];
-
-  for (const slotKey of catalog.layerOrder) {
-    if (slotKey === "01_background.png") {
-      const bgUrl = targetChar?.baseLayers[slotKey] || "/character-layers/shared/01_background.png";
-      const bgStyle = BACKDROP_OPTIONS.find((b) => b.id === (portrait.backdropStyle || "rune"));
-      drawTasks.push({ url: bgUrl, filter: bgStyle?.tintFilter || "none", dx: 0, dy: 0 });
-      continue;
-    }
-
-    if (slotKey === "17_frame.png") {
-      if (!includeFrame) continue;
-      const frameUrl = targetChar?.baseLayers[slotKey] || "/character-layers/shared/17_frame.png";
-      drawTasks.push({ url: frameUrl, filter: "none", dx: 0, dy: 0 });
-      continue;
-    }
-
-    const rawUrl = portrait.slots?.[slotKey];
-    if (!rawUrl) continue;
-
-    const meta = catalog.slots[slotKey];
-    const sourceEntry = urlAnchorMap[rawUrl];
-    const sourceChar = sourceEntry?.char;
-    const rawLabel = sourceEntry?.labels?.[slotKey];
-    const tintGroup = getEffectiveTintGroup(slotKey, rawLabel, meta?.tintGroup || "none");
-    const tint = tintGroup !== "none" ? portrait.tints?.[tintGroup] : undefined;
-    const autoOffset = computeAutoAlignmentOffset(targetChar, sourceChar, meta);
-    const userOffset = portrait.slotOffsets?.[slotKey];
-
-    drawTasks.push({
-      url: rawUrl,
-      filter: buildFilterString(tint),
-      dx: autoOffset.dx + (userOffset?.dx || 0),
-      dy: autoOffset.dy + (userOffset?.dy || 0),
-    });
-  }
-
-  const images = await Promise.all(drawTasks.map((t) => loadImage(t.url)));
-  const { width, height } = catalog.canvas;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas 2D context unavailable");
-
-  ctx.clearRect(0, 0, width, height);
-  ctx.imageSmoothingEnabled = false;
-  images.forEach((img, idx) => {
-    if (!img) return;
-    const task = drawTasks[idx];
-    ctx.save();
-    ctx.filter = task.filter;
-    ctx.drawImage(img, Math.round(task.dx), Math.round(task.dy), width, height);
-    ctx.restore();
-  });
-
-  return canvas.toDataURL("image/png");
-}
+import {
+  FPS_15_STEP_MS,
+  buildDrawTasks,
+  drawPortraitFrame,
+  getLoadedImageSync,
+  loadImage,
+  prepareDrawTaskSources,
+} from "@/lib/portraitRenderer";
 
 interface CharacterPortraitCanvasProps {
   portrait?: PortraitConfig;
+  bodyBuild?: string;
+  animated?: boolean;
   fallbackRaceImage?: string;
   fallbackAlt?: string;
   className?: string;
@@ -116,6 +28,8 @@ interface CharacterPortraitCanvasProps {
 
 export function CharacterPortraitCanvas({
   portrait,
+  bodyBuild,
+  animated = true,
   fallbackRaceImage,
   fallbackAlt = "Character portrait",
   className = "",
@@ -140,6 +54,7 @@ export function CharacterPortraitCanvas({
   }, []);
 
   const urlAnchorMap = useMemo(() => (catalog ? buildUrlAnchorMap(catalog) : {}), [catalog]);
+  const resolvedBuild = bodyBuild || portrait?.renderOptions?.bodyType || "athletic";
 
   useEffect(() => {
     onCanvasElement?.(canvasRef.current);
@@ -148,64 +63,14 @@ export function CharacterPortraitCanvas({
   useEffect(() => {
     if (!portrait || !catalog || !canvasRef.current) return;
     let cancelled = false;
+    let rafId: number | null = null;
 
     const targetChar = catalog.characters.find((c) => c.id === portrait.baseCharacterId);
-    const drawTasks: Array<{
-      slotKey: string;
-      url: string;
-      filter: string;
-      dx: number;
-      dy: number;
-    }> = [];
+    const drawTasks = buildDrawTasks(portrait, catalog, urlAnchorMap, targetChar, true);
+    const raceRig = getRaceStatureRig(targetChar?.raceId || portrait.baseCharacterId);
+    const buildMod = getBodyBuildModifier(resolvedBuild);
 
-    for (const slotKey of catalog.layerOrder) {
-      if (slotKey === "01_background.png") {
-        const bgUrl = targetChar?.baseLayers[slotKey] || "/character-layers/shared/01_background.png";
-        const bgStyle = BACKDROP_OPTIONS.find((b) => b.id === (portrait.backdropStyle || "rune"));
-        drawTasks.push({
-          slotKey,
-          url: bgUrl,
-          filter: bgStyle?.tintFilter || "none",
-          dx: 0,
-          dy: 0,
-        });
-        continue;
-      }
-
-      if (slotKey === "17_frame.png") {
-        const frameUrl = targetChar?.baseLayers[slotKey] || "/character-layers/shared/17_frame.png";
-        drawTasks.push({
-          slotKey,
-          url: frameUrl,
-          filter: "none",
-          dx: 0,
-          dy: 0,
-        });
-        continue;
-      }
-
-      const rawUrl = portrait.slots?.[slotKey];
-      if (!rawUrl) continue;
-
-      const meta = catalog.slots[slotKey];
-      const sourceEntry = urlAnchorMap[rawUrl];
-      const sourceChar = sourceEntry?.char;
-      const rawLabel = sourceEntry?.labels?.[slotKey];
-      const tintGroup = getEffectiveTintGroup(slotKey, rawLabel, meta?.tintGroup || "none");
-      const tint = tintGroup !== "none" ? portrait.tints?.[tintGroup] : undefined;
-      const autoOffset = computeAutoAlignmentOffset(targetChar, sourceChar, meta);
-      const userOffset = portrait.slotOffsets?.[slotKey];
-
-      drawTasks.push({
-        slotKey,
-        url: rawUrl,
-        filter: buildFilterString(tint),
-        dx: autoOffset.dx + (userOffset?.dx || 0),
-        dy: autoOffset.dy + (userOffset?.dy || 0),
-      });
-    }
-
-    Promise.all(drawTasks.map((t) => loadImage(t.url))).then((images) => {
+    const paintAndAnimate = (rawImages: Array<HTMLImageElement | null>) => {
       if (cancelled || !canvasRef.current) return;
       const canvas = canvasRef.current;
       const ctx = canvas.getContext("2d");
@@ -217,25 +82,58 @@ export function CharacterPortraitCanvas({
         canvas.height = height;
       }
 
-      ctx.clearRect(0, 0, width, height);
-      ctx.imageSmoothingEnabled = false;
+      const { preparedTasks, preparedImages } = prepareDrawTaskSources(
+        drawTasks,
+        rawImages,
+        portrait,
+        targetChar
+      );
 
-      images.forEach((img, idx) => {
-        if (!img) return;
-        const task = drawTasks[idx];
-        ctx.save();
-        ctx.filter = task.filter;
-        ctx.drawImage(img, Math.round(task.dx), Math.round(task.dy), width, height);
-        ctx.restore();
-      });
-
+      drawPortraitFrame(ctx, width, height, preparedTasks, preparedImages, raceRig, buildMod, targetChar, 0, animated);
       setRenderedOk(true);
-    });
+
+      if (!animated) return;
+
+      let startTime = performance.now();
+      let lastDrawnFrame = 0;
+
+      const tick = (now: number) => {
+        if (cancelled || !canvasRef.current) return;
+        const nextFrame = Math.floor((now - startTime) / FPS_15_STEP_MS);
+        if (nextFrame > lastDrawnFrame) {
+          lastDrawnFrame = nextFrame;
+          drawPortraitFrame(
+            ctx,
+            width,
+            height,
+            preparedTasks,
+            preparedImages,
+            raceRig,
+            buildMod,
+            targetChar,
+            nextFrame,
+            true
+          );
+        }
+        rafId = window.requestAnimationFrame(tick);
+      };
+
+      startTime = performance.now();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const syncImages = drawTasks.map((t) => getLoadedImageSync(t.url));
+    if (syncImages.every(Boolean)) {
+      paintAndAnimate(syncImages);
+    } else {
+      Promise.all(drawTasks.map((t) => loadImage(t.url))).then(paintAndAnimate);
+    }
 
     return () => {
       cancelled = true;
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [portrait, catalog, urlAnchorMap]);
+  }, [portrait, resolvedBuild, animated, catalog, urlAnchorMap]);
 
   if (!portrait) {
     if (fallbackRaceImage) {

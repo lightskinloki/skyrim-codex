@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Character } from "@/types/character";
 import { Sparkles } from "lucide-react";
 import { CharacterPortraitCanvas } from "./CharacterPortraitCanvas";
-import { useStoredPortrait } from "@/lib/portraitStorage";
 
 interface CharacterCardProps {
   character: Character;
@@ -11,29 +10,17 @@ interface CharacterCardProps {
 }
 
 export function CharacterCard({ character, onEditAppearance }: CharacterCardProps) {
-  const renderedDataUrl = useStoredPortrait(
-    character.portrait?.renderedPortraitId,
-    Boolean(character.portrait?.renderOptions?.usePreRenderOnly)
-  );
-
   return (
     <Card className="p-6 bg-gradient-stone border border-muted hover:shadow-gold transition-smooth">
       <div className="space-y-4">
         <div className="relative mx-auto w-52 aspect-[764/1024] rounded-lg overflow-hidden border border-primary/40 shadow-lg bg-[#0c1d24]">
-          {renderedDataUrl ? (
-            <img
-              src={renderedDataUrl}
-              alt={character.name}
-              className="w-full h-full object-cover object-top"
-            />
-          ) : (
-            <CharacterPortraitCanvas
-              portrait={character.portrait}
-              fallbackRaceImage={character.race.image}
-              fallbackAlt={character.name}
-              className="w-full h-full"
-            />
-          )}
+          <CharacterPortraitCanvas
+            portrait={character.portrait}
+            bodyBuild={character.portrait?.renderOptions?.bodyType}
+            fallbackRaceImage={character.race.image}
+            fallbackAlt={character.name}
+            className="w-full h-full"
+          />
           {onEditAppearance && (
             <Button
               size="sm"

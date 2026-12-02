@@ -1,4 +1,6 @@
 import { Character } from "@/types/character";
+import { migratePortraitConfig } from "@/lib/canonicalGear";
+import { getCharacterTier as getCharacterTierFromCalcs } from "@/utils/characterCalculations";
 
 const STORAGE_KEYS = {
   CHARACTER_LIBRARY: 'skyrimTTRPG_characterLibrary',
@@ -18,7 +20,12 @@ export const characterStorage = {
   getAllCharacters(): Character[] {
     try {
       const stored = localStorage.getItem(STORAGE_KEYS.CHARACTER_LIBRARY);
-      return stored ? JSON.parse(stored) : [];
+      const parsed: Character[] = stored ? JSON.parse(stored) : [];
+      return parsed.map((char) =>
+        char.portrait
+          ? { ...char, portrait: migratePortraitConfig(char.portrait, char.equipment) }
+          : char
+      );
     } catch (error) {
       console.error('Error loading characters:', error);
       return [];
@@ -74,7 +81,7 @@ export const characterStorage = {
       name: char.name,
       race: char.race.name,
       standingStone: char.standingStone.name,
-      level: this.getCharacterTier(char.ap)
+      level: this.getCharacterTier(char.totalAp ?? char.ap)
     }));
   },
 
@@ -98,13 +105,8 @@ export const characterStorage = {
     return this.getAllCharacters().length > 0;
   },
 
-  // Helper to get character tier
+  // Helper to get character tier (unified with Player's Guide AP thresholds)
   getCharacterTier(ap: number): string {
-    if (ap >= 120) return 'Legendary';
-    if (ap >= 90) return 'Master';
-    if (ap >= 60) return 'Expert';
-    if (ap >= 30) return 'Adept';
-    if (ap >= 10) return 'Apprentice';
-    return 'Novice';
+    return getCharacterTierFromCalcs(ap);
   }
 };

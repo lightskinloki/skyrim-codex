@@ -48,14 +48,7 @@ export function AppearanceStudioModal({
           onChange={setDraft}
           allowSkeletonSwitch={true}
           compactHeader={true}
-          sheetContext={{
-            name: character.name,
-            race: character.race,
-            standingStone: character.standingStone,
-            skills: character.skills,
-            equipment: character.equipment,
-            customAbilities: character.customAbilities,
-          }}
+          characterEquipment={character.equipment}
         />
 
         <div className="flex justify-end gap-2 pt-3 border-t border-border">

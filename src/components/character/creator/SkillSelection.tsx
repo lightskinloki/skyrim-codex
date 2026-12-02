@@ -17,7 +17,7 @@ interface SkillSelectionProps {
 
 const TYPE_NOTE: Record<string, string> = {
   Combat: "How you end a fight.",
-  Armor: "How you survive the ones you did not start.",
+  Armor: "How you survive a fight.",
   Magic: "What you can do that steel cannot.",
   Utility: "What gets you in, out, and paid.",
 };

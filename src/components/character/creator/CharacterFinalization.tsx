@@ -2,15 +2,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { PortraitConfig } from "@/types/character";
-import { CharacterSheetRenderContext } from "@/lib/renderSpecCompiler";
-import { FinalRenderPanel } from "../FinalRenderPanel";
+import { CharacterPortraitCanvas } from "../CharacterPortraitCanvas";
 
 interface CharacterFinalizationProps {
   characterName: string;
   onNameChange: (name: string) => void;
   portrait?: PortraitConfig;
-  onPortraitChange?: (next: PortraitConfig) => void;
-  sheetContext?: CharacterSheetRenderContext;
   fallbackRaceImage?: string;
 }
 
@@ -18,20 +15,30 @@ export function CharacterFinalization({
   characterName,
   onNameChange,
   portrait,
-  onPortraitChange,
-  sheetContext,
   fallbackRaceImage,
 }: CharacterFinalizationProps) {
   return (
     <div className="space-y-6">
       <div className="text-center">
         <h3 className="text-xl font-cinzel text-foreground mb-1">
-          Finalize &amp; Render Your Legend
+          Finalize Your Legend
         </h3>
         <p className="text-sm text-muted-foreground">
-          Name your character and run the final render pass using your Race, Standing Stone, Skills, Starting Kit, and Stage 1 blueprint.
+          Name your character and review your assembled self-contained portrait.
         </p>
       </div>
+
+      {portrait && (
+        <div className="max-w-[240px] mx-auto aspect-[764/1024] rounded-md overflow-hidden border border-primary/30 shadow-lg bg-[#0c1d24]">
+          <CharacterPortraitCanvas
+            portrait={portrait}
+            bodyBuild={portrait.renderOptions?.bodyType}
+            animated={true}
+            fallbackRaceImage={fallbackRaceImage}
+            className="w-full h-full"
+          />
+        </div>
+      )}
 
       <Card className="max-w-xl mx-auto">
         <CardContent className="p-4">
@@ -49,15 +56,6 @@ export function CharacterFinalization({
           </div>
         </CardContent>
       </Card>
-
-      {portrait && onPortraitChange && (
-        <FinalRenderPanel
-          portrait={portrait}
-          onChange={onPortraitChange}
-          sheetContext={sheetContext}
-          fallbackRaceImage={fallbackRaceImage}
-        />
-      )}
     </div>
   );
 }

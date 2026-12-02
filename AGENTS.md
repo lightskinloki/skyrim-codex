@@ -168,6 +168,36 @@ onUpdateCharacter({ ...character, usedAbilities: newUsed });
 
 ## Current State
 
+**Adventure review updated 2026-11-30:** `src/data/bleedingStairReturn.ts`
+now exposes `bleeding-return:continuation-review-2026-11-30`, titled
+"The Bleeding Stair — Continuation · GM REVIEW". This is content only.
+It opens on three unresolved GM decisions: shared-array conversion,
+needle-control implementation, and Nora's Soul Cairn contact. Nora's
+spoken exchange is not yet built; do not label this ready to run.
+Campaign source/build: `NEXT SESSION - COMPANION AND COMBAT REVIEW.txt`,
+`build_continuation_review.ts`, and `NEXT SESSION - PREP STATUS.txt`
+in the campaign repo's choice gate 3 folder. Varon scenes and historical
+recap preserved verbatim. New module identity; no real browser save,
+networking, combat engine, or UI changes. Prior editions remain available.
+
+**Adventure content updated 2026-11-24:** `src/data/bleedingStairReturn.ts`
+now exposes the separate `bleeding-return:next-prep-2026-11-24` module,
+"The Bleeding Stair — Next Session · Varon · IN PREPARATION". V1/V2 contain
+Varon's unconditional cure, developing Free Form, and retention/departure.
+Source, generator and validation are in the campaign repo's choice gate 3
+folder: `VARON - FREEDOM OF FORM.txt`, `build_varon_prep.ts`, and
+`NEXT SESSION - PREP STATUS.txt`. The old November 23 artifacts remain.
+No browser/campaign saves, networking, UI or combat engine were changed.
+The whole next-session sheet is NOT certified ready: other companions,
+shared-pool weather/disruption and the needle ladder still need work.
+
+**Session content added 2026-11-23:** `src/data/bleedingStairReturn.ts` is the
+Torygg's Legacy return-session module, linked into the existing Forge library by
+`ModuleBuilder.tsx`. Content source/build and verification live in the campaign
+repo under `Toryggs legacy/Adventure modules/choice gate 3/` (TONIGHT README).
+The running8080 checkout is `C:/Users/fbrown/skyrim-codex`, not the older Projects
+copy. This addition changes no networking, combat engine, or UI architecture.
+
 **Last worked on:** Phase 5F — Combat Tracker Improvements
 
 **Recently completed:**

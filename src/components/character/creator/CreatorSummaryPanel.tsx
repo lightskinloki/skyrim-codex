@@ -5,7 +5,6 @@ import { Race, StandingStone, Kit, CharacterSkill, Stats, PortraitConfig } from 
 import { calculateFinalStats, calculateMaxHP, calculateMaxFP, calculateTotalDR } from "@/utils/characterCalculations";
 import { skills } from "@/data/skills";
 import { CharacterPortraitCanvas } from "../CharacterPortraitCanvas";
-import { useStoredPortrait } from "@/lib/portraitStorage";
 
 interface CreatorSummaryPanelProps {
   race: Race | null;
@@ -26,10 +25,6 @@ export function CreatorSummaryPanel({
   characterName,
   currentStep 
 }: CreatorSummaryPanelProps) {
-  const renderedFinalUrl = useStoredPortrait(
-    portrait?.renderedPortraitId,
-    Boolean(portrait?.renderOptions?.usePreRenderOnly)
-  );
   const finalStats = race && stone ? calculateFinalStats(stone.baseStats, race) : null;
   
   const getStatDisplay = (stat: keyof Stats, value: number) => {
@@ -73,20 +68,13 @@ export function CreatorSummaryPanel({
       <CardContent className="flex-1 space-y-4 overflow-y-auto">
         {(portrait || race?.image) && (
           <div className="mx-auto w-40 aspect-[764/1024] rounded-lg overflow-hidden border border-primary/40 shadow-md bg-[#0c1d24]">
-            {renderedFinalUrl ? (
-              <img
-                src={renderedFinalUrl}
-                alt={characterName || race?.name || "Final rendered portrait"}
-                className="w-full h-full object-cover object-top"
-              />
-            ) : (
-              <CharacterPortraitCanvas
-                portrait={portrait}
-                fallbackRaceImage={race?.image}
-                fallbackAlt={race?.name || "Character preview"}
-                className="w-full h-full"
-              />
-            )}
+            <CharacterPortraitCanvas
+              portrait={portrait}
+              bodyBuild={portrait?.renderOptions?.bodyType}
+              fallbackRaceImage={race?.image}
+              fallbackAlt={race?.name || "Character preview"}
+              className="w-full h-full"
+            />
           </div>
         )}
 

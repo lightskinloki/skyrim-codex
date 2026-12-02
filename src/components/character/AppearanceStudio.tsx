@@ -1,37 +1,52 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Equipment,
+  Kit,
   PortraitBackdropStyle,
   PortraitBodyType,
   PortraitConfig,
+  PortraitPaletteOptions,
   PortraitRenderAge,
   PortraitRenderExpression,
   PortraitRenderOptions,
   PortraitTint,
 } from "@/types/character";
 import {
+  AGE_DESCRIPTIONS,
   BACKDROP_OPTIONS,
+  BODY_TYPE_DESCRIPTIONS,
+  CHARACTER_PALETTES,
   CatalogCharacter,
+  CharacterColorPalette,
+  DEFAULT_RENDER_OPTIONS,
   DEFAULT_TINT,
+  EXPRESSION_DESCRIPTIONS,
+  HARMONIZE_TEMP_PRESETS,
+  HORN_ACCENT_PRESETS,
   PortraitCatalog,
+  SlotOption,
   TINT_PRESETS,
   TintGroup,
   buildDefaultPortraitConfig,
+  buildRandomizedPortraitConfig,
   collectSlotOptions,
   createDefaultTints,
+  findPairedHairBackUrl,
+  getDefaultEarOrderForRace,
+  getDefaultPaletteOptionsForRace,
+  getHeadgearClearSlots,
   loadPortraitCatalog,
   raceToCharacterId,
   randomizePortraitConfig,
 } from "@/lib/portraitCatalog";
 import {
-  AGE_DESCRIPTIONS,
-  BODY_TYPE_DESCRIPTIONS,
-  CharacterSheetRenderContext,
-  DEFAULT_RENDER_OPTIONS,
-  EXPRESSION_DESCRIPTIONS,
-} from "@/lib/renderSpecCompiler";
-import { useStoredPortrait } from "@/lib/portraitStorage";
+  resolveCanonicalArmorUrl,
+  resolveCanonicalShieldUrl,
+  resolveCanonicalWeapon,
+  syncPortraitWithEquipment,
+} from "@/lib/canonicalGear";
 import { CharacterPortraitCanvas } from "./CharacterPortraitCanvas";
-import { FinalRenderPanel } from "./FinalRenderPanel";
+import { renderCleanPreRenderDataUrl } from "@/lib/portraitRenderer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -46,6 +61,8 @@ import {
   Download,
   EyeOff,
   Palette,
+  Pause,
+  Play,
   RotateCcw,
   Sparkles,
   ArrowUp,
@@ -54,6 +71,8 @@ import {
   ArrowRight,
   Layers,
   Lock,
+  RefreshCw,
+  Wand2,
 } from "lucide-react";
 
 interface AppearanceStudioProps {
@@ -63,9 +82,32 @@ interface AppearanceStudioProps {
   allowSkeletonSwitch?: boolean;
   compactHeader?: boolean;
   starterMode?: boolean;
-  hideRenderTab?: boolean;
-  sheetContext?: CharacterSheetRenderContext;
+  selectedKit?: Kit | null;
+  characterEquipment?: Equipment[];
 }
+
+const SLOT_DISPLAY_ORDER: Record<string, number> = {
+  // Hair & Beard: front hair first, then back hair, then facial hair
+  "15_hair_front.png": 1,
+  "02_hair_back.png": 2,
+  "11_facial_hair.png": 3,
+  // Eyes & Brows
+  "08_eyes.png": 1,
+  "09_eyebrows.png": 2,
+  // Crowns & Ears
+  "16_headgear_horns.png": 1,
+  "12_earring_ears.png": 2,
+  // Wardrobe
+  "13_armor_torso.png": 1,
+  "14_cloak_mantle.png": 2,
+  "01b_weapon_back.png": 3,
+  "01c_shield_back.png": 4,
+  // Face & Body: facial features before body markings
+  "05_nose.png": 1,
+  "06_mouth.png": 2,
+  "07_tusks_whiskers.png": 3,
+  "04_body_markings.png": 4,
+};
 
 const BASE_TABS = [
   { id: "presets", label: "Presets" },
@@ -95,30 +137,19 @@ export function AppearanceStudio({
   allowSkeletonSwitch = false,
   compactHeader = false,
   starterMode = false,
-  hideRenderTab = false,
-  sheetContext,
+  selectedKit = null,
+  characterEquipment,
 }: AppearanceStudioProps) {
   const [catalog, setCatalog] = useState<PortraitCatalog | null>(null);
   const [activeTab, setActiveTab] = useState("presets");
-  const [previewMode, setPreviewMode] = useState<"pre-render" | "final">("pre-render");
+  const [slotSearch, setSlotSearch] = useState<Record<string, string>>({});
+  const [isAnimated, setIsAnimated] = useState(true);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const renderOptions: PortraitRenderOptions = {
     ...DEFAULT_RENDER_OPTIONS,
     ...(value?.renderOptions || {}),
   };
-  const storedFinalUrl = useStoredPortrait(
-    value?.renderedPortraitId,
-    renderOptions.usePreRenderOnly
-  );
-
-  useEffect(() => {
-    if (storedFinalUrl && !renderOptions.usePreRenderOnly) {
-      setPreviewMode("final");
-    } else if (!storedFinalUrl || renderOptions.usePreRenderOnly) {
-      setPreviewMode("pre-render");
-    }
-  }, [storedFinalUrl, renderOptions.usePreRenderOnly]);
 
   useEffect(() => {
     let mounted = true;
@@ -143,23 +174,48 @@ export function AppearanceStudio({
   useEffect(() => {
     if (!catalog || !activeChar) return;
     if (!value) {
-      onChange(buildDefaultPortraitConfig(activeChar));
+      let initial = buildRandomizedPortraitConfig(catalog, activeChar, {
+        unlockAllRaces: false,
+        starterMode: Boolean(starterMode),
+        selectedKit: selectedKit ?? null,
+      });
+      if (!starterMode && characterEquipment) {
+        initial = syncPortraitWithEquipment(initial, characterEquipment);
+      }
+      onChange(initial);
     }
-  }, [catalog, activeChar, value, onChange]);
+  }, [catalog, activeChar, value, starterMode, selectedKit, characterEquipment, onChange]);
 
   if (!catalog || !activeChar || !value) {
     return (
       <div className="p-8 text-center text-muted-foreground">
-        Loading Cyberpunk-scale modular character studio...
+        Loading Tamriel Character Studio...
       </div>
     );
   }
 
   const unlockAllRaces = Boolean(value.unlockAllRaces);
+  const tabsList = BASE_TABS;
 
-  const tabsList = hideRenderTab
-    ? BASE_TABS
-    : [...BASE_TABS, { id: "render", label: "Final Render" }];
+  const enforceGearConstraints = (cfg: PortraitConfig): PortraitConfig => {
+    let next = cfg;
+    if (starterMode) {
+      if (selectedKit) {
+        next = syncPortraitWithEquipment(next, selectedKit.equipment);
+      }
+      next = {
+        ...next,
+        slots: {
+          ...next.slots,
+          "14_cloak_mantle.png": null,
+          "16_headgear_horns.png": null,
+        },
+      };
+    } else if (characterEquipment && next.autoSyncEquipment !== false) {
+      next = syncPortraitWithEquipment(next, characterEquipment);
+    }
+    return next;
+  };
 
   const handleGenderSwitch = (gender: "female" | "male") => {
     const nextChar =
@@ -167,56 +223,94 @@ export function AppearanceStudio({
         (c) => c.raceId === activeChar.raceId && c.gender === gender
       ) || catalog.characters.find((c) => c.gender === gender);
     if (!nextChar || nextChar.id === activeChar.id) return;
-    onChange({
-      ...buildDefaultPortraitConfig(nextChar),
-      renderOptions: value.renderOptions,
-      renderHistory: value.renderHistory,
+    const fresh = buildRandomizedPortraitConfig(catalog, nextChar, {
+      unlockAllRaces,
+      starterMode: Boolean(starterMode),
+      selectedKit: selectedKit ?? null,
     });
+    onChange(enforceGearConstraints({ ...fresh, renderOptions: value.renderOptions }));
   };
 
   const handleSkeletonSwitch = (charId: string) => {
     const nextChar = catalog.characters.find((c) => c.id === charId);
     if (!nextChar) return;
-    onChange({
-      ...buildDefaultPortraitConfig(nextChar),
-      renderOptions: value.renderOptions,
-      renderHistory: value.renderHistory,
+    const fresh = buildRandomizedPortraitConfig(catalog, nextChar, {
+      unlockAllRaces,
+      starterMode: Boolean(starterMode),
+      selectedKit: selectedKit ?? null,
     });
+    onChange(enforceGearConstraints({ ...fresh, renderOptions: value.renderOptions }));
   };
 
   const handleApplyVariant = (variantId: string) => {
     const fresh = buildDefaultPortraitConfig(activeChar, variantId);
-    onChange({
-      ...fresh,
-      tints: value.tints || createDefaultTints(),
-      unlockAllRaces: value.unlockAllRaces,
-      backdropStyle: value.backdropStyle || "rune",
-      renderOptions: value.renderOptions,
-      renderHistory: value.renderHistory,
-    });
-    setPreviewMode("pre-render");
+    const defaultEarOrder = getDefaultEarOrderForRace(activeChar.raceId);
+    onChange(
+      enforceGearConstraints({
+        ...fresh,
+        tints: value.tints || createDefaultTints(),
+        unlockAllRaces: value.unlockAllRaces,
+        backdropStyle: value.backdropStyle || "rune",
+        earLayerOrder: activeChar.earOverlayUrl ? (value.earLayerOrder || defaultEarOrder) : "under",
+        autoSyncEquipment: value.autoSyncEquipment,
+        renderOptions: value.renderOptions,
+        paletteOptions: value.paletteOptions ?? getDefaultPaletteOptionsForRace(activeChar.id),
+      })
+    );
   };
 
   const handleResetToBase = () => {
     const fresh = buildDefaultPortraitConfig(activeChar, "base");
-    onChange({
-      ...fresh,
-      renderOptions: value.renderOptions,
-      renderHistory: value.renderHistory,
-    });
-    setPreviewMode("pre-render");
+    const defaultEarOrder = getDefaultEarOrderForRace(activeChar.raceId);
+    onChange(
+      enforceGearConstraints({
+        ...fresh,
+        earLayerOrder: activeChar.earOverlayUrl ? (value.earLayerOrder || defaultEarOrder) : "under",
+        autoSyncEquipment: value.autoSyncEquipment,
+        renderOptions: value.renderOptions,
+      })
+    );
   };
 
-  const handleSlotSelect = (slotKey: string, url: string | null) => {
+  const handleSlotSelect = (slotKey: string, url: string | null, optionLabel?: string) => {
+    const nextSlots: Record<string, string | null> = {
+      ...value.slots,
+      [slotKey]: url,
+    };
+
+    // Always keep 02_hair_back paired when changing 15_hair_front so front/back silhouettes match seamlessly
+    if (slotKey === "15_hair_front.png") {
+      nextSlots["02_hair_back.png"] = url ? findPairedHairBackUrl(catalog, url) : null;
+    }
+
+    // If equipping headgear that carries clearSlots (e.g. horned_helm), clear conflicting hair/beard/earrings;
+    // conversely, equipping a conflicting hair/beard/earring slot unequips the full-enclosure headgear.
+    if (slotKey === "16_headgear_horns.png" && url) {
+      for (const clearKey of getHeadgearClearSlots(catalog, url)) {
+        nextSlots[clearKey] = null;
+      }
+    } else if (url && nextSlots["16_headgear_horns.png"]) {
+      const activeClearSlots = getHeadgearClearSlots(catalog, nextSlots["16_headgear_horns.png"]);
+      if (activeClearSlots.includes(slotKey)) {
+        nextSlots["16_headgear_horns.png"] = null;
+      }
+    }
+
+    let nextWeaponTint = value.weaponTint;
+    if (slotKey === "01b_weapon_back.png") {
+      if (!url) {
+        nextWeaponTint = undefined;
+      } else if (optionLabel) {
+        nextWeaponTint = resolveCanonicalWeapon(optionLabel)?.tint;
+      }
+    }
+
     onChange({
       ...value,
       presetVariantId: "custom",
-      slots: {
-        ...value.slots,
-        [slotKey]: url,
-      },
+      slots: nextSlots,
+      weaponTint: nextWeaponTint,
     });
-    setPreviewMode("pre-render");
   };
 
   const handleNudgeSlot = (slotKey: string, dxDelta: number, dyDelta: number, reset = false) => {
@@ -232,18 +326,120 @@ export function AppearanceStudio({
       slotOffsets: {
         ...(value.slotOffsets || {}),
         [slotKey]: nextOffset,
+        ...(slotKey === "15_hair_front.png" ? { "02_hair_back.png": nextOffset } : {}),
       },
     });
   };
 
+  const activePaletteOpts: PortraitPaletteOptions =
+    value.paletteOptions ?? getDefaultPaletteOptionsForRace(activeChar.id);
+
   const handleTintChange = (group: Exclude<TintGroup, "none">, patch: Partial<PortraitTint>) => {
     const current = value.tints?.[group] || { ...DEFAULT_TINT };
+    const prevGroupColors = activePaletteOpts.groupColors;
+    const shouldClearSkinMatch = group === "hair" && Boolean(activePaletteOpts.matchHairToSkin);
+    let nextPaletteOpts = value.paletteOptions;
+    if ((prevGroupColors && prevGroupColors[group]) || shouldClearSkinMatch) {
+      const nextGroupColors = { ...(prevGroupColors || {}) };
+      delete nextGroupColors[group];
+      nextPaletteOpts = {
+        ...activePaletteOpts,
+        presetId: undefined,
+        groupColors: nextGroupColors,
+        ...(shouldClearSkinMatch ? { matchHairToSkin: false } : {}),
+      };
+    }
     onChange({
       ...value,
       tints: {
         ...value.tints,
         [group]: { ...current, ...patch },
       },
+      paletteOptions: nextPaletteOpts,
+    });
+  };
+
+  const updatePaletteOptions = (patch: Partial<PortraitPaletteOptions>) => {
+    const current = activePaletteOpts;
+    const hasManualKey =
+      "matchHairToSkin" in patch ||
+      "groupColors" in patch ||
+      "hairAccentHex" in patch ||
+      "seamBlend" in patch ||
+      "paletteSmoothing" in patch ||
+      "harmonizeHex" in patch;
+    onChange({
+      ...value,
+      paletteOptions: {
+        ...current,
+        ...patch,
+        presetId: "presetId" in patch ? patch.presetId : hasManualKey ? undefined : current.presetId,
+      },
+    });
+  };
+
+  const handleGroupColorChange = (group: Exclude<TintGroup, "none">, hex: string | null) => {
+    const nextGroupColors = { ...(activePaletteOpts.groupColors || {}) };
+    const nextTints = { ...(value.tints || createDefaultTints()) };
+    const shouldClearSkinMatch = group === "hair" && Boolean(hex) && Boolean(activePaletteOpts.matchHairToSkin);
+    if (hex) {
+      nextGroupColors[group] = hex;
+      nextTints[group] = { ...DEFAULT_TINT };
+    } else {
+      delete nextGroupColors[group];
+    }
+    onChange({
+      ...value,
+      tints: nextTints,
+      paletteOptions: {
+        ...activePaletteOpts,
+        presetId: undefined,
+        groupColors: nextGroupColors,
+        ...(shouldClearSkinMatch ? { matchHairToSkin: false } : {}),
+      },
+    });
+  };
+
+  const handleResetGroupTint = (group: Exclude<TintGroup, "none">) => {
+    const nextGroupColors = { ...(activePaletteOpts.groupColors || {}) };
+    delete nextGroupColors[group];
+    onChange({
+      ...value,
+      tints: {
+        ...(value.tints || createDefaultTints()),
+        [group]: { ...DEFAULT_TINT },
+      },
+      paletteOptions: {
+        ...activePaletteOpts,
+        presetId: undefined,
+        groupColors: nextGroupColors,
+      },
+    });
+  };
+
+  const applyCharacterPalette = (palette: CharacterColorPalette) => {
+    const nextTints = createDefaultTints();
+    const nextGroupColors = { ...(palette.paletteOptions.groupColors || {}) };
+    if (palette.paletteOptions.matchHairToSkin) {
+      delete nextGroupColors.hair;
+    }
+    onChange({
+      ...value,
+      tints: nextTints,
+      backdropStyle: palette.backdropStyle || value.backdropStyle,
+      paletteOptions: {
+        ...palette.paletteOptions,
+        presetId: palette.id,
+        groupColors: nextGroupColors,
+      },
+    });
+  };
+
+  const clearPaletteOverride = () => {
+    onChange({
+      ...value,
+      tints: createDefaultTints(),
+      paletteOptions: getDefaultPaletteOptionsForRace(activeChar.id),
     });
   };
 
@@ -252,23 +448,34 @@ export function AppearanceStudio({
   };
 
   const handleRandomizeAll = () => {
-    onChange(randomizePortraitConfig(catalog, activeChar, value, unlockAllRaces, starterMode));
-    setPreviewMode("pre-render");
+    onChange(
+      randomizePortraitConfig(
+        catalog,
+        activeChar,
+        value,
+        unlockAllRaces,
+        starterMode,
+        selectedKit ?? null
+      )
+    );
   };
 
-  const handleDownloadPng = () => {
+  const handleDownloadPng = async () => {
     const link = document.createElement("a");
-    if (previewMode === "final" && storedFinalUrl) {
-      link.download = `${activeChar.id}_final_portrait.webp`;
-      link.href = storedFinalUrl;
+    link.download = `${activeChar.id}_portrait.png`;
+    try {
+      link.href = await renderCleanPreRenderDataUrl(value, catalog, {
+        includeFrame: true,
+        bodyBuild: renderOptions.bodyType,
+      });
       link.click();
       return;
+    } catch {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
     }
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    link.download = `${activeChar.id}_prerender.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
   };
 
   const updateRenderOptions = (patch: Partial<PortraitRenderOptions>) => {
@@ -282,11 +489,15 @@ export function AppearanceStudio({
   };
 
   const slotsForCategory = (category: string) =>
-    Object.entries(catalog.slots).filter(([, meta]) => meta.category === category);
+    Object.entries(catalog.slots)
+      .filter(([slotKey, meta]) => meta.category === category && slotKey !== "02_hair_back.png")
+      .sort(([aKey], [bKey]) => (SLOT_DISPLAY_ORDER[aKey] ?? 99) - (SLOT_DISPLAY_ORDER[bKey] ?? 99));
 
-  const sameRaceVariants = starterMode
-    ? activeChar.variants.filter((v) => !v.isExpansionPack)
-    : activeChar.variants;
+  const sameRaceVariants = activeChar.variants.filter((v) => {
+    if (v.isPreset === false) return false;
+    if (starterMode && v.isExpansionPack) return false;
+    return true;
+  });
 
   return (
     <div className="space-y-4">
@@ -340,50 +551,92 @@ export function AppearanceStudio({
       <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-5 items-start">
         {/* Left Live Canvas Dock */}
         <Card className="p-3 bg-card/80 border-primary/30 space-y-2.5 lg:sticky lg:top-0">
-          {storedFinalUrl && !renderOptions.usePreRenderOnly && (
-            <div className="grid grid-cols-2 rounded-md border border-border overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setPreviewMode("final")}
-                className={`py-1 text-[11px] font-medium transition-colors ${
-                  previewMode === "final"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted/30 text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Final Render
-              </button>
-              <button
-                type="button"
-                onClick={() => setPreviewMode("pre-render")}
-                className={`py-1 text-[11px] font-medium transition-colors ${
-                  previewMode === "pre-render"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted/30 text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Stage 1 Blueprint
-              </button>
+          <div className="aspect-[764/1024] w-full rounded-md overflow-hidden border border-border shadow-lg bg-[#0c1d24]">
+            <CharacterPortraitCanvas
+              portrait={value}
+              bodyBuild={renderOptions.bodyType}
+              animated={isAnimated}
+              onCanvasElement={(c) => {
+                canvasRef.current = c;
+              }}
+              className="w-full h-full"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsAnimated((prev) => !prev)}
+            className={`w-full flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-full border text-[11px] font-medium transition-colors ${
+              isAnimated
+                ? "border-primary/50 bg-primary/15 text-primary hover:bg-primary/25"
+                : "border-border bg-muted/30 text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {isAnimated ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            15 FPS Idle Animation: {isAnimated ? "On" : "Paused"}
+          </button>
+
+          {activeChar.earOverlayUrl && (
+            <div className="flex items-center justify-between gap-1.5 rounded-full border border-border bg-muted/30 p-1">
+              <span className="text-[11px] text-muted-foreground pl-2">Ears:</span>
+              <div className="grid grid-cols-2 gap-1 flex-1">
+                <button
+                  type="button"
+                  onClick={() => onChange({ ...value, earLayerOrder: "over" })}
+                  className={`py-1 px-2 rounded-full text-[11px] font-medium transition-colors ${
+                    (value.earLayerOrder || "over") === "over"
+                      ? "bg-primary/20 text-primary border border-primary/50"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Over Hair
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChange({ ...value, earLayerOrder: "under" })}
+                  className={`py-1 px-2 rounded-full text-[11px] font-medium transition-colors ${
+                    value.earLayerOrder === "under"
+                      ? "bg-primary/20 text-primary border border-primary/50"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Under Hair
+                </button>
+              </div>
             </div>
           )}
 
-          <div className="aspect-[764/1024] w-full rounded-md overflow-hidden border border-border shadow-lg bg-[#0c1d24]">
-            {previewMode === "final" && storedFinalUrl && !renderOptions.usePreRenderOnly ? (
-              <img
-                src={storedFinalUrl}
-                alt="Final rendered portrait"
-                className="w-full h-full object-cover object-top"
-              />
-            ) : (
-              <CharacterPortraitCanvas
-                portrait={value}
-                onCanvasElement={(c) => {
-                  canvasRef.current = c;
-                }}
-                className="w-full h-full"
-              />
-            )}
-          </div>
+          {!starterMode && characterEquipment && (
+            <div className="rounded-md border border-border px-2.5 py-2 bg-muted/30 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="pr-2">
+                  <div className="text-xs font-medium flex items-center gap-1">
+                    <RefreshCw className="w-3.5 h-3.5 text-primary" />
+                    Auto-sync Equipped Gear
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">
+                    Update armor, weapon &amp; shield from sheet
+                  </div>
+                </div>
+                <Switch
+                  checked={value.autoSyncEquipment !== false}
+                  onCheckedChange={(checked) => {
+                    const next = { ...value, autoSyncEquipment: checked };
+                    onChange(checked ? syncPortraitWithEquipment(next, characterEquipment) : next);
+                  }}
+                />
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
+                className="w-full h-7 text-[11px]"
+                onClick={() => onChange(syncPortraitWithEquipment(value, characterEquipment))}
+              >
+                <RefreshCw className="w-3 h-3 mr-1.5" />
+                Sync from Equipped Gear
+              </Button>
+            </div>
+          )}
 
           <div className="grid grid-cols-2 gap-2">
             <Button
@@ -413,7 +666,7 @@ export function AppearanceStudio({
                 Cross-Race Mix
               </div>
               <div className="text-[11px] text-muted-foreground">
-                Unlock Elf/Beast/All layers
+                Alchemical Epigenetics — cross-bloodline traits
               </div>
             </div>
             <Switch
@@ -454,7 +707,7 @@ export function AppearanceStudio({
           </Button>
         </Card>
 
-        {/* Right Cyberpunk Slot & Color Tabs */}
+        {/* Right Modular Slot & Pigment Studio */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="flex flex-wrap h-auto gap-1 bg-muted/40 p-1 justify-start">
             {tabsList.map((t) => (
@@ -470,7 +723,10 @@ export function AppearanceStudio({
               <div className="flex items-start gap-2 rounded-md border border-primary/30 bg-primary/10 px-3 py-2 text-xs text-muted-foreground">
                 <Lock className="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" />
                 <span>
-                  <strong className="text-foreground">Starter Creation:</strong> Endgame faction &amp; artifact armor (Daedric, Glass, Dragonbone, Ebony, Nightingale, etc.) unlocks post-creation via the Face Sculptor on your Character Sheet.
+                  <strong className="text-foreground">Starter Kit Gating:</strong>{" "}
+                  {selectedKit
+                    ? `Only attire and weapons from ${selectedKit.name} can be equipped during creation. Cloaks, headgear, and additional gear unlock in play via the Character Sheet & Riften Face Sculptor.`
+                    : "Choose a Starting Kit in Step 4 to equip its attire and weapons. Endgame gear & headgear unlock post-creation via the Riften Face Sculptor."}
                 </span>
               </div>
             )}
@@ -553,123 +809,332 @@ export function AppearanceStudio({
               <TabsContent key={category} value={category} className="mt-3">
                 <ScrollArea className="h-[460px] pr-3">
                   <div className="space-y-5">
+                    {category === "Hair" && (
+                      <Card className="p-3 bg-primary/5 border-primary/30 space-y-2.5">
+                        {activeChar.raceId !== "argonian" && activeChar.raceId !== "khajiit" && (
+                          <div className="flex items-center justify-between gap-2 pb-2 border-b border-border/50">
+                            <div className="pr-2">
+                              <div className="text-xs font-semibold text-primary">
+                                Sync Brows &amp; Beard to Hair
+                              </div>
+                              <div className="text-[11px] text-muted-foreground">
+                                Automatically matches eyebrows and beard to your selected hairstyle &amp; tint.
+                              </div>
+                            </div>
+                            <Switch
+                              aria-label="Sync Brows & Beard to Hair"
+                              checked={activePaletteOpts.syncBrowsAndBeardToHair ?? true}
+                              onCheckedChange={(checked) =>
+                                updatePaletteOptions({ syncBrowsAndBeardToHair: checked })
+                              }
+                            />
+                          </div>
+                        )}
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="pr-2">
+                            <div className="text-xs font-semibold text-primary flex items-center gap-1.5">
+                              <Wand2 className="w-3.5 h-3.5" />
+                              Match Frills / Hair to Skin
+                            </div>
+                            <div className="text-[11px] text-muted-foreground">
+                              {activeChar.raceId === "argonian" || activeChar.raceId === "khajiit"
+                                ? "Auto-remaps frills, fins & mane webbing to live skin/scales while keeping horns natural."
+                                : "Remaps hair & brow tone to live skin complexion while preserving warm trims."}
+                            </div>
+                          </div>
+                          <Switch
+                            aria-label="Match Frills / Hair to Skin"
+                            checked={Boolean(activePaletteOpts.matchHairToSkin)}
+                            onCheckedChange={(checked) =>
+                              updatePaletteOptions({
+                                matchHairToSkin: checked,
+                                seamBlend: checked
+                                  ? Math.max(activePaletteOpts.seamBlend ?? 0, activeChar.raceId === "argonian" ? 65 : 40)
+                                  : activePaletteOpts.seamBlend,
+                              })
+                            }
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <div className="flex justify-between text-[11px] text-muted-foreground">
+                            <span>Root Seam Blend (grows into skin)</span>
+                            <span>{activePaletteOpts.seamBlend ?? 0}%</span>
+                          </div>
+                          <Slider
+                            aria-label="Root Seam Blend"
+                            min={0}
+                            max={100}
+                            step={5}
+                            value={[activePaletteOpts.seamBlend ?? 0]}
+                            onValueChange={([v]) => updatePaletteOptions({ seamBlend: v })}
+                          />
+                        </div>
+                      </Card>
+                    )}
                     {slotsForCategory(category).map(([slotKey, meta]) => {
-                      const options = collectSlotOptions(
-                        catalog,
-                        activeChar,
-                        slotKey,
-                        unlockAllRaces,
-                        starterMode
-                      );
+                      let isLockedStarterSlot = false;
+                      let lockNotice = "";
+                      let options: SlotOption[] = [];
+
+                      if (
+                        starterMode &&
+                        (slotKey === "14_cloak_mantle.png" || slotKey === "16_headgear_horns.png")
+                      ) {
+                        isLockedStarterSlot = true;
+                        lockNotice =
+                          "Locked during starter creation — earn cloaks & headgear in play or customize later in the Riften Face Sculptor.";
+                      } else if (starterMode && selectedKit && slotKey === "13_armor_torso.png") {
+                        const seen = new Set<string>();
+                        for (const eq of selectedKit.equipment) {
+                          if (eq.type !== "armor") continue;
+                          const url = resolveCanonicalArmorUrl(eq.name, activeChar.gender);
+                          if (url && !seen.has(url)) {
+                            seen.add(url);
+                            options.push({
+                              url,
+                              label: eq.name,
+                              sourceCharacterId: activeChar.id,
+                              sourceDisplayName: activeChar.displayName,
+                              sourceAnchor: activeChar.anchor,
+                              isSameCharacter: true,
+                              isSameCompatGroup: true,
+                            });
+                          }
+                        }
+                      } else if (starterMode && selectedKit && slotKey === "01b_weapon_back.png") {
+                        const seen = new Set<string>();
+                        for (const eq of selectedKit.equipment) {
+                          if (eq.type !== "weapon") continue;
+                          const res = resolveCanonicalWeapon(eq.name);
+                          if (res && !seen.has(`${res.url}|${eq.name}`)) {
+                            seen.add(`${res.url}|${eq.name}`);
+                            options.push({
+                              url: res.url,
+                              label: eq.name,
+                              sourceCharacterId: activeChar.id,
+                              sourceDisplayName: activeChar.displayName,
+                              sourceAnchor: activeChar.anchor,
+                              isSameCharacter: true,
+                              isSameCompatGroup: true,
+                            });
+                          }
+                        }
+                      } else if (starterMode && selectedKit && slotKey === "01c_shield_back.png") {
+                        const seen = new Set<string>();
+                        for (const eq of selectedKit.equipment) {
+                          if (eq.type !== "shield") continue;
+                          const url = resolveCanonicalShieldUrl(eq.name);
+                          if (url && !seen.has(url)) {
+                            seen.add(url);
+                            options.push({
+                              url,
+                              label: eq.name,
+                              sourceCharacterId: activeChar.id,
+                              sourceDisplayName: activeChar.displayName,
+                              sourceAnchor: activeChar.anchor,
+                              isSameCharacter: true,
+                              isSameCompatGroup: true,
+                            });
+                          }
+                        }
+                        if (options.length === 0) {
+                          isLockedStarterSlot = true;
+                          lockNotice = `${selectedKit.name} does not start with a shield — equip shields after creation.`;
+                        }
+                      } else {
+                        options = collectSlotOptions(
+                          catalog,
+                          activeChar,
+                          slotKey,
+                          unlockAllRaces,
+                          starterMode
+                        );
+                      }
+
                       const currentUrl = value.slots?.[slotKey] ?? null;
                       const currentOffset = value.slotOffsets?.[slotKey] || { dx: 0, dy: 0 };
+                      const searchQuery = (slotSearch[slotKey] || "").trim().toLowerCase();
+                      const filteredOptions = searchQuery
+                        ? options.filter((opt) => opt.label.toLowerCase().includes(searchQuery))
+                        : options;
+                      const unifiedCardTitle =
+                        slotKey === "15_hair_front.png"
+                          ? activeChar.raceId === "argonian"
+                            ? "Horns & Crest"
+                            : activeChar.raceId === "khajiit"
+                            ? "Mane & Hairstyle"
+                            : "Hairstyle"
+                          : meta.label;
 
                       return (
                         <Card key={slotKey} className="p-3 bg-card/60 space-y-2.5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                              <span className="font-cinzel font-semibold text-sm text-primary">
-                                {meta.label}
-                              </span>
-                              <Badge variant="outline" className="text-[10px]">
-                                {options.length} options
-                              </Badge>
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <span className="font-cinzel font-semibold text-sm text-primary">
+                                  {unifiedCardTitle}
+                                </span>
+                                <Badge variant="outline" className="text-[10px]">
+                                  {isLockedStarterSlot ? "Kit Locked" : `${options.length} options`}
+                                </Badge>
+                              </div>
+                              {slotKey === "15_hair_front.png" && (
+                                <p className="text-[11px] text-muted-foreground">
+                                  Front &amp; back locks stay automatically paired.
+                                </p>
+                              )}
                             </div>
-                            <div className="flex items-center gap-1">
-                              {currentUrl && (
-                                <div className="flex items-center gap-0.5 mr-2 bg-muted/40 rounded px-1 py-0.5">
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-5 w-5 p-0"
-                                    title="Nudge Left"
-                                    onClick={() => handleNudgeSlot(slotKey, -2, 0)}
-                                  >
-                                    <ArrowLeft className="w-3 h-3" />
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-5 w-5 p-0"
-                                    title="Nudge Up"
-                                    onClick={() => handleNudgeSlot(slotKey, 0, -2)}
-                                  >
-                                    <ArrowUp className="w-3 h-3" />
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-5 w-5 p-0"
-                                    title="Nudge Down"
-                                    onClick={() => handleNudgeSlot(slotKey, 0, 2)}
-                                  >
-                                    <ArrowDown className="w-3 h-3" />
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-5 w-5 p-0"
-                                    title="Nudge Right"
-                                    onClick={() => handleNudgeSlot(slotKey, 2, 0)}
-                                  >
-                                    <ArrowRight className="w-3 h-3" />
-                                  </Button>
-                                  {(currentOffset.dx !== 0 || currentOffset.dy !== 0) && (
+                            {!isLockedStarterSlot && (
+                              <div className="flex items-center gap-1">
+                                {currentUrl && (
+                                  <div className="flex items-center gap-0.5 mr-2 bg-muted/40 rounded px-1 py-0.5">
                                     <Button
                                       size="sm"
                                       variant="ghost"
-                                      className="h-5 px-1 text-[10px]"
-                                      onClick={() => handleNudgeSlot(slotKey, 0, 0, true)}
+                                      className="h-5 w-5 p-0"
+                                      title="Nudge Left"
+                                      onClick={() => handleNudgeSlot(slotKey, -2, 0)}
                                     >
-                                      {currentOffset.dx},{currentOffset.dy}
+                                      <ArrowLeft className="w-3 h-3" />
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-5 w-5 p-0"
+                                      title="Nudge Up"
+                                      onClick={() => handleNudgeSlot(slotKey, 0, -2)}
+                                    >
+                                      <ArrowUp className="w-3 h-3" />
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-5 w-5 p-0"
+                                      title="Nudge Down"
+                                      onClick={() => handleNudgeSlot(slotKey, 0, 2)}
+                                    >
+                                      <ArrowDown className="w-3 h-3" />
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-5 w-5 p-0"
+                                      title="Nudge Right"
+                                      onClick={() => handleNudgeSlot(slotKey, 2, 0)}
+                                    >
+                                      <ArrowRight className="w-3 h-3" />
+                                    </Button>
+                                    {(currentOffset.dx !== 0 || currentOffset.dy !== 0) && (
+                                      <Button
+                                        size="sm"
+                                        variant="ghost"
+                                        className="h-5 px-1 text-[10px]"
+                                        onClick={() => handleNudgeSlot(slotKey, 0, 0, true)}
+                                      >
+                                        {currentOffset.dx},{currentOffset.dy}
+                                      </Button>
+                                    )}
+                                  </div>
+                                )}
+
+                                {meta.canHide && (
+                                  <Button
+                                    size="sm"
+                                    variant={currentUrl === null ? "default" : "outline"}
+                                    className="h-6 text-[11px] px-2"
+                                    onClick={() => handleSlotSelect(slotKey, null)}
+                                  >
+                                    <EyeOff className="w-3 h-3 mr-1" />
+                                    None
+                                  </Button>
+                                )}
+                              </div>
+                            )}
+                          </div>
+
+                          {isLockedStarterSlot ? (
+                            <div className="flex items-center gap-2 rounded-md border border-border/60 bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
+                              <Lock className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />
+                              <span>{lockNotice}</span>
+                            </div>
+                          ) : (
+                            <div className="space-y-2">
+                              {options.length > 8 && (
+                                <div className="flex items-center gap-1.5">
+                                  <Input
+                                    value={slotSearch[slotKey] || ""}
+                                    onChange={(e) =>
+                                      setSlotSearch((prev) => ({
+                                        ...prev,
+                                        [slotKey]: e.target.value,
+                                      }))
+                                    }
+                                    placeholder={`Filter ${options.length} ${unifiedCardTitle.toLowerCase()}...`}
+                                    className="h-7 text-xs bg-background/60"
+                                  />
+                                  {searchQuery && (
+                                    <Button
+                                      type="button"
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-7 px-2 text-[11px]"
+                                      onClick={() =>
+                                        setSlotSearch((prev) => ({ ...prev, [slotKey]: "" }))
+                                      }
+                                    >
+                                      Clear
                                     </Button>
                                   )}
                                 </div>
                               )}
-
-                              {meta.canHide && (
-                                <Button
-                                  size="sm"
-                                  variant={currentUrl === null ? "default" : "outline"}
-                                  className="h-6 text-[11px] px-2"
-                                  onClick={() => handleSlotSelect(slotKey, null)}
-                                >
-                                  <EyeOff className="w-3 h-3 mr-1" />
-                                  None
-                                </Button>
-                              )}
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                            {options.map((opt) => {
-                              const isSelected = currentUrl === opt.url;
-                              return (
-                                <button
-                                  key={opt.url}
-                                  type="button"
-                                  onClick={() => handleSlotSelect(slotKey, opt.url)}
-                                  className={`text-left px-2.5 py-2 rounded-md border text-xs transition-all flex items-center justify-between gap-2 ${
-                                    isSelected
-                                      ? "border-primary bg-primary/15 text-foreground font-medium"
-                                      : "border-border/70 bg-muted/20 hover:bg-muted/50 text-muted-foreground"
-                                  }`}
-                                >
-                                  <span className="truncate">{opt.label}</span>
-                                  <Badge
-                                    variant="outline"
-                                    className="text-[10px] px-1.5 py-0 flex-shrink-0"
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                {filteredOptions.map((opt) => {
+                                const resolvedWpn =
+                                  slotKey === "01b_weapon_back.png"
+                                    ? resolveCanonicalWeapon(opt.label)
+                                    : null;
+                                const isSelected =
+                                  currentUrl === opt.url &&
+                                  (!resolvedWpn ||
+                                    !value.weaponTint ||
+                                    resolvedWpn.tint.hueRotate === value.weaponTint.hueRotate);
+                                return (
+                                  <button
+                                    key={`${opt.url}|${opt.label}`}
+                                    type="button"
+                                    onClick={() => handleSlotSelect(slotKey, opt.url, opt.label)}
+                                    className={`text-left px-2.5 py-2 rounded-md border text-xs transition-all flex items-center justify-between gap-2 ${
+                                      isSelected
+                                        ? "border-primary bg-primary/15 text-foreground font-medium"
+                                        : "border-border/70 bg-muted/20 hover:bg-muted/50 text-muted-foreground"
+                                    }`}
                                   >
-                                    {opt.isSameCharacter
-                                      ? opt.isExpansionPack
-                                        ? "Pack"
-                                        : "Race"
-                                      : opt.sourceDisplayName.split(" ")[0]}
-                                  </Badge>
-                                </button>
-                              );
-                            })}
-                          </div>
+                                    <span className="truncate">{opt.label}</span>
+                                    <Badge
+                                      variant="outline"
+                                      className="text-[10px] px-1.5 py-0 flex-shrink-0"
+                                    >
+                                      {opt.isSameCharacter
+                                        ? opt.isExpansionPack
+                                          ? "Pack"
+                                          : starterMode &&
+                                              (slotKey === "13_armor_torso.png" ||
+                                                slotKey === "01b_weapon_back.png")
+                                            ? "Kit"
+                                            : "Race"
+                                        : opt.sourceDisplayName.split(" ")[0]}
+                                    </Badge>
+                                  </button>
+                                );
+                              })}
+                                {filteredOptions.length === 0 && (
+                                  <p className="col-span-full text-xs text-muted-foreground py-2 text-center">
+                                    No styles matching &ldquo;{slotSearch[slotKey]}&rdquo;
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          )}
                         </Card>
                       );
                     })}
@@ -687,6 +1152,9 @@ export function AppearanceStudio({
                   <Label className="text-xs font-semibold uppercase tracking-wider text-primary block">
                     Body Type / Physique
                   </Label>
+                  <p className="text-[11px] text-muted-foreground">
+                    Scales your character&apos;s live torso width, shoulder mass, neck thickness, and jawline directly on the portrait canvas.
+                  </p>
                   <div className="flex flex-wrap gap-1.5">
                     {(Object.keys(BODY_TYPE_DESCRIPTIONS) as PortraitBodyType[]).map((key) => (
                       <Button
@@ -757,19 +1225,6 @@ export function AppearanceStudio({
                     className="h-8 text-xs"
                   />
                 </Card>
-
-                <Card className="p-3 border-primary/30 bg-muted/20 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="text-sm font-medium">Use Pre-Render Directly (No AI Finalizer)</div>
-                    <p className="text-xs text-muted-foreground">
-                      Skip AI portrait unification and use the Stage 1 2D bust as-is.
-                    </p>
-                  </div>
-                  <Switch
-                    checked={renderOptions.usePreRenderOnly}
-                    onCheckedChange={(checked) => updateRenderOptions({ usePreRenderOnly: checked })}
-                  />
-                </Card>
               </div>
             </ScrollArea>
           </TabsContent>
@@ -778,24 +1233,307 @@ export function AppearanceStudio({
           <TabsContent value="colors" className="mt-3">
             <ScrollArea className="h-[460px] pr-3">
               <div className="space-y-4">
+                {/* Palette Harmonizer & Smoothing Card */}
+                <Card className="p-3 bg-primary/5 border-primary/30 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <h4 className="font-cinzel font-semibold text-sm text-primary flex items-center gap-1.5">
+                        <Wand2 className="w-4 h-4" />
+                        Skin-Match &amp; Palette Smoothing
+                      </h4>
+                      <p className="text-[11px] text-muted-foreground">
+                        Harmonize frills, crests, manes &amp; mismatched gear seams into one cohesive artwork palette.
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-6 text-xs px-2"
+                      onClick={clearPaletteOverride}
+                    >
+                      Reset Defaults
+                    </Button>
+                  </div>
+
+                  {activeChar.raceId !== "argonian" && activeChar.raceId !== "khajiit" && (
+                    <div className="flex items-center justify-between rounded-md border border-border/70 px-2.5 py-2 bg-background/40">
+                      <div className="pr-2">
+                        <div className="text-xs font-medium">Sync Brows &amp; Beard to Hair</div>
+                        <div className="text-[11px] text-muted-foreground">
+                          Keeps eyebrows and beard color automatically synced to active hair pigment
+                        </div>
+                      </div>
+                      <Switch
+                        aria-label="Color Studio Sync Brows & Beard to Hair"
+                        checked={activePaletteOpts.syncBrowsAndBeardToHair ?? true}
+                        onCheckedChange={(checked) =>
+                          updatePaletteOptions({ syncBrowsAndBeardToHair: checked })
+                        }
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between rounded-md border border-border/70 px-2.5 py-2 bg-background/40">
+                    <div className="pr-2">
+                      <div className="text-xs font-medium">Match Frills / Mane to Skin</div>
+                      <div className="text-[11px] text-muted-foreground">
+                        Matches dorsal fins, gill frills, or fur to live face color (horns/beads untouched)
+                      </div>
+                    </div>
+                    <Switch
+                      aria-label="Color Studio Match Frills to Skin"
+                      checked={Boolean(activePaletteOpts.matchHairToSkin)}
+                      onCheckedChange={(checked) =>
+                        updatePaletteOptions({
+                          matchHairToSkin: checked,
+                          seamBlend: checked
+                            ? Math.max(activePaletteOpts.seamBlend ?? 0, activeChar.raceId === "argonian" ? 65 : 40)
+                            : activePaletteOpts.seamBlend,
+                        })
+                      }
+                    />
+                  </div>
+
+                  {activePaletteOpts.matchHairToSkin && (
+                    <div className="space-y-1.5 rounded-md border border-border/60 p-2 bg-background/30">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-medium text-muted-foreground">
+                          Horn / Bone / Trim Accent
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <input
+                            type="color"
+                            aria-label="Horn Accent Color Picker"
+                            value={activePaletteOpts.hairAccentHex || "#b88d58"}
+                            onChange={(e) => updatePaletteOptions({ hairAccentHex: e.target.value })}
+                            className="h-6 w-8 rounded border border-border bg-transparent cursor-pointer p-0"
+                          />
+                          {activePaletteOpts.hairAccentHex && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="h-6 text-[10px] px-1.5"
+                              onClick={() => updatePaletteOptions({ hairAccentHex: undefined })}
+                            >
+                              Natural
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {HORN_ACCENT_PRESETS.map((preset) => {
+                          const isSelected =
+                            (preset.hex || undefined) === (activePaletteOpts.hairAccentHex || undefined);
+                          return (
+                            <button
+                              key={preset.id}
+                              type="button"
+                              onClick={() => updatePaletteOptions({ hairAccentHex: preset.hex })}
+                              className={`flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] transition-colors ${
+                                isSelected
+                                  ? "border-primary bg-primary/15 text-foreground font-medium"
+                                  : "border-border bg-muted/30 hover:border-primary text-muted-foreground"
+                              }`}
+                            >
+                              {preset.hex && (
+                                <span
+                                  className="w-2.5 h-2.5 rounded-full border border-white/30"
+                                  style={{ backgroundColor: preset.hex }}
+                                />
+                              )}
+                              {preset.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
+                        <span>Root Seam Blending</span>
+                        <span>{activePaletteOpts.seamBlend ?? 0}%</span>
+                      </div>
+                      <Slider
+                        aria-label="Root Seam Blending"
+                        min={0}
+                        max={100}
+                        step={5}
+                        value={[activePaletteOpts.seamBlend ?? 0]}
+                        onValueChange={([v]) => updatePaletteOptions({ seamBlend: v })}
+                      />
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
+                        <span>Palette Smoothing</span>
+                        <span>{activePaletteOpts.paletteSmoothing ?? 0}%</span>
+                      </div>
+                      <Slider
+                        aria-label="Palette Smoothing"
+                        min={0}
+                        max={100}
+                        step={5}
+                        value={[activePaletteOpts.paletteSmoothing ?? 0]}
+                        onValueChange={([v]) => updatePaletteOptions({ paletteSmoothing: v })}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-medium text-muted-foreground">
+                        Ambient Light Harmonizer
+                      </span>
+                      <input
+                        type="color"
+                        aria-label="Ambient Harmonize Color Picker"
+                        value={activePaletteOpts.harmonizeHex || "#3b5d82"}
+                        onChange={(e) => updatePaletteOptions({ harmonizeHex: e.target.value })}
+                        className="h-5 w-7 rounded border border-border bg-transparent cursor-pointer p-0"
+                      />
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {HARMONIZE_TEMP_PRESETS.map((preset) => {
+                        const isSelected =
+                          (preset.hex || undefined) === (activePaletteOpts.harmonizeHex || undefined);
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => updatePaletteOptions({ harmonizeHex: preset.hex })}
+                            className={`flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] transition-colors ${
+                              isSelected
+                                ? "border-primary bg-primary/15 text-foreground font-medium"
+                                : "border-border bg-muted/30 hover:border-primary text-muted-foreground"
+                            }`}
+                          >
+                            {preset.hex && (
+                              <span
+                                className="w-2.5 h-2.5 rounded-full border border-white/30"
+                                style={{ backgroundColor: preset.hex }}
+                              />
+                            )}
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </Card>
+
+                {/* Whole-Character Color Palettes */}
+                <Card className="p-3 bg-card/60 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <h4 className="font-cinzel font-semibold text-sm text-primary">
+                        Whole-Character Color Palettes
+                      </h4>
+                      <p className="text-[11px] text-muted-foreground">
+                        1-click Tamrielic palettes across skin, frills/hair, armor, cloaks &amp; lighting.
+                      </p>
+                    </div>
+                    {activePaletteOpts.presetId && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="h-6 text-xs px-2"
+                        onClick={clearPaletteOverride}
+                      >
+                        Clear Palette
+                      </Button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {CHARACTER_PALETTES.map((palette) => {
+                      const isActive = activePaletteOpts.presetId === palette.id;
+                      return (
+                        <button
+                          key={palette.id}
+                          type="button"
+                          onClick={() => applyCharacterPalette(palette)}
+                          title={palette.description}
+                          className={`text-left px-2.5 py-2 rounded-md border text-xs transition-all flex items-center justify-between gap-2 ${
+                            isActive
+                              ? "border-primary bg-primary/15 text-foreground font-medium"
+                              : "border-border/70 bg-muted/20 hover:bg-muted/50 text-muted-foreground"
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <div className="truncate text-foreground font-medium text-xs">
+                              {palette.name}
+                            </div>
+                            <div className="truncate text-[10px] text-muted-foreground">
+                              {palette.paletteOptions.matchHairToSkin ? "Matches frills/mane to skin" : "Harmonized multi-tone"}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-0.5 flex-shrink-0">
+                            {palette.swatches.map((hex, sIdx) => (
+                              <span
+                                key={`${palette.id}-sw-${sIdx}`}
+                                className="w-3 h-3 rounded-full border border-white/30"
+                                style={{ backgroundColor: hex }}
+                              />
+                            ))}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </Card>
+
+                {/* Per-Group Pigment & Direct Hex Color Pickers */}
                 {TINT_GROUP_LABELS.map(({ key, label }) => {
                   const tint = value.tints?.[key] || DEFAULT_TINT;
                   const presets = TINT_PRESETS[key];
+                  const customHex = activePaletteOpts.groupColors?.[key];
                   return (
                     <Card key={key} className="p-3 bg-card/60 space-y-3">
-                      <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="font-cinzel font-semibold text-sm text-primary flex items-center gap-1.5">
                           <Palette className="w-4 h-4" />
                           {label}
+                          {key === "hair" && activePaletteOpts.matchHairToSkin && (
+                            <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+                              Matched to Skin
+                            </Badge>
+                          )}
+                          {customHex && (
+                            <Badge variant="outline" className="text-[10px] px-1.5 py-0 font-mono">
+                              {customHex.toUpperCase()}
+                            </Badge>
+                          )}
                         </h4>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          className="h-6 text-xs px-2"
-                          onClick={() => handleTintChange(key, DEFAULT_TINT)}
-                        >
-                          Reset
-                        </Button>
+                        <div className="flex items-center gap-1.5">
+                          <label className="flex items-center gap-1 text-[11px] text-muted-foreground cursor-pointer">
+                            <span>Color:</span>
+                            <input
+                              type="color"
+                              aria-label={`${label} Color Picker`}
+                              value={customHex || presets[0]?.swatch || "#888888"}
+                              onChange={(e) => handleGroupColorChange(key, e.target.value)}
+                              className="h-6 w-8 rounded border border-border bg-transparent cursor-pointer p-0"
+                            />
+                          </label>
+                          {customHex && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="h-6 text-xs px-1.5"
+                              onClick={() => handleGroupColorChange(key, null)}
+                            >
+                              Clear Hex
+                            </Button>
+                          )}
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-6 text-xs px-2"
+                            onClick={() => handleResetGroupTint(key)}
+                          >
+                            Reset
+                          </Button>
+                        </div>
                       </div>
 
                       <div className="flex flex-wrap gap-1.5">
@@ -803,7 +1541,21 @@ export function AppearanceStudio({
                           <button
                             key={preset.name}
                             type="button"
-                            onClick={() => handleTintChange(key, preset.tint)}
+                            onClick={() => {
+                              if (key === "hair") {
+                                const isNatural =
+                                  preset.tint.hueRotate === 0 &&
+                                  preset.tint.saturate === 100 &&
+                                  preset.tint.brightness === 100;
+                                if (isNatural) {
+                                  handleResetGroupTint("hair");
+                                } else {
+                                  handleGroupColorChange("hair", preset.swatch);
+                                }
+                                return;
+                              }
+                              handleTintChange(key, preset.tint);
+                            }}
                             className="flex items-center gap-1.5 px-2 py-1 rounded-full border border-border bg-muted/30 hover:border-primary text-[11px]"
                           >
                             <span
@@ -862,18 +1614,6 @@ export function AppearanceStudio({
               </div>
             </ScrollArea>
           </TabsContent>
-
-          {!hideRenderTab && (
-            <TabsContent value="render" className="mt-3">
-              <ScrollArea className="h-[460px] pr-3">
-                <FinalRenderPanel
-                  portrait={value}
-                  onChange={onChange}
-                  sheetContext={sheetContext}
-                />
-              </ScrollArea>
-            </TabsContent>
-          )}
         </Tabs>
       </div>
     </div>

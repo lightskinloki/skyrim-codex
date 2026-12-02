@@ -14,10 +14,11 @@ import { CreatorSummaryPanel } from "./creator/CreatorSummaryPanel";
 import { Race, StandingStone, Kit, CharacterSkill, Character, PortraitConfig } from "@/types/character";
 import { races } from "@/data/races";
 import { standingStones } from "@/data/standingStones";
-import { kits } from "@/data/kits";
+import { kits, mergeWithStandardAdventurersPack } from "@/data/kits";
 import { skills } from "@/data/skills";
-import { calculateFinalStats, calculateMaxHP, calculateMaxFP, calculateTotalDR } from "@/utils/characterCalculations";
-import { buildDefaultPortraitConfig, loadPortraitCatalog, raceToCharacterId } from "@/lib/portraitCatalog";
+import { calculateFinalStats, calculateMaxHP, calculateMaxFP } from "@/utils/characterCalculations";
+import { buildRandomizedPortraitConfig, loadPortraitCatalog, raceToCharacterId } from "@/lib/portraitCatalog";
+import { normalizeEquipmentEquippedState, resolveCanonicalWeapon, syncPortraitWithEquipment } from "@/lib/canonicalGear";
 
 interface CharacterCreatorModalProps {
   isOpen: boolean;
@@ -40,7 +41,7 @@ const STEP_TITLES = [
   "Choose Your Skills",
   "Choose Your Starting Kit",
   "Customize Starter Appearance",
-  "Finalize & Render Portrait",
+  "Finalize Your Character",
 ];
 
 export function CharacterCreatorModal({ isOpen, onClose, onCharacterCreated }: CharacterCreatorModalProps) {
@@ -91,15 +92,22 @@ export function CharacterCreatorModal({ isOpen, onClose, onCharacterCreated }: C
     setCreatorState((prev) => ({
       ...prev,
       selectedRace: race,
-      portrait: prev.selectedRace?.id === race.id ? prev.portrait : undefined,
+      portrait: undefined,
     }));
     loadPortraitCatalog().then((catalog) => {
-      const targetId = raceToCharacterId(race.id, "female");
+      const gender = Math.random() < 0.5 ? "female" : "male";
+      const targetId = raceToCharacterId(race.id, gender);
       const entry = catalog.characters.find((c) => c.id === targetId) || catalog.characters[0];
       if (!entry) return;
       setCreatorState((prev) => {
         if (prev.selectedRace?.id !== race.id || prev.portrait) return prev;
-        return { ...prev, portrait: buildDefaultPortraitConfig(entry) };
+        return {
+          ...prev,
+          portrait: buildRandomizedPortraitConfig(catalog, entry, {
+            starterMode: true,
+            selectedKit: prev.selectedKit,
+          }),
+        };
       });
     });
   };
@@ -125,9 +133,35 @@ export function CharacterCreatorModal({ isOpen, onClose, onCharacterCreated }: C
       };
     });
 
-    const maxHP = calculateMaxHP(finalStats, creatorState.selectedStone, creatorState.selectedRace, allSkills);
-    const maxFP = calculateMaxFP(finalStats, creatorState.selectedStone, creatorState.selectedRace, allSkills);
-    const totalDR = calculateTotalDR(creatorState.selectedKit.equipment, creatorState.selectedStone);
+    let initialEquipment = normalizeEquipmentEquippedState(creatorState.selectedKit.equipment);
+    // Honor Step 5 weapon choices: "None" (null) starts weapons sheathed; a chosen weapon switches active main hand
+    const previewWeaponUrl = creatorState.portrait?.slots?.["01b_weapon_back.png"];
+    if (previewWeaponUrl === null) {
+      initialEquipment = initialEquipment.map((item) =>
+        item.type === "weapon" && item.id !== "khajiit-claws"
+          ? { ...item, equipped: false }
+          : item
+      );
+    } else if (previewWeaponUrl) {
+      const chosenWeapon = initialEquipment.find(
+        (item) => item.type === "weapon" && resolveCanonicalWeapon(item.name)?.url === previewWeaponUrl
+      );
+      if (chosenWeapon && !chosenWeapon.equipped) {
+        initialEquipment = initialEquipment.map((item) =>
+          item.type === "weapon" ? { ...item, equipped: item.id === chosenWeapon.id } : item
+        );
+      }
+    }
+    const syncedPortrait = creatorState.portrait
+      ? syncPortraitWithEquipment(creatorState.portrait, initialEquipment)
+      : undefined;
+
+    const maxHP = calculateMaxHP(finalStats, creatorState.selectedStone, creatorState.selectedRace, allSkills, {
+      equipment: initialEquipment,
+    } as Character);
+    const maxFP = calculateMaxFP(finalStats, creatorState.selectedStone, creatorState.selectedRace, allSkills, {
+      equipment: initialEquipment,
+    } as Character);
 
     const newCharacter: Character = {
       id: `character-${Date.now()}`,
@@ -142,28 +176,20 @@ export function CharacterCreatorModal({ isOpen, onClose, onCharacterCreated }: C
         fp: { current: maxFP, max: maxFP }
       },
       skills: allSkills,
-      equipment: creatorState.selectedKit.equipment,
+      equipment: initialEquipment,
       inventory: {
         gold: creatorState.selectedKit.gold,
-        items: creatorState.selectedKit.items
+        items: mergeWithStandardAdventurersPack(creatorState.selectedKit.items)
       },
       progression: {
         combatProwessUnlocked: { adept: false, expert: false, master: false },
         arcaneStudiesUnlocked: { adept: false, expert: false, master: false }
       },
-      portrait: creatorState.portrait,
+      portrait: syncedPortrait,
     };
 
     onCharacterCreated(newCharacter);
     onClose();
-  };
-
-  const sheetContext = {
-    name: creatorState.characterName,
-    race: creatorState.selectedRace || undefined,
-    standingStone: creatorState.selectedStone || undefined,
-    skills: creatorState.selectedSkills,
-    equipment: creatorState.selectedKit?.equipment,
   };
 
   const renderStepContent = () => {
@@ -198,7 +224,17 @@ export function CharacterCreatorModal({ isOpen, onClose, onCharacterCreated }: C
           <KitSelection
             kits={kits}
             selectedKit={creatorState.selectedKit}
-            onKitSelect={(kit) => setCreatorState(prev => ({ ...prev, selectedKit: kit }))}
+            onKitSelect={(kit) =>
+              setCreatorState((prev) => {
+                if (!prev.portrait) {
+                  return { ...prev, selectedKit: kit };
+                }
+                const synced = syncPortraitWithEquipment(prev.portrait, kit.equipment);
+                synced.slots["14_cloak_mantle.png"] = null;
+                synced.slots["16_headgear_horns.png"] = null;
+                return { ...prev, selectedKit: kit, portrait: synced };
+              })
+            }
           />
         );
       case 4:
@@ -209,8 +245,7 @@ export function CharacterCreatorModal({ isOpen, onClose, onCharacterCreated }: C
             onChange={(portrait) => setCreatorState((prev) => ({ ...prev, portrait }))}
             allowSkeletonSwitch={false}
             starterMode={true}
-            hideRenderTab={true}
-            sheetContext={sheetContext}
+            selectedKit={creatorState.selectedKit}
           />
         );
       case 5:
@@ -219,8 +254,6 @@ export function CharacterCreatorModal({ isOpen, onClose, onCharacterCreated }: C
             characterName={creatorState.characterName}
             onNameChange={(name) => setCreatorState(prev => ({ ...prev, characterName: name }))}
             portrait={creatorState.portrait}
-            onPortraitChange={(portrait) => setCreatorState((prev) => ({ ...prev, portrait }))}
-            sheetContext={sheetContext}
             fallbackRaceImage={creatorState.selectedRace?.image}
           />
         );

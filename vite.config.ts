@@ -14,11 +14,7 @@ export default defineConfig(({ mode }) => ({
       "/api": { target: "http://localhost:8787", ws: true },
     },
   },
-  plugins: [
-    react(),
-    mode === 'development' &&
-    componentTagger(),
-  ].filter(Boolean),
+  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

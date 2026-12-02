@@ -1,4 +1,62 @@
-import { Stats, Character, Race, StandingStone, CharacterSkill } from "@/types/character";
+import { Stats, Character, CharacterTier, Equipment, Race, StandingStone, CharacterSkill } from "@/types/character";
+
+function sumResourceBonusesFromText(text?: string): { hp: number; fp: number } {
+  if (!text) return { hp: 0, fp: 0 };
+  let hp = 0;
+  let fp = 0;
+  for (const m of text.matchAll(/\+(\d+)\s*(?:to\s+your\s+)?(?:max(?:imum)?\s+)?(hp|fp)\b/gi)) {
+    const val = Number(m[1]) || 0;
+    if (m[2].toLowerCase() === "hp") hp += val;
+    else fp += val;
+  }
+  return { hp, fp };
+}
+
+export function getEquippedArmorResourceBonuses(equipment?: Equipment[]): { hp: number; fp: number } {
+  if (!equipment || equipment.length === 0) return { hp: 0, fp: 0 };
+  const armors = equipment.filter((item) => item.type === "armor");
+  const hasExplicitEquipped = armors.some((item) => typeof item.equipped === "boolean");
+  const activeArmors = hasExplicitEquipped
+    ? armors.filter((item) => item.equipped === true)
+    : armors.slice(0, 1);
+
+  let hp = 0;
+  let fp = 0;
+  for (const item of activeArmors) {
+    const descBonus = sumResourceBonusesFromText(item.description);
+    const enchantmentText =
+      typeof item.enchantment === "string"
+        ? item.enchantment
+        : item.enchantment
+        ? `${item.enchantment.name || ""} ${item.enchantment.description || ""}`
+        : undefined;
+    const enchBonus = sumResourceBonusesFromText(enchantmentText);
+    const norm = item.name.trim().toLowerCase();
+
+    if (descBonus.hp > 0) {
+      hp += descBonus.hp;
+    } else if (
+      norm === "studded armor" ||
+      norm === "scaled armor" ||
+      norm === "banded iron armor"
+    ) {
+      hp += 1;
+    }
+
+    if (descBonus.fp > 0) {
+      fp += descBonus.fp;
+    } else if (norm === "novice robes") {
+      fp += 2;
+    } else if (norm === "elven armor") {
+      fp += 1;
+    }
+
+    hp += enchBonus.hp;
+    fp += enchBonus.fp;
+  }
+
+  return { hp, fp };
+}
 
 export function calculateFinalStats(baseStats: Stats, race: Race): Stats {
   const finalStats = { ...baseStats };
@@ -30,7 +88,7 @@ export function calculateMaxHP(
   }
   
   // Combat Prowess Adept bonus
-  if (character?.progression.combatProwessUnlocked.adept) {
+  if (character?.progression?.combatProwessUnlocked?.adept) {
     maxHP += 2;
   }
   
@@ -43,7 +101,10 @@ export function calculateMaxHP(
   if (character?.progression?.resourceTraining?.hp) {
     maxHP += character.progression.resourceTraining.hp;
   }
-  
+
+  // Equipped armor Max HP bonus (e.g. Studded/Scaled/Banded Iron +1 HP, enchantments)
+  maxHP += getEquippedArmorResourceBonuses(character?.equipment).hp;
+
   return Math.max(1, maxHP); // Minimum 1 HP
 }
 
@@ -76,7 +137,10 @@ export function calculateMaxFP(
     if (character?.progression?.resourceTraining?.fp) {
       maxFP += character.progression.resourceTraining.fp;
     }
-    
+
+    // Equipped armor/robes Max FP bonus (e.g. Novice Robes +2 FP, Elven Armor +1 FP)
+    maxFP += getEquippedArmorResourceBonuses(character?.equipment).fp;
+
     return Math.max(1, maxFP);
   }
   
@@ -99,7 +163,7 @@ export function calculateMaxFP(
   }
 
   // Combat Prowess Expert bonus (FP)
-  if (character?.progression.combatProwessUnlocked.expert) {
+  if (character?.progression?.combatProwessUnlocked?.expert) {
     maxFP += 2;
   }
   
@@ -107,16 +171,26 @@ export function calculateMaxFP(
   if (character?.progression?.resourceTraining?.fp) {
     maxFP += character.progression.resourceTraining.fp;
   }
-  
+
+  // Equipped armor/robes Max FP bonus (e.g. Novice Robes +2 FP, Elven Armor +1 FP)
+  maxFP += getEquippedArmorResourceBonuses(character?.equipment).fp;
+
   return Math.max(1, maxFP); // Minimum 1 FP
 }
 
-export function calculateTotalDR(equipment: any[], standingStone: StandingStone): number {
+export function calculateTotalDR(equipment: Equipment[], standingStone: StandingStone): number {
   // A shield's `dr` is its bracing bonus, not passive armour: the books list it
   // under "Bracing Bonus" and only while bracing (players guide 823-824,
   // Gear → Shields). Counting it here would give every shield two lives.
-  let totalDR = equipment.reduce(
-    (total, item) => total + (item.type === 'shield' ? 0 : item.dr || 0),
+  // Only equipped armor contributes passive DR (never stack carried spares).
+  const armorCandidates = equipment.filter((item) => item.type !== "shield" && item.dr !== undefined);
+  const hasExplicitEquipped = armorCandidates.some((item) => typeof item.equipped === "boolean");
+  const activeArmors = hasExplicitEquipped
+    ? armorCandidates.filter((item) => item.equipped === true)
+    : armorCandidates.slice(0, 1);
+
+  let totalDR = activeArmors.reduce(
+    (total, item) => total + (item.dr || 0),
     0,
   );
   
@@ -132,12 +206,12 @@ export function getMaxApprenticeSkills(standingStone: StandingStone): number {
   return standingStone.id === "lover" ? 4 : 3;
 }
 
-export function getCharacterTier(totalAp: number): string {
-  if (totalAp >= 12) return 'Legendary';
-  if (totalAp >= 7) return 'Master';
-  if (totalAp >= 5) return 'Expert';
-  if (totalAp >= 3) return 'Adept';
-  if (totalAp >= 1) return 'Apprentice';
+export function getCharacterTier(totalAp: number): CharacterTier {
+  if (totalAp >= 25) return 'Mythic';
+  if (totalAp >= 15) return 'Master';
+  if (totalAp >= 9) return 'Expert';
+  if (totalAp >= 6) return 'Adept';
+  if (totalAp >= 3) return 'Apprentice';
   return 'Novice';
 }
 
@@ -175,7 +249,7 @@ export function getKhajiitClawDamage(ap: number): number {
     case 'Adept': return 4;
     case 'Expert': return 5;
     case 'Master':
-    case 'Legendary': return 6;
+    case 'Mythic': return 6;
     default: return 2;
   }
 }

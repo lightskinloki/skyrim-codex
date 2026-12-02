@@ -25,6 +25,7 @@ export function LoadCharacterModal({
       case 'Adept': return 'bg-red-500/20 text-red-300';
       case 'Expert': return 'bg-purple-500/20 text-purple-300';
       case 'Master': return 'bg-orange-500/20 text-orange-300';
+      case 'Mythic':
       case 'Legendary': return 'bg-primary/20 text-primary';
       default: return 'bg-gray-500/20 text-gray-300';
     }

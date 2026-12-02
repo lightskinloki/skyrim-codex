@@ -1,491 +1,153 @@
-/* Generated session CONTENT. Rebuild from build_return_session.ts. */
+/* Generated session content only: build_continuation_review.ts. TONIGHT 30 NOVEMBER. */
 import type { CampaignModule } from "@/types/campaign";
 export const BLEEDING_STAIR_RETURN: CampaignModule = {
-  "id": "bleeding-return:tonight-reviewed",
-  "name": "The Bleeding Stair — Tonight · Gaelen at the Root · Reviewed",
+  "id": "bleeding-return:tonight-2026-11-30",
+  "name": "The Bleeding Stair — TONIGHT · 30 November",
   "scenes": [
     {
-      "id": "bleeding-return:recap-1",
-      "title": "01 — Returning to the mountain",
-      "type": "set-piece",
-      "kind": "scene",
-      "blocks": [
-        {
-          "id": "9b197c5b-763b-4e76-a1fa-ed8ab545684b",
-          "kind": "readAloud",
-          "paragraphs": [
-            "All right. It’s been over a month. We’re going to walk back through how you got here before we start taking turns again. Ask questions as we go.",
-            "You’re underneath High Hrothgar, fighting Jasper Avalon while Gaelen continues the ritual. To get back to that room, we’re going to start with the journey out of Riften."
-          ]
-        },
-        {
-          "id": "fa905d37-16ba-4b96-9be1-812186c8bf2b",
-          "kind": "gmNote",
-          "text": "Read the blue blocks. Section breaks are places to look up and allow contributions; continue without asking the players to remember anything. Nothing advances during re-establishment. Clarifications do not cost turns, FP, or ritual time."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b1",
-          "description": "Continue the recap",
-          "targetSceneId": "bleeding-return:recap-2"
-        }
-      ],
-      "tags": [],
+      "id": "continuation-review:decisions",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "title": "START — tonight at a glance",
+      "subtitle": "Resume the fight. Companion scenes use actual openings; no replay of GEAR’s decision.",
+      "type": "social",
+      "kind": "conversation",
       "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "Approved spoken re-establishment. Approximately twelve minutes across sections 01–09, with room for questions. Play remains paused throughout."
-    },
-    {
-      "id": "bleeding-return:recap-2",
-      "title": "02 — The road to Ivarstead",
-      "type": "set-piece",
-      "kind": "scene",
       "blocks": [
         {
-          "id": "cbb07239-2f0f-42d3-a9e7-cd0f15eb2d1a",
+          "id": "continuation-review:b55",
           "kind": "readAloud",
           "paragraphs": [
-            "You left Riften with Esbern, Mila, and the company. Klimmek had brought word of the mountain: black sap bleeding from the stones along the pilgrimage route, strange figures on the Steps, and something happening to time itself.",
-            "Esbern spread his map out on the cart and compared what he knew with what you had encountered. The dragons and the corruption were separate threats. He wanted the Dragonstone from Bleak Falls Barrow so he could locate the dragon graves. You were going to Ivarstead first.",
-            "On the road, you stopped with Ahkari’s caravan.",
-            "There was saffron-and-lavender tea. You traded, bought equipment, and sat around the fire while Ahkari told the children a story about Thornheart Grove. Partway through, she learned the Lanterns were sitting in front of her. Ismara made ice figures to cast the story’s shadows against the tents.",
-            "The children acted it out afterward. Mila joined them and chose to play Saijah, riding the little ice wolf Ismara made for her.",
-            "That was also where Orion and Nora got together, and where Saijah and Varon spoke about being able to depend on him. Saijah tried skooma at the caravan and bought more before you left.",
-            "Then you reached Ivarstead."
+            "The Lanterns were still fighting Jasper. Gaelen was still at the working. The anchors remained under attack."
           ]
         },
         {
-          "id": "7855d520-90d0-4e95-9243-7c81c54a5ab4",
-          "kind": "gmNote",
-          "text": "Source: The Narrative/chapter 25.txt, the map briefing, caravan story, camp conversations, and skooma sections. Klimmek’s hook is recorded in choice gate 3/gate 3, Fire B. Do not add private camp conversations to the shared recap."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b2",
-          "description": "Continue the recap",
-          "targetSceneId": "bleeding-return:recap-3"
-        }
-      ],
-      "tags": [],
-      "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "Riften, Esbern’s map, and the caravan evening before the climb."
-    },
-    {
-      "id": "bleeding-return:recap-3",
-      "title": "03 — What was happening to the town",
-      "type": "set-piece",
-      "kind": "scene",
-      "blocks": [
-        {
-          "id": "d0da00f6-5ac1-4c1d-af76-55d5577010ca",
-          "kind": "readAloud",
-          "paragraphs": [
-            "You crossed the bridge into a town with doors hanging open and houses abandoned halfway through ordinary life.",
-            "A meal was still laid out on a table. A door bar had snapped. Drag marks crossed the floor. In another house, a child’s shutters had been torn away. At the miller’s house, a wooden toy lay unfinished among its shavings.",
-            "You found the journal counting the town’s households.",
-            "It began with nineteen households and sixty-one people. As the entries continued, people disappeared, left, or tried to get help. Someone else took over writing when the first writer failed to return. The last entry counted three households and ten residents.",
-            "A woman at the stable tried to wave you inside. She saw something approaching behind you and shut the door.",
-            "Five creatures appeared in the street. They had beaked faces, horns, and three-clawed hands. Fire did little to them. You fought them with ice and lightning, and as they died, their bodies changed through other shapes—including human ones—before coming apart.",
-            "Inside the inn, the survivors had barred the windows and crowded together around the fire. Wilhelm told you about the escort that had tried to reach Riften. Four people came back. Temba hadn’t.",
-            "You investigated the wreck outside town and found more evidence of what had happened.",
-            "Wilhelm gave you Klimmek’s supply pack. He wanted you to reach the Greybeards and ask them to come down. He was staying with the people in the inn.",
-            "You crossed the bridge again and began climbing."
-          ]
-        },
-        {
-          "id": "6f7206c8-8a2b-406b-8535-8418dac65547",
-          "kind": "gmNote",
-          "text": "Source: The Narrative/chapter 26.txt, Parts I–III and V. Keep Temba’s absence distinct from a confirmed death. Do not disclose Alfonso’s concealed infection of the old woman."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b3",
-          "description": "Continue the recap",
-          "targetSceneId": "bleeding-return:recap-4"
-        }
-      ],
-      "tags": [],
-      "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "The abandoned houses, transformed attackers, and survivors waiting for help."
-    },
-    {
-      "id": "bleeding-return:recap-4",
-      "title": "04 — The Steps",
-      "type": "set-piece",
-      "kind": "scene",
-      "blocks": [
-        {
-          "id": "b4c5c904-60cf-48ba-b6e7-409afd2440c9",
-          "kind": "readAloud",
-          "paragraphs": [
-            "The mountain’s distortion became something you could watch happening.",
-            "Snow fell upward. Mila grew as you travelled. People aged at different rates. The horses changed too. Mable became grey and started favoring a leg.",
-            "Ismara noticed Mila and Balthazzar were changing together. You worked out that contact mattered, and tied yourselves together with rope so the company could share what happened instead of drifting apart.",
-            "You encountered the shard-bearing people guarding the path. They described themselves as protectors, keeping outsiders from interrupting a ceremony. Some had escaped lives they spoke about quite openly. They carried black crystal grown through their bodies.",
-            "Those shards let them work with the mountain’s distorted time. During the fighting, they could deliberately take extra actions at a cost to themselves.",
-            "You fought them on the narrow mountainside. People were thrown toward the drop. Orion broke spell concentration with his music. Ylva transformed. Ismara intercepted a firestorm. Saijah brought down the remaining zealot.",
-            "The crystal was woven through those people. When you removed it, their bodies aged and changed until they came apart.",
-            "Alfonso gained the obsidian skeleton he could use as a body.",
-            "During that encounter, GEAR went over the edge. By the time you noticed he was missing, he had already begun making his way back up alone. Ismara later worked on ways to help him travel safely over the ice.",
-            "You continued upward."
-          ]
-        },
-        {
-          "id": "de1deb2a-e072-41f1-b5af-6ec8b091cc25",
-          "kind": "gmNote",
-          "text": "Source: The Narrative/chapter 27.txt, Parts I–V; chapter 28.txt, Part I. GEAR’s fall is an established event, not a new accusation or forced interpretation of the party’s intentions."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b4",
-          "description": "Continue the recap",
-          "targetSceneId": "bleeding-return:recap-5"
-        }
-      ],
-      "tags": [],
-      "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "Temporal changes, the rope, the shard-bearing defenders, and GEAR’s fall."
-    },
-    {
-      "id": "bleeding-return:recap-5",
-      "title": "05 — The other stair and High Hrothgar",
-      "type": "set-piece",
-      "kind": "scene",
-      "blocks": [
-        {
-          "id": "d4f0243c-2942-403d-a167-5b806972d1d5",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Saijah followed the white stag away from the marked path. She summoned a gull, named her Petunia, and sent word back to the company.",
-            "The stag led her to another stairway and an old inscription. It described a door beneath the summit that would open to a company speaking together in true need.",
-            "You chose to take that route.",
-            "Along it were the animal totems: enormous carvings, and living animals larger than their ordinary counterparts. Ylva stopped before the fox carving. You took rubbings as you passed. Saijah’s headache eased for a time.",
-            "The route eventually rejoined the main Steps, where you encountered the troll.",
-            "You tried to pass it under magical concealment. Moving Bjorn and Mable left a trail in the snow. The troll followed it and struck them.",
-            "Mable died there.",
-            "You drew the troll away long enough to get clear and continued to High Hrothgar.",
-            "Arngeir recognized Klimmek’s pack. You told him about Ivarstead and asked the Greybeards to intervene. You argued with them about what was happening below.",
-            "Their answer remained that the Voice was not for this.",
-            "Arngeir did explain that something was attacking the root of the mountain. The Throat was one of the Towers holding the world together. A door beneath the monastery led toward the working.",
-            "That door was inside the troll’s den."
-          ]
-        },
-        {
-          "id": "6e3494ed-af20-4f2f-ba73-115a1eea05f5",
-          "kind": "gmNote",
-          "text": "Source: The Narrative/chapter 28.txt, Parts II–VI. Recount the first pass by the troll before the return fight; do not collapse the two visits into one battle."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b5",
-          "description": "Continue the recap",
-          "targetSceneId": "bleeding-return:recap-6"
-        }
-      ],
-      "tags": [],
-      "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "Petunia, the totems, Mable’s death, and the Greybeards’ answer."
-    },
-    {
-      "id": "bleeding-return:recap-6",
-      "title": "06 — Returning to the den",
-      "type": "set-piece",
-      "kind": "scene",
-      "blocks": [
-        {
-          "id": "6369f883-99e8-4f92-a6c5-d1491967572c",
-          "kind": "readAloud",
-          "paragraphs": [
-            "You went back down and fought the troll.",
-            "The black sap changed its body as the fight continued. New arms grew from it. Your attacks stripped its defenses. Ismara used telekinesis to work a blade against it. Alfonso attacked with fire. Orion’s music, the atronachs, and the rest of the company kept pressure on it.",
-            "Orion went down and Varon brought him back. Other members of the company were injured and pulled back into the fight.",
-            "Saijah took skooma and attacked from the air.",
-            "When the troll began drawing Mable’s remains into its body, Bjorn charged it and tore her free. He later put himself between the creature and Ylva, taking a blow that almost killed him.",
-            "Saijah delivered the finishing shot.",
-            "Afterward, Ismara collected the black sap in an ice container. Bjorn knelt with Mable’s remains against his chest. Mila put her arms around him.",
-            "Saijah tried to join them. Mila held out a hand and stopped her.",
-            "At the sealed wall, Hircine offered Saijah relief from the noise and pain in her head. He wanted the hawk talon. He also offered freedom from the consequences of taking skooma.",
-            "Ylva urged her to accept.",
-            "Saijah chose Kynareth. Hircine withdrew, and the pain and crash returned.",
-            "While the company worked on the inscription, Bjorn started loading Mable onto Balthazzar. Mila helped with the ropes. He intended to walk to Morthal and bury her in the marsh.",
-            "You asked him to stay.",
-            "You brought up Mila’s safety. You reminded him that you were trying to look after him as he had looked after you. Orion called Mable a Lantern. Ismara made an ice casket to preserve her for the journey home.",
-            "You gathered around Bjorn and held him while he cried.",
-            "He stayed with you."
-          ]
-        },
-        {
-          "id": "0311c342-d4e4-4f32-b3eb-397aebabdccf",
-          "kind": "gmNote",
-          "text": "Source: The Narrative/chapter 29.txt, the troll fight and aftermath; chapter 30.txt, Parts I–II. Do not reveal Mila’s unspoken history as the explanation for her raised hand. Burial remains owed."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b6",
-          "description": "Continue the recap",
-          "targetSceneId": "bleeding-return:recap-7"
-        }
-      ],
-      "tags": [],
-      "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "The troll fight, Hircine’s offer, and persuading Bjorn to stay."
-    },
-    {
-      "id": "bleeding-return:recap-7",
-      "title": "07 — The vault",
-      "type": "set-piece",
-      "kind": "scene",
-      "blocks": [
-        {
-          "id": "f9ad55e1-c048-4913-83b7-797205c7959c",
-          "kind": "readAloud",
-          "paragraphs": [
-            "You returned to the Greybeards for the translation, then came back to open the wall.",
-            "Every voice had to speak together. GEAR’s vocal mechanism kept a timing he couldn’t change, so everyone practiced matching him.",
-            "You spoke in his rhythm. The mountain answered, and the wall opened.",
-            "The Vault of the Return lay beyond it: Atmoran carvings, mammoth ivory, bronze tablets, and records of the original Five Hundred Companions. Ylva stood looking at the history of the order she had belonged to. Esbern began writing everything down.",
-            "Saijah found the returning arrow beneath Kyne’s hawk.",
-            "Alfonso found the funeral terrace and its scriptures: the dead laid out for birds, wolves, fungi, and decay to return them to the world. Ylva joined him there. They spoke about the wolf, the bones, and the way the Companions had treated her appetite.",
-            "Orion and Nora examined the chained musical stele. They learned that a counter-tone could break the enchanted bindings described in its inscriptions. Orion took a rubbing.",
-            "Ismara had built GEAR a mechanical harness to help him cross the ice.",
-            "Later, Bjorn asked to speak to Davinia. Ismara yielded the surface. Davinia sat beside him with her cloak around them while he looked at the hands he remembered from thirty years earlier.",
-            "She remained present afterward. She fitted Mila’s armor and found her a stone spear. Alfonso helped Mila try to make fire; she produced a shock spell instead.",
-            "Near the inner bronze doors, you found Jasper Avalon’s journal.",
-            "You had left him for dead in the Pale Lady’s tomb. The early pages described hunger, freezing, and prayers to Arkay. The later pages described rescue by the Dawn and work on five anchors beneath the mountain."
-          ]
-        },
-        {
-          "id": "f73a98f7-7c0e-41e5-bf61-55b15aa3a818",
-          "kind": "gmNote",
-          "text": "Source: The Narrative/chapter 30.txt, Parts III–IV. Keep the stele’s private patron intervention, Ismara’s private handling of Davinia, and Varon’s private plea to Alfonso out of this shared recap. The wording and order of the approved recap are preserved; the harness paragraph is a recollection of work completed before the vault."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b7",
-          "description": "Continue the recap",
-          "targetSceneId": "bleeding-return:recap-8"
-        }
-      ],
-      "tags": [],
-      "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "The company’s shared cadence, discoveries, Davinia’s return, and Jasper’s journal."
-    },
-    {
-      "id": "bleeding-return:recap-8",
-      "title": "08 — Meeting Gaelen",
-      "type": "set-piece",
-      "kind": "scene",
-      "blocks": [
-        {
-          "id": "bfefa239-d75b-433b-8319-bbf977e0a167",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Beyond the bronze doors, you found the undercroft.",
-            "Red channels crossed the floor toward the mountain’s exposed root. Black sap ran through cracks in the stone. Five obsidian anchors stood around it, with crimson-robed figures tending the working.",
-            "Gaelen welcomed you.",
-            "He knew who you were. He knew about changes you had made to yourselves. When you questioned him, he said Mehrunes Dagon had told him about you.",
-            "He described the world as a prison built from fixed laws: time, flesh, sickness, death. He argued that your victories kept people alive within those same conditions. Someone you healed could become sick again. Someone you saved would eventually die.",
-            "He wanted to change those conditions. He asked you to help him.",
-            "He spoke to Saijah about the dying roots and whether healing required allowing them to change. He spoke to Alfonso about placing his soul outside his original body. He challenged Davinia’s claim that she had acted only to protect herself, pointing to what she had done for other people.",
-            "When asked what happened if you refused, he said he would let you go and hoped you might speak again.",
-            "When questioned about the danger of his work, he said that he and his followers had chosen to risk their lives for it.",
-            "GEAR recognized something in the machinery."
-          ]
-        },
-        {
-          "id": "c8bd3931-b044-4079-a3d8-a6baf1e2c9a1",
-          "kind": "gmNote",
-          "text": "Source: The Narrative/chapter 31.txt, Parts II–IV. Present Gaelen’s claims as his claims, not objective guarantees about what the Unmaking will preserve. His invitation and the Lanterns’ responses are historical events, not instructions for their current choices."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b8",
-          "description": "Continue the recap",
-          "targetSceneId": "bleeding-return:recap-9"
-        }
-      ],
-      "tags": [],
-      "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "Restore Gaelen’s stated case and the offers the company heard."
-    },
-    {
-      "id": "bleeding-return:recap-9",
-      "title": "09 — GEAR’s objection and the paused fight",
-      "type": "combat",
-      "kind": "scene",
-      "blocks": [
-        {
-          "id": "5b09fd05-84f2-45c8-bf83-0fa259e348e3",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Gaelen asked GEAR what his makers had discovered, what had happened to them, and why he had remained.",
-            "GEAR began considering the working. He asked Alfonso and Saijah about his purpose. You told him that he could choose for himself and that you valued him as a companion.",
-            "He continued examining what was happening.",
-            "When asked whether the ritual would extinguish life, GEAR distinguished it from the event that had erased his makers. He said this would do something else.",
-            "You chose to oppose the ritual.",
-            "Alfonso told Gaelen his arguments made sense, but that he would not accept change that happened without his name on it.",
-            "One of the hooded figures revealed himself as Jasper Avalon.",
-            "Jasper said the Dawn had found him when he was freezing and praying for help. He believed they had saved him. He chose to defend them.",
-            "Jasper set his own pace within the mountain’s distorted time. He cast Daedra Flesh, summoned the needles, and attacked.",
-            "You began damaging the anchors. Jasper intercepted attacks on the working. Davinia drove him into an anchor with telekinetic force. Bjorn and Ylva also attacked the array.",
-            "GEAR asked you to stop.",
-            "He said the technology could help him understand what happened to his people. You offered to help him find answers afterward. He asked how. You continued with the attack while he considered what you had said.",
-            "Mila cast Flames during the fighting. Gaelen congratulated her and Alfonso.",
-            "Gaelen also addressed Ylva about the packs that had rejected her. She stayed with Alfonso.",
-            "Jasper completed another turn: a firestorm, lightning against Davinia, and fire against Saijah and Ylva.",
-            "Gaelen continued turning the anchor while he asked you to work together.",
-            "That is the moment we stopped."
-          ]
-        },
-        {
-          "id": "82c3e092-930b-4521-bdf6-19a3e973cc24",
-          "kind": "gmNote",
-          "text": "After the recap, let the table ask questions. Then confirm positions, resources, and conditions before resuming initiative. Play remains paused while this is done."
-        },
-        {
-          "id": "dcfd75df-f3e6-4dab-a201-77557c1b8a0c",
-          "kind": "gmNote",
-          "text": "Sources: The Narrative/chapter 31.txt; raw transcript attachment 20fe87e2-ac3e-4f3f-9f57-7ba629190005/pasted-text.txt; scratch/SCENE_22_PICKUP_AND_MECHANICS_AUDIT.md. The current approved GEAR angle in FIRE_B_SESSION_RUNSHEET.html:1722 is investigation of the Dwemer disappearance; Ismara already gave him purpose. No final defection has been resolved."
-        }
-      ],
-      "enemies": [],
-      "exits": [
-        {
-          "id": "bleeding-return:b9",
-          "description": "Check the existing fight before resuming",
-          "targetSceneId": "bleeding-return:pickup"
-        }
-      ],
-      "tags": [],
-      "schemaVersion": 2,
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "subtitle": "The unanswered investigation, Jasper’s allegiance, and the precise narrative pickup."
-    },
-    {
-      "id": "bleeding-return:pickup",
-      "moduleId": "bleeding-return:tonight-reviewed",
-      "title": "10 — Restore the fight, not the defaults",
-      "subtitle": "GM setup while play remains paused. Ten-minute opening ends here.",
-      "kind": "scene",
-      "type": "set-piece",
-      "blocks": [
-        {
-          "id": "bleeding-return:b211",
-          "kind": "gmAlert",
-          "text": "REVIEWED CONTENT: this is a separate library edition so opening it cannot overwrite hand-edits to the earlier copy. Existing anchor/evidence block ids are preserved. Check the displayed values before resuming; a fresh browser still needs the table’s actual save."
-        },
-        {
-          "id": "bleeding-return:b10",
-          "kind": "gmAlert",
-          "text": "Do this BEFORE starting the alarm or giving anybody an action. No Deploy Encounter or Reset: this is an existing fight. The on-screen anchor maxima are templates, not recovered saves."
-        },
-        {
-          "id": "bleeding-return:b11",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Before we move again, let’s check where everyone is standing and what is left on your sheets."
-          ]
-        },
-        {
-          "id": "bleeding-return:b12",
+          "id": "continuation-review:b56",
           "kind": "card",
-          "title": "The exact pickup",
+          "title": "Run order",
           "items": [
-            "Jasper completed his SECOND turn: Fire Storm on Saijah/Ylva, Lightning Bolt on Davinia (4FP drain), Incinerate on Saijah/Ylva, final move. Preserve those completed rulings. Resume the existing initiative; Orion appears next from the sequence, not an explicit final declaration.",
-            "Davinia is fronting, Ebonyflesh active. Two telekinetic glove charges spent. Bjorn has the TWO-FACED sword, not Omega. Orion’s horn was diagnostic: there is NO established party buff.",
-            "Alfonso’s obsidian skeleton scattered in the last blast; Minor Action to reform remains. Mila HP4, DR24 (16armor+8flesh) was expressly accepted: preserve it. Esbern remains outside on watch. Nobody teleports into this scene.",
-            "Nora’s apparent downing was corrected at the table after recalculating DR17 against15. She is safe; exact HP unrecovered. Her proposed racial defense was not clearly spent. Use the final table correction, not the early narrative sentence."
+            "1. Restore actual initiative, positions, resources and needle counts. The shared pool is 239 remaining. Do not reset combat or deploy new enemies.",
+            "2. Resume actual turns. Bring Varon’s request into Gaelen’s first available opening; give Saijah and Alfonso a real chance to provide help now.",
+            "3. Nora asks with Orion/Alfonso present. Gaelen tries freely; the contact reveals damaged, finite remnants. Nora accepts help; the party can offer the Augur and practical support afterward.",
+            "4. Each treatment/contact Major replaces that turn’s ritual work. Continue real combat between short conversational beats.",
+            "5. Shared zero shuts down the array and its weather immediately. Resolve living opponents and a real escape attempt, then Varon/Nora/GEAR outcomes. No victory delayed to force a speech."
           ]
         },
         {
-          "id": "bleeding-return:b13",
+          "id": "continuation-review:b57",
+          "kind": "gmAlert",
+          "text": "NORA: her parents cannot be recovered. Every attempt to communicate consumes their remaining integrity. No fluent goodbye, rescue promise, parent extraction or automatic new spell. Varon’s cure remains permanent and free. Neither acceptance requires support for the ritual."
+        },
+        {
+          "id": "continuation-review:b58",
           "kind": "card",
-          "title": "Recover the numbers without inventing a save",
+          "title": "Shared array — tonight’s conversion",
           "items": [
-            "Ask players to read their OWN saved HP/FP/conditions and positions; ask Jasper’s player for his saved dashboard totals. These are the only setup questions needed. Keep active durations and remaining inventory. Do not retrocharge untracked Tempo HP costs or refill everyone.",
-            "One anchor damaged; all others have no recorded direct damage. Certain net damage33. Depending on collision/sword interpretation the damaged anchor could have233,243,or253HP. None is a recovered total. Use actual saved/table tally if present.",
-            "If the damaged-anchor tally genuinely cannot be recovered: explicitly offer243HP as the reconstruction (32 bypass+14 collision+10 sword+1Ylva), obtain table assent, and log RECONSTRUCTED. It is not a secret canon correction. Identify which map anchor this is, then enter it in the live tracker.",
-            "Unknowns: exact map squares, most HP/FP, remaining Invisibility and clock interval. Resolve from players’ sheets/map before play; no invented full-health defaults. Mark any mutually agreed reconstruction so the next record does not call it recovered."
+            "239 remaining; five physical locations, one pool. Existing DR10. Orion counter-note: Major, Hard Magic (-4), 100 bypass damage. Net damage reduces the one pool. An area effect damages the linked system once, not once per anchor caught; separate attacks still each count. At zero: whole array neutralized, working disrupted, combat weather ends. Wider Eldergleam corruption remains. No separate three/five-down thresholds. These shared-zero/AoE procedures are tonight’s authored conversion, not recovered play."
           ]
         },
         {
-          "id": "bleeding-return:b14",
-          "kind": "gmNote",
-          "text": "Tonight’s shape: approved recap → GEAR asks for a concrete investigation → resume combat/talk together → earned disruption OR their chosen alternative → immediate human aftermath. Conversations are free short exchanges, not a compulsory ceasefire or bonus combat turn."
+          "id": "continuation-review:b59",
+          "kind": "card",
+          "title": "Settled companions",
+          "items": [
+            "GEAR already chose the Lanterns on Davinia’s existing-data argument; do not reopen it. Ylva, Bjorn and Mila are settled. Varon and Nora accepting help is separate from loyalty. Preserve current characters, not older recap states."
+          ]
         },
         {
-          "id": "bleeding-return:b15",
+          "id": "continuation-review:b60",
           "kind": "exit",
-          "description": "Start the live room",
-          "targetSceneId": "bleeding-return:live"
-        },
-        {
-          "id": "bleeding-return:b16",
-          "kind": "exit",
-          "description": "Open combat controls",
+          "description": "Resume current fight",
           "targetSceneId": "bleeding-return:combat"
         },
         {
-          "id": "bleeding-return:b193",
-          "kind": "card",
-          "title": "Source checks — actual quotations",
-          "items": [
-            "Chapter31:68: GEAR: “This will not extinguish life… This will… do something else.” Diagnosis is not a guarantee of preserved identity.",
-            "Chapter31:234: Alfonso: “Your arguments make sense… But change that happens without my name on it is not something I accept.” Continue from that answer.",
-            "Chapter31:344: Gaelen: “All this fighting is so futile… We can just work together. Please. I mean you no harm.” He works without attacking.",
-            "SCENE22–23 PREP decisions2–3: “300 HP each, DR10”; “Hard Might wrench: REMOVED”; counter-note “Hard Magic(-4),100damage…ignoresDR.”",
-            "GEAR:305–320 scanner: “Major Action”; “6FP”; “Line of sight,60feet”; “next ally…gains Advantage.” Uses the existing scanner.",
-            "FIRE_B_SESSION_RUNSHEET:1722: “Ismara already gave GEAR purpose.” His question concerns the disappearance. User-approved reward: GEAR performs the future False Dragonborn procedure with Razor; existing site, sacrifice, and costs stay; no extra Resonator.",
-            "Daedric path III–IV: Razor; Lorkhan-touched site; defining renunciation; −2maxHP/FP; Persuasion−2/Intimidation+2; Restoration causes1damage; Major0FP Shout plus d20 Dissonance.",
-            "September28 cm-hircine / end-disrupt and PLANNING SCRATCH locked§4: later0HP offer, root altar, movement-itself attack or Feather Advantage. These supersede the incompatible older June pacing for this build.",
-            "Sources read: full chapter31, Gaelen character document, director, Jasper brief, Scene22–23, pickup audit; GEAR’s complete scanner/current-state sections. Historical contradictions remain in original files, not silently carried into tonight."
+          "id": "continuation-review:b61",
+          "kind": "exit",
+          "description": "Varon — full cure scene",
+          "targetSceneId": "varon-free-form:cure"
+        },
+        {
+          "id": "continuation-review:b62",
+          "kind": "exit",
+          "description": "Nora — full contact scene",
+          "targetSceneId": "continuation-review:nora"
+        },
+        {
+          "id": "continuation-review:b63",
+          "kind": "exit",
+          "description": "Needles — full player rules",
+          "targetSceneId": "continuation-review:needles"
+        },
+        {
+          "id": "continuation-review:b64",
+          "kind": "exit",
+          "description": "Resolve the actual ending",
+          "targetSceneId": "bleeding-return:endings"
+        },
+        {
+          "id": "continuation-review:b65",
+          "kind": "exit",
+          "description": "Optional historical recap",
+          "targetSceneId": "bleeding-return:recap-1"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "continuation-review"
+      ]
+    },
+    {
+      "id": "bleeding-return:pickup",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "title": "10 — Restore the fight, not the defaults",
+      "subtitle": "Continue after Chapter 32; reconcile actual saves while play is paused.",
+      "kind": "scene",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "continuation-review:b128",
+          "kind": "gmAlert",
+          "text": "CURRENT: shared pool 239. Restore actual saves, then play. Approved needle rules are in B; complete Nora contact is in N1. No review decision blocks play."
+        },
+        {
+          "id": "continuation-review:b31",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The Lanterns were still fighting Jasper. Gaelen was still at the working. The anchors remained under attack."
           ]
         },
         {
-          "id": "bleeding-return:b194",
+          "id": "continuation-review:b32",
           "kind": "card",
-          "title": "New runnable completions — explicitly preparation",
+          "title": "Restore actual state",
           "items": [
-            "GEAR: intact and released scan plus sample,12FP total. This implements the approved reward; it is not a recovered past action.",
-            "Four MasterTL1 station keepers; tool attack and limited physical interception. Their previously unfilled actions are labelled as new preparation. No added caster army.",
-            "Local rulings: counter-tone60ft LOS; Fire Storm outer damage15; stolen spell uses normal action slot; extra weather turn is non-recursive; warned unopposed work advances one beat/round. Completed turns are unchanged.",
-            "Previously unfilled powers: Talon Stoop base6/Agility, once per own bonus movement; Hircine revival1HP, claws base4, Minor Mark60ft. These are new prep, not already-played powers.",
-            "All96 approved recap paragraphs remain verbatim. This content build rewrites no canon chapter, tracker, web edge, or app networking."
+            "The fight continues. Jasper and Gaelen have not been defeated in the record. The anchors have ONE shared pool with 239 remaining. Its original maximum is unknown. Davinia is at the surface; do not credit her actions to Ismara. Orion took skooma; dose, exact time and remaining effects are not reconstructed. GEAR agreed to help after Davinia's argument about his existing records and the value of retaining the Lanterns as allies. His choice is settled; completed research is a separate question.",
+            "Use actual saves for initiative, positions, HP/FP, active effects, lodged needles, potions and spent abilities. The older second-turn pickup is superseded. Chapter 32 includes later turns, a killed Dawn member, Orion's two-round confinement, resisted paralysis and a Firestorm that hit GEAR. Do not restore four living keepers or assume all effects remain active. Reconcile uncertainties openly before resuming; record any reconstruction as a new table agreement rather than recovered fact."
           ]
         },
         {
-          "id": "bleeding-return:b195",
-          "kind": "card",
-          "title": "Named dialogue audit — WRITING GUIDE IX0–8",
-          "items": [
-            "0PASS: visible actions in staging, motives in GM notes. 1PASS: consistent GEAR request; no composed stinger over a friend’s death. 2PASS: measurements and practical requests, not lectures on PC expertise.",
-            "3PASS: no comments on narrative design. 4PASS: no interrupted in-world performance. 5PASS: new lines are plain requests/responses; existing SOURCE anchors remain optional and labelled.",
-            "6PASS: historical claims use chapter31 and the approved recap; future procedure is preparation. 7PASS: GEAR seeks access/data; Nora seeks care and shards; Varon seeks promised help; Bjorn checks Mila’s hands; Ylva offers help; Arngeir offers sanctuary; Esbern seeks a report/map.",
-            "8PASS: lines do not explain the rhetorical reason they are spoken. G1 quotations above; G8 whole paused scene/director read before building. No PC responses or conclusions scripted."
-          ]
+          "id": "continuation-review:b33",
+          "kind": "gmNote",
+          "text": "The read-aloud above is the closing paragraph of Chapter 32, quoted verbatim. Give players time to recover their own saves; agree any unknowns visibly. The old full recap is optional historical material, not the latest session."
+        },
+        {
+          "id": "continuation-review:b34",
+          "kind": "exit",
+          "description": "Opening decisions",
+          "targetSceneId": "continuation-review:decisions"
+        },
+        {
+          "id": "continuation-review:b35",
+          "kind": "exit",
+          "description": "Live combat and companion openings",
+          "targetSceneId": "bleeding-return:combat"
+        },
+        {
+          "id": "continuation-review:b36",
+          "kind": "exit",
+          "description": "Respond to an argument",
+          "targetSceneId": "bleeding-return:director"
         }
       ],
       "enemies": [],
@@ -497,130 +159,882 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
       "schemaVersion": 2
     },
     {
+      "id": "continuation-review:needles",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "title": "B — Bound Needle Swarm",
+      "subtitle": "Approved ladder and eight-point resistance damage; disclose before use.",
+      "type": "social",
+      "kind": "conversation",
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "continuation-review:b66",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Before the next needle attack, here are the control rules and how you can remove the needles."
+          ]
+        },
+        {
+          "id": "continuation-review:b67",
+          "kind": "card",
+          "title": "Full mechanics and player information",
+          "items": [
+            "TABLE-ESTABLISHED BASE Four needles were launched in one volley. Each had its own Magic attack roll. Three hits produced 24 fire damage as ONE combined hit, applying the victim's DR once. Successful needles lodge. Three needles permitted a basic ten-foot downward yank. Four were identified as the threshold for greater control. Do not restore the old one-needle attack cap.",
+            "GM'S SUBSEQUENT DESIGN RULING Basic control at three or fewer uses Jasper's Magic roll alone. Fine control is contested: victim's Might against Jasper's Magic. Successful resistance prevents the commanded movement but causes irreducible tearing damage. These are future rules, not actions already played in Chapter 32.",
+            "TONIGHT -- APPROVED LADDER / EXECUTION CARD Summon: existing Bonus, 5 FP; the swarm is already summoned. Volley: Major, up to FOUR needles total, allocated before rolling, 30-foot range and line of sight. Roll Magic separately per needle. Each successful needle adds 8 fire before that victim's mitigation. Group hits by victim; apply DR once to each victim's combined volley. New needles lodge even if armor absorbs the fire, matching the volley/control distinction.",
+            "One lodged needle: basic pull up to 10 feet toward Jasper. Two: horizontal pull up to 10 feet in a chosen direction. Three: pull up to 10 feet in any direction, including down. Each basic command is ONE Minor, ONE victim, Jasper's Magic roll only; failed roll produces no movement or new damage. These direction distinctions and the Minor cost are tonight’s implementation; only the played three-needle downward yank is recovered table fact.",
+            "Four: precise limb command, such as opening a hand or releasing an item. Five: direct the whole body's movement up to 10 feet. Six or more: compel one ordinary weapon attack against a target in that victim's actual reach. Each fine command is ONE Major against ONE victim. Jasper rolls Magic; victim rolls Might. A basic pull remains a basic command even with six needles: extra needles never automatically add a contest to it.",
+            "Opposed resolution: Jasper fails -- no control and no tearing. Jasper succeeds and victim fails -- command happens. Both succeed -- lower d20 wins under the GM guide. Tie: victim holds. If the victim successfully resists a successful fine command, take 8 irreducible damage once for that command, irrespective of needle count. No tearing on a failed Jasper roll. Eight irreducible resistance damage is approved by the GM.",
+            "An induced attack uses the victim's normal attack roll and ordinary weapon damage. No forced spells, FP expenditure, power attacks, automatic critical, extra attacks, or spending the victim's future action budget. Physical obstructions and actual reach still matter. No movement through solid walls. Falling uses the existing falling rule, not free added fire.",
+            "Removal: one Minor removes one lodged needle. Recall: existing Free; recalled needles leave the body and stop counting, without free damage. Record counts per victim. No assumed starting count from an uncertain transcript attribution. No new upkeep or extra damage per lodged needle. Jasper's bought Tempo supplies action slots, not multiplied Bonus/Free actions or a multiplied volley cap inside a single Major. The existing absorption-triggered Bonus needle attack launches ONE needle, with its own Magic roll, range and 8 fire; it is not another four-needle Major volley. This is the absorption-trigger execution, distinct from the Major volley.",
+            "PLAYER INFORMATION -- SAY BEFORE THE NEXT VOLLEY/COMMAND Before the next use, disclose the entire ladder, action costs, resistance, tearing damage, removal, range and recall. Players must know what an additional needle changes and how to remove one. Give each victim their actual count. Keep Jasper's unrelated private resources out of the handout."
+          ]
+        },
+        {
+          "id": "continuation-review:b68",
+          "kind": "gmNote",
+          "text": "Four launched per Major, eight fire each hit; combine hits per victim, then DR once. Basic pull: Minor and Jasper Magic alone. Fine control: Major and Might versus Magic; successful resistance to a successful command causes eight irreducible damage. One Minor removes one needle."
+        },
+        {
+          "id": "continuation-review:b69",
+          "kind": "exit",
+          "description": "Return to combat",
+          "targetSceneId": "bleeding-return:combat"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "continuation-review"
+      ]
+    },
+    {
+      "id": "continuation-review:nora",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "title": "N1 — Nora: the contact",
+      "subtitle": "LOAD-BEARING. Read blue blocks and spoken lines; stop for players at every marked pause.",
+      "type": "social",
+      "kind": "conversation",
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "continuation-review:b70",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Nora closes her fingers around the two stones at her throat."
+          ]
+        },
+        {
+          "id": "continuation-review:b71",
+          "kind": "gmAlert",
+          "text": "Read the contact in short beats with the players. Parents remain unrecoverable. Nora accepts help, not allegiance. The Augur is a subsequent research path, not a veto on accepting Gaelen’s kindness."
+        },
+        {
+          "id": "continuation-review:b72",
+          "kind": "card",
+          "title": "GM truth — settled",
+          "items": [
+            "Nora accepts Gaelen's freely offered help. Acceptance buys no allegiance, support for the ritual, forgiveness or departure from the Lanterns. Her parents cannot be recovered under any circumstances. Soul trapping removed them from the regenerative cycle; their expenditure is permanent. Their protection consumes their remaining integrity. Communication spends that same finite remainder. No complete speech, coherent goodbye, restored personality, secret intact backup, extraction or alternative vessel. What persists most strongly is their care for their daughter.",
+            "The Augur differs: his soul never left Mundus. His distributed existence preserves continuity. The crystal contacts him; it does not contain him. He is a meaningful research partner, never proof the parents are savable. Gaelen has never solved this problem. He learns what is happening here. Nora is already a Master of Conjuration. This permits an attempt at original spell creation; it does not provide comprehension or automatic success."
+          ]
+        },
+        {
+          "id": "continuation-review:b73",
+          "kind": "card",
+          "title": "Contact — executable procedure",
+          "items": [
+            "Stage the request at Gaelen's next real opportunity, where Orion or Alfonso can participate. Use actual movement, initiative and available FP. Give the players a response at every STOP. These beats may span turns. Never award Gaelen ritual progress on a Major spent helping someone.",
+            "Tonight's contact implementation: willing Nora holds her own gems; Gaelen touches a gem, spends one Major and 8 FP, and maintains the working with subsequent Majors. His real resources still apply. No additional FP upkeep, no roll gates the first recognition. Range is touch while opening and maintaining. The perceptible image occupies the space above her hands; nearby observers can see it and hear its broken sounds. It carries attempted gestures and sensory fragments, not coherent speech or physical transport. Release or loss of consciousness closes it immediately. A Major used for something else ends it. The parents' communication consumes integrity, not HP from Nora and not a newly invented one-question/one-revival tally. Show the deterioration after the first voluntary response; stop to offer closure. Never run a mandatory extra round of damage for dramatic effect. No new or replenished revival is granted. Preserve the actual remaining protection count; if unknown, record it as unknown rather than inventing it.",
+            "If a player physically prevents contact, resolve the action honestly. Nora's decision remains to accept; prevention is not her persuaded refusal. If Gaelen dies or escapes first, do not rewind. Nora asks for his method while he is available; if he has already handed it over, she retains it. Prioritize the opening, but never suspend an earned victory for a cutscene."
+          ]
+        },
+        {
+          "id": "continuation-review:b74",
+          "kind": "card",
+          "title": "ASK",
+          "items": [
+            "Play the following beat, then give the players the floor."
+          ]
+        },
+        {
+          "id": "continuation-review:b75",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Nora closes her fingers around the two stones at her throat. She turns toward Orion and holds them out between them."
+          ]
+        },
+        {
+          "id": "continuation-review:b76",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "I need to ask him. Will you stay with me?"
+        },
+        {
+          "id": "continuation-review:b77",
+          "kind": "gmNote",
+          "text": "STOP: Address Orion's player. If he is elsewhere, let Nora call to him and use actual movement; offer Alfonso the same participation if he is present. Read the next beat only once Gaelen can hear her."
+        },
+        {
+          "id": "continuation-review:b78",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "My parents are in these. Can you help me reach them?"
+        },
+        {
+          "id": "continuation-review:b79",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Gaelen looks down at the stones. He brings his hand close, then pauses."
+          ]
+        },
+        {
+          "id": "continuation-review:b80",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "I haven't tried this. I can try to open a connection, if you'll let me."
+        },
+        {
+          "id": "continuation-review:b81",
+          "kind": "gmNote",
+          "text": "STOP: Let the players question, inspect, assist or act. He answers uncertainty honestly. He cannot guarantee conversation, restoration or release. If asked for a price: \"Nothing.\" If asked about loyalty: \"You can still oppose me.\" Nora accepts: \"Please. Try.\""
+        },
+        {
+          "id": "continuation-review:b82",
+          "kind": "card",
+          "title": "FIRST CONTACT",
+          "items": [
+            "Play the following beat, then give the players the floor."
+          ]
+        },
+        {
+          "id": "continuation-review:b83",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Gaelen places two fingers against one stone. A patch of light gathers above Nora's hands. The edge of a palm forms inside it, with two fingers curled inward. It reaches toward her. The wrist breaks into flecks. The fingers appear again beside her thumb."
+          ]
+        },
+        {
+          "id": "continuation-review:b84",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "Mum? Dad? It's me."
+        },
+        {
+          "id": "continuation-review:b85",
+          "kind": "readAloud",
+          "paragraphs": [
+            "She opens her hand beneath the light. A second outline gathers around it. Its fingers close across hers. A breath catches, repeats, and catches again. Nora presses her other hand over the outline."
+          ]
+        },
+        {
+          "id": "continuation-review:b86",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "Can you hear me?"
+        },
+        {
+          "id": "continuation-review:b87",
+          "kind": "gmNote",
+          "text": "STOP: Let nearby players speak, examine or touch Nora's shoulder if they choose. No player action or conclusion is scripted. The paired fragments belong to her parents; assign neither fragment to a named parent. Their shared attempt at comfort establishes the bond without inventing family history. One addressed response is enough to proceed; do not require a persuasion roll, riddle, translated sentence or correctly guessed question."
+        },
+        {
+          "id": "continuation-review:b88",
+          "kind": "card",
+          "title": "THE COST",
+          "items": [
+            "Play the following beat, then give the players the floor."
+          ]
+        },
+        {
+          "id": "continuation-review:b89",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The outline closes again. This time the fingers meet beside Nora's wrist. The same breath repeats, shorter. The palm separates into bright pieces. Several pieces fade while the remaining fingers keep trying to close."
+          ]
+        },
+        {
+          "id": "continuation-review:b90",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "Wait. Each time they answer, there's less. Nora, I need to close it."
+        },
+        {
+          "id": "continuation-review:b91",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "Just let me tell them."
+        },
+        {
+          "id": "continuation-review:b92",
+          "kind": "gmNote",
+          "text": "STOP: Give Orion and Alfonso the floor. If they examine the gems or channel, give the load-bearing finding without a roll: the response and her protection draw on the same finite remainder; neither replenishes it. Gaelen can observe the worsening response. He cannot read private memories or suddenly claim exhaustive Soul Cairn expertise. A player proposing a test hears its cost before any expenditure. Ordinary healing restores living tissue; it cannot regenerate consumed souls. Closing the channel preserves what remains of the protection; it does not switch it off."
+        },
+        {
+          "id": "continuation-review:b93",
+          "kind": "gmNote",
+          "text": "IF NORA ASKS FOR ONE MORE ANSWER"
+        },
+        {
+          "id": "continuation-review:b94",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "You can speak. Let them stop trying to answer you. Please."
+        },
+        {
+          "id": "continuation-review:b95",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "I love you."
+        },
+        {
+          "id": "continuation-review:b96",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Nora holds her hand beneath the scattered light. Gaelen lifts his fingers from the stone. The last outline thins across her palm and disappears. She keeps her hand open."
+          ]
+        },
+        {
+          "id": "continuation-review:b97",
+          "kind": "gmNote",
+          "text": "STOP: Hold here for the players. No reply from the parents, no automatic hug, no order that anyone feel guilt, gratitude or forgiveness. If a player helps close sooner, preserve that action and omit later attempted replies."
+        },
+        {
+          "id": "continuation-review:b98",
+          "kind": "card",
+          "title": "THE WORKING",
+          "items": [
+            "Play the following beat, then give the players the floor."
+          ]
+        },
+        {
+          "id": "continuation-review:b99",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Gaelen takes a sheet from his notes and starts marking it. He draws a second figure beside the first, joins them, then draws a line around both. He holds the sheet toward Nora."
+          ]
+        },
+        {
+          "id": "continuation-review:b100",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "This is how I opened it. You'll need to understand each part before you try it yourself. I can show you where I started."
+        },
+        {
+          "id": "continuation-review:b101",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "I want it. I'll learn it."
+        },
+        {
+          "id": "continuation-review:b102",
+          "kind": "gmNote",
+          "text": "STOP: Give the working below to Nora and the players who ask to study with her. If Gaelen lacks an opportunity to write during combat, he explains the sequence aloud for Nora to record or writes during an actual truce. Do not count writing as ritual progress. If pressed about rescue, he says: \"I don't know how to give them back to you.\" He offers no false guarantee. His encouragement concerns learning and understanding what remains."
+        },
+        {
+          "id": "continuation-review:b103",
+          "kind": "card",
+          "title": "MASTER CONJURATION — the working Nora receives",
+          "items": [
+            "MASTER CONJURATION -- CONTACT THROUGH AN EXISTING SOUL BOND Purpose: render an already connected soul's attempted communication perceptible to nearby observers while retaining the subject in its current vessel/condition. This neither calls a dead person back nor restores one. This working is exceptionally complex: identification, selective contact, translation, bounded manifestation and safe closure must work together.",
+            "1. IDENTIFY the actual gem, its resident remainder and the existing bond    to Nora. Record which signal belongs to protection before opening. 2. CONNECT through that existing bond. Preserve its attachment to Nora;    open no free-standing gate and invite no unrelated entity. 3. TRANSLATE attempted sensation/gesture into visible and audible form.    Preserve gaps and errors. Filling them with expected words fabricates    an answer; apparent fluency would not establish identity or recovery. 4. BOUND the manifestation to communication. Retain the soul's existing    location and exclude physical passage or displacement of another soul. 5. CLOSE the added channel while leaving the protective bond intact.    Response weakens: stop. Loss of caster control: added channel closes.",
+            "Tonight's demonstrated execution is Gaelen's touch/Major/8 FP, maintained with subsequent Majors, described in PROCEDURE. It is a research working, not an automatic addition to Nora's castable spells. Master Conjuration is the prerequisite to attempt creation; Nora meets it now. She still must understand and construct the operation. Somatic modifications are distinct from original spell creation. No invented AP price, study-day quota, crafting TN, or automatic learn-on-a-roll is charged tonight. Actual original-spell creation rules are not yet designed. If she wants to begin now, let her document and explain these five operations and identify the translation/closure problem to investigate. That produces usable research, not an uncosted repeat cast or a false rescue unlock. Repeat contact would still consume her parents even after she masters it."
+          ]
+        },
+        {
+          "id": "continuation-review:b104",
+          "kind": "gmNote",
+          "text": "Use if the players mention him, ask about disembodied survival, or inspect: the working. The clue is freely available; no roll or correct question gates the next lead. Give this short reminder as GM context if needed: \"You have contacted the Augur through a crystal. His mind remained in the College's stone when the crystal was removed.\""
+        },
+        {
+          "id": "continuation-review:b105",
+          "kind": "gmNote",
+          "text": "NORA -- TO THE PLAYER HOLDING OR DISCUSSING THE CRYSTAL: Could we ask him about this?"
+        },
+        {
+          "id": "continuation-review:b106",
+          "kind": "gmNote",
+          "text": "STOP: Let the players make the connection and choose how to contact him. She accepts their concrete offer of help; it never retroactively cancels her acceptance of Gaelen's help. If they call during combat, use the crystal's actual remaining availability; no restoration of a spent use. Where its current use is unknown, agree it openly before an expenditure."
+        },
+        {
+          "id": "continuation-review:b107",
+          "kind": "gmNote",
+          "text": "IF CONTACT IS AVAILABLE"
+        },
+        {
+          "id": "continuation-review:b108",
+          "kind": "spoken",
+          "speaker": "AUGUR",
+          "line": "Let me see the working. Tell me what happened when she spoke to them."
+        },
+        {
+          "id": "continuation-review:b109",
+          "kind": "gmNote",
+          "text": "GM: The Augur can help examine the identification/translation/closure problem. He achieved continuity with his soul remaining in Mundus. He cannot restore spent souls, supply the parents' missing speech, or complete a new spell without the creators' work. Do not give him invented FP, daily research progress or automatic spell-making rules. Taking the working and the party's observed sequence is a concrete next step. If his crystal is unavailable, preserve those records for the next contact, not a new fetch quest or a requirement to return to Winterhold before any progress."
+        },
+        {
+          "id": "continuation-review:b110",
+          "kind": "gmNote",
+          "text": "IF ASKED WHY HE CAN EXIST AND THEY CANNOT"
+        },
+        {
+          "id": "continuation-review:b111",
+          "kind": "spoken",
+          "speaker": "AUGUR",
+          "line": "My soul remained here. What they have spent is gone."
+        },
+        {
+          "id": "continuation-review:b112",
+          "kind": "gmNote",
+          "text": "IF THE PARTY ORDERS NORA TO REFUSE GAELEN"
+        },
+        {
+          "id": "continuation-review:b113",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "He's helping me. You can stay with me, but I'm going to accept it."
+        },
+        {
+          "id": "continuation-review:b114",
+          "kind": "gmNote",
+          "text": "IF THE PARTY OFFERS THE AUGUR AS A REPLACEMENT BEFORE CONTACT"
+        },
+        {
+          "id": "continuation-review:b115",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "Then we'll ask him too. I still want to try this."
+        },
+        {
+          "id": "continuation-review:b116",
+          "kind": "gmNote",
+          "text": "IF THE PARTY OFFERS COMPANY AND RESEARCH"
+        },
+        {
+          "id": "continuation-review:b117",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "Yes. Please keep the notes. I want to remember what happened."
+        },
+        {
+          "id": "continuation-review:b118",
+          "kind": "card",
+          "title": "Record what actually happened",
+          "items": [
+            "Record actual contact/provider, who participated, whether it was stopped, the perceptible fragments, actual working received, Augur contact/remaining availability, and the concrete next work the players offered. Nora can value Gaelen's help while staying with the Lanterns and opposing his ritual. Never force a defection, demand gratitude, or make her renounce him as the price of friendship. Grief continues with the living; tonight is its catalyst. No parent release, final goodbye, spell mastery gain, HP/FP refill or rest."
+          ]
+        },
+        {
+          "id": "continuation-review:b119",
+          "kind": "gmNote",
+          "text": "GM's current instructions: irreversible parental consumption; love and\nprotection persist; communication consumes integrity; Gaelen surprised,\nuncertain and freely helpful; Nora accepts; Master gates original creation;\nAugur's soul stayed in Mundus; Augur offers another research relationship.\nChapter 15:153-159: Augur distributed in stone; crystal communicates.\nContact staging, sheet and 8 FP execution are authored preparation, not\nrecovered play. Hand imagery develops the GM-approved sensory proposal.\nNew dialogue audited before drafting against WRITING GUIDE IX.0-8:\n0 physical action; 1 sustained sincerity; 2 no lecture; 3 no meta-awareness;\n4 no broken performance; 5 no reversal stinger; 6 no invented history;\n7 request/consent/warning/support; 8 no rhetorical self-justification."
+        },
+        {
+          "id": "continuation-review:b120",
+          "kind": "exit",
+          "description": "Return to actual combat",
+          "targetSceneId": "bleeding-return:combat"
+        },
+        {
+          "id": "continuation-review:b121",
+          "kind": "exit",
+          "description": "Aftermath",
+          "targetSceneId": "bleeding-return:aftermath"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "continuation-review"
+      ]
+    },
+    {
+      "id": "continuation-review:research",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "title": "N2 — Nora’s working and next research",
+      "subtitle": "Master rank permits creation attempts. Original spell-creation mechanics are not yet a system.",
+      "type": "social",
+      "kind": "conversation",
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "continuation-review:b122",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Gaelen holds out the sheet covered with joined figures and annotations."
+          ]
+        },
+        {
+          "id": "continuation-review:b123",
+          "kind": "card",
+          "title": "Working received — only if actually delivered",
+          "items": [
+            "MASTER CONJURATION -- CONTACT THROUGH AN EXISTING SOUL BOND Purpose: render an already connected soul's attempted communication perceptible to nearby observers while retaining the subject in its current vessel/condition. This neither calls a dead person back nor restores one. This working is exceptionally complex: identification, selective contact, translation, bounded manifestation and safe closure must work together.",
+            "1. IDENTIFY the actual gem, its resident remainder and the existing bond    to Nora. Record which signal belongs to protection before opening. 2. CONNECT through that existing bond. Preserve its attachment to Nora;    open no free-standing gate and invite no unrelated entity. 3. TRANSLATE attempted sensation/gesture into visible and audible form.    Preserve gaps and errors. Filling them with expected words fabricates    an answer; apparent fluency would not establish identity or recovery. 4. BOUND the manifestation to communication. Retain the soul's existing    location and exclude physical passage or displacement of another soul. 5. CLOSE the added channel while leaving the protective bond intact.    Response weakens: stop. Loss of caster control: added channel closes.",
+            "Tonight's demonstrated execution is Gaelen's touch/Major/8 FP, maintained with subsequent Majors, described in PROCEDURE. It is a research working, not an automatic addition to Nora's castable spells. Master Conjuration is the prerequisite to attempt creation; Nora meets it now. She still must understand and construct the operation. Somatic modifications are distinct from original spell creation. No invented AP price, study-day quota, crafting TN, or automatic learn-on-a-roll is charged tonight. Actual original-spell creation rules are not yet designed. If she wants to begin now, let her document and explain these five operations and identify the translation/closure problem to investigate. That produces usable research, not an uncosted repeat cast or a false rescue unlock. Repeat contact would still consume her parents even after she masters it."
+          ]
+        },
+        {
+          "id": "continuation-review:b124",
+          "kind": "card",
+          "title": "Augur and integrity",
+          "items": [
+            "Nora accepts Gaelen's freely offered help. Acceptance buys no allegiance, support for the ritual, forgiveness or departure from the Lanterns. Her parents cannot be recovered under any circumstances. Soul trapping removed them from the regenerative cycle; their expenditure is permanent. Their protection consumes their remaining integrity. Communication spends that same finite remainder. No complete speech, coherent goodbye, restored personality, secret intact backup, extraction or alternative vessel. What persists most strongly is their care for their daughter.",
+            "The Augur differs: his soul never left Mundus. His distributed existence preserves continuity. The crystal contacts him; it does not contain him. He is a meaningful research partner, never proof the parents are savable. Gaelen has never solved this problem. He learns what is happening here. Nora is already a Master of Conjuration. This permits an attempt at original spell creation; it does not provide comprehension or automatic success."
+          ]
+        },
+        {
+          "id": "continuation-review:b125",
+          "kind": "gmNote",
+          "text": "Do not hand this sheet to the players twice. This page repeats the working for convenient reference after the contact. No invented rescue, new spell cost or mastery award."
+        },
+        {
+          "id": "continuation-review:b126",
+          "kind": "exit",
+          "description": "Nora’s complete scene",
+          "targetSceneId": "continuation-review:nora"
+        },
+        {
+          "id": "continuation-review:b127",
+          "kind": "exit",
+          "description": "Aftermath",
+          "targetSceneId": "bleeding-return:aftermath"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "continuation-review"
+      ]
+    },
+    {
+      "id": "varon-free-form:cure",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "title": "V1 — Varon: help without allegiance",
+      "subtitle": "Offer early in the live encounter. Real cure; no recruitment payment.",
+      "type": "social",
+      "kind": "conversation",
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "varon-free-form:b1",
+          "kind": "gmAlert",
+          "text": "FUTURE PREP, NOT PLAYED. This replaces the old Varon defection branch. Start here to review Varon; do not replay the old entrance/GEAR decision. Other next-session prep remains unfinished."
+        },
+        {
+          "id": "varon-free-form:b2",
+          "kind": "card",
+          "title": "Locked purpose and player agency",
+          "items": [
+            "Gaelen is the good man in this encounter. He sincerely wants to save the world and openly accepts that his work will end the world as it is. His kindness to Varon is real, immediate, and unconditional. He treats a man opposing him because that man asks for help.",
+            "The cure purchases nothing. It creates no service, oath, allegiance, debt, loyalty binding, emotional excision, or obligation to spare Gaelen. It persists if Varon continues helping the Lanterns oppose the ritual, if Gaelen leaves, or if Gaelen dies. Do not later reveal a hidden price.",
+            "DEFAULT: Gaelen cures Varon unless Saijah/Alfonso actually provide an effective remedy here. Another promise, reassurance, warning, loyalty appeal, or persuasion roll alone does not make him wait again. Give the players an actionable opportunity, then let Varon receive the help. Respect a real alternative. Temporary analgesia must be identified as temporary; it is not secretly equivalent to the permanent cure.",
+            "Do not enforce a mandatory cutscene against physical player actions. Restraint/attack is a physical intervention with its actual consequences, not proof Varon consented to wait. Use real initiative and positions. Place this opportunity early on Gaelen's next available turn instead of leaving it behind an optional lore question or a roster of speeches. Do not add HP, resurrect Gaelen, or delay an earned victory to finish it.",
+            "VARON'S SPECIFIC SUITABILITY His upbringing, training, and repeated surgeries left no permanent internal bodily map. His current resting self-image is Breton. Gaelen repairs the existing damage and gives him voluntary control over form. The first comfortable body is Breton; he is not locked to it. He learns to guide further changes over time. The cure is immediate; mastery grows. The body is physically coherent, not an illusion stretched over surgical damage. His identity, memories, feelings, and attachments remain his.",
+            "The GM's target is that the players leave questioning their own conduct. Never narrate that they feel guilty, recognize hypocrisy, or change sides. Make the freely given help observable and let the table judge it."
+          ]
+        },
+        {
+          "id": "varon-free-form:b3",
+          "kind": "gmNote",
+          "text": "GM: Run where Saijah or Alfonso can see/hear Varon. Use actual positions. Gaelen sees the scar-touch; he does not know the private vault conversation. Ask for the players' actions at each stop. The following dialogue is new proposed performance text implementing the locked design."
+        },
+        {
+          "id": "varon-free-form:b4",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Varon's right hand twitches. He presses his thumb behind his ear. Gaelen looks from his hand to his face."
+          ]
+        },
+        {
+          "id": "varon-free-form:b5",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "Does it hurt?"
+        },
+        {
+          "id": "varon-free-form:b6",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "All of it."
+        },
+        {
+          "id": "varon-free-form:b7",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "May I look?"
+        },
+        {
+          "id": "varon-free-form:b8",
+          "kind": "stop",
+          "text": "Let a nearby player act or speak. If Varon discloses his prior request, that is how Gaelen learns it. Do not announce it for him."
+        },
+        {
+          "id": "varon-free-form:b9",
+          "kind": "gmNote",
+          "text": "VARON -- TO ALFONSO, IF NO EFFECTIVE REMEDY HAS YET BEEN PROVIDED"
+        },
+        {
+          "id": "varon-free-form:b10",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "Can you help me now?"
+        },
+        {
+          "id": "varon-free-form:b11",
+          "kind": "stop",
+          "text": "Give Alfonso and Saijah the floor. They need an executable answer, not an instant full diagnosis. Resolve an actual treatment fairly. If it works, that success stands: Gaelen accepts it and does not undo it."
+        },
+        {
+          "id": "varon-free-form:b12",
+          "kind": "gmNote",
+          "text": "IF THEY ASK VARON TO KEEP WAITING"
+        },
+        {
+          "id": "varon-free-form:b13",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "How long?"
+        },
+        {
+          "id": "varon-free-form:b14",
+          "kind": "gmNote",
+          "text": "GM: Hear the answer. Another unspecified future promise does not retain his consent to waiting. Do not use a hidden loyalty TN. If a concrete temporary remedy is proposed, tell him its duration and limits openly."
+        },
+        {
+          "id": "varon-free-form:b15",
+          "kind": "gmNote",
+          "text": "GAELEN -- EXPLAINS THE ACTUAL OFFER BEFORE CONSENT"
+        },
+        {
+          "id": "varon-free-form:b16",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "I can change your body so it can move without tearing at itself. You can learn to change it yourself. Your face, your eyes, the bones underneath."
+        },
+        {
+          "id": "varon-free-form:b17",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "What do you want for it?"
+        },
+        {
+          "id": "varon-free-form:b18",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "Nothing."
+        },
+        {
+          "id": "varon-free-form:b19",
+          "kind": "gmNote",
+          "text": "Give the full terms aloud before consent. This is plain GM clarification, not secret lore."
+        },
+        {
+          "id": "varon-free-form:b20",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The treatment is free and permanent. Varon keeps his mind and memories. His current Breton appearance becomes comfortable living anatomy. Further changes will take practice. Accepting creates no allegiance or debt and does not require him to support the ritual or stop helping the Lanterns. The old surgical pain ends; unrelated wounds still need ordinary care."
+          ]
+        },
+        {
+          "id": "varon-free-form:b21",
+          "kind": "gmNote",
+          "text": "VARON -- IF THE PARTY HAS PROVIDED NO EFFECTIVE REMEDY"
+        },
+        {
+          "id": "varon-free-form:b22",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "Yes. Please."
+        },
+        {
+          "id": "varon-free-form:b23",
+          "kind": "gmNote",
+          "text": "GM: That is consent to the stated treatment, not to the world-changing ritual. Use Gaelen's actual Major, 8 FP, and touch range. If a player physically interferes, resolve that actual action; do not turn it into a persuasion victory or narrate through it. Gaelen does not retaliate."
+        },
+        {
+          "id": "varon-free-form:b24",
+          "kind": "gmNote",
+          "text": "READ ALOUD -- ONLY ON COMPLETED TREATMENT"
+        },
+        {
+          "id": "varon-free-form:b25",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Gaelen rests his hand against Varon's wrist. The skin draws smooth along the old seams. Varon opens his fingers, closes them, and turns his wrist. He runs his thumb behind his ear and along his jaw. Then he does it again."
+          ]
+        },
+        {
+          "id": "varon-free-form:b26",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "It's stopped."
+        },
+        {
+          "id": "varon-free-form:b27",
+          "kind": "stop",
+          "text": "Let the players respond. Gaelen asks for no acknowledgment. When he resumes the work, the cure remains. Do not award loyalty to its giver."
+        },
+        {
+          "id": "varon-free-form:b28",
+          "kind": "gmNote",
+          "text": "GM -- MAKE THE BENEFIT LEGIBLE Tell the table that Varon now has three total Minor Actions per turn. On his next turn, let his actual controller use that freedom to move and act. No free attacks or an automatic hit to demonstrate his gratitude. Record CURED, provider, chosen resting form, Free Form Stage 0, three total Minors, unchanged HP/FP unless an actual separate effect altered them."
+        },
+        {
+          "id": "varon-free-form:b29",
+          "kind": "gmNote",
+          "text": "FIRST PRACTICE -- OPTIONAL, AFTER FIGHTING, NOT AN EXTRA COMBAT TURN Let Varon try changing one small feature. Use the study roll above. On success, describe one ear tip lengthening while his fingers follow it. He guides it back. This is one study success, not instant Stage 1 mastery. If no time is available now, keep the opportunity for the first rest."
+        },
+        {
+          "id": "varon-free-form:b30",
+          "kind": "card",
+          "title": "Cure implementation — NEW DEFAULTS, not previously approved numbers",
+          "items": [
+            "- Gaelen's treatment: one Major Action, touch, willing Varon, 8 FP.   A signature application to Varon's particular condition, not a learned   mass-healing spell. No roll determines whether the promised cure is real.   Move into reach using actual movement; never teleport the patient.   Gaelen cannot simultaneously spend that Major on maintaining the work. - A PC alternative uses the actual ability, cost, action and checks it   requires. Hearing it does not consume the PC's action. Explain an   impossible proposal's physical limitation before charging resources. - The cure is not a general HP/FP refill, short rest, or removal of   unrelated combat conditions. Ordinary injury can still hurt him. - His Major allowance is unchanged. Three total Minors replace the normal   one: two extra, not three extra, and not three extra Major attacks.   Costs and per-turn limits on techniques still apply. Additional turns   each have this same baseline; Tempo adds/removes its stated action slots. - No racial-package swap or racial-stat recalculation. The transformed   condition is race-neutral for mechanics; keep recorded attributes.   It grants no racial power, and does not retain/use a former racial   power. Training and learned skills remain. Do not award Dragonskin."
+          ]
+        },
+        {
+          "id": "varon-free-form:b31",
+          "kind": "card",
+          "title": "Free Form — complete current learning card; NEW implementation defaults",
+          "items": [
+            "Scope: self only, physical living humanoid form. Flesh, nerves, bone and eyes change together. No altered soul, borrowed memories, languages, skills, spell ranks, racial powers, equipment, armor, or phylactery. No animal/dragon/Daedric forms, regeneration, extra limbs, damage bonus, natural weapon, immunity, automatic escape, or automatic deception. This body still suffers ordinary injury. Changing form cannot heal it. He can sustain a chosen form without concentration or an upkeep cost. Sleep/unconsciousness does not strip away the form or undo the cure. Breton is his resting self-image, not a compulsory reset or lifespan bill. Do not age him, shorten his remaining life, or assign racial vulnerabilities from appearance. These require separate design if ever relevant.",
+            "Stage 0 -- CURED / UNTRAINED Existing scars and nerve damage cease causing pain. Three total Minors are active immediately. A first small experiment is available, not a complete disguise. Stage 1 is learned through three successful practice sessions, each a Standard Magic roll against his OWN current Magic. One qualifying study session per in-fiction day; multiple combat turns cannot be farmed into days of training. Failed study spends that session without removing accumulated successes or bringing pain back. Natural 20 produces a temporary harmless cosmetic mismatch; it causes no injury.",
+            "Stage 1 -- LOCAL CONTROL Minor Action, 1 FP, no roll to repeat a learned alteration: change one feature such as eye color, hair, ear shape, nose or surface skin tone. No stat/racial change. A true new feature can be practised under the same learning rule. Three further successful daily study sessions unlock Stage 2. They may overlap ordinary travel/rest, not an active fight.",
+            "Stage 2 -- COMPLETE PRESENTATION Major Action, 3 FP, change the overall humanoid appearance within his existing height/build envelope. No size/reach/movement/strength change. Voice copying, exact impersonation, unfamiliar anatomy and broad changes of stature are NOT yet mastered. A learned appearance requires no roll; convincing someone he is another person uses ordinary opposed deception and evidence. Knowing a face supplies no private knowledge about it.",
+            "Future mastery: full humanoid stature/voice and precise impersonation are the long-term direction, not unlocked powers tonight. Build those limits when Stage 2 is earned. Mark the stage honestly; no vague at-will disguise is awarded at Stage 0. His movement reward never depends on study success."
+          ]
+        },
+        {
+          "id": "varon-free-form:b32",
+          "kind": "combat",
+          "combat": {
+            "title": "Varon — record actual outcome, not the plan",
+            "objective": "Keep cure, progression and retention separate. These fields do not alter his character sheet automatically.",
+            "statusFields": [
+              {
+                "id": "varon-free-form:cure-state",
+                "label": "Treatment / provider",
+                "initial": "Not yet played"
+              },
+              {
+                "id": "varon-free-form:form",
+                "label": "Chosen resting form",
+                "initial": "Breton proposed; consent not yet played"
+              },
+              {
+                "id": "varon-free-form:stage",
+                "label": "Control stage / daily study successes",
+                "initial": "Not yet cured; no successes awarded"
+              },
+              {
+                "id": "varon-free-form:minors",
+                "label": "Minor actions / sheet update",
+                "initial": "Normal until cure; then 3 TOTAL"
+              },
+              {
+                "id": "varon-free-form:response",
+                "label": "Party’s actual help / response",
+                "initial": "Not yet played"
+              },
+              {
+                "id": "varon-free-form:retention",
+                "label": "Stay / Valenwood / other chosen result",
+                "initial": "Unresolved; never automatic Dawn recruitment"
+              }
+            ],
+            "trackers": [],
+            "cards": [],
+            "triggers": [],
+            "enemies": [],
+            "tierNote": "No encounter deployment, automatic healing, NPC mutation, loyalty roll, or resource reset."
+          }
+        },
+        {
+          "id": "varon-free-form:b33",
+          "kind": "exit",
+          "description": "Return to live combat",
+          "targetSceneId": "bleeding-return:combat"
+        },
+        {
+          "id": "varon-free-form:b34",
+          "kind": "exit",
+          "description": "Afterward: staying or leaving",
+          "targetSceneId": "varon-free-form:aftermath"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "next-session-prep",
+        "Varon"
+      ]
+    },
+    {
+      "id": "varon-free-form:aftermath",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "title": "V2 — Varon: what freedom means afterward",
+      "subtitle": "Retained convictions or Valenwood. The cure is never a loyalty transaction.",
+      "type": "social",
+      "kind": "conversation",
+      "schemaVersion": 2,
+      "blocks": [
+        {
+          "id": "varon-free-form:b35",
+          "kind": "gmAlert",
+          "text": "Use the actual cure/party response. A cured Varon does not join the Dawn. He may stay, or choose his own road. Never decide Saijah’s reply."
+        },
+        {
+          "id": "varon-free-form:b36",
+          "kind": "gmNote",
+          "text": "Decide from actual treatment, respect for his choice, material support, and how the party behaves. No affection score or single persuasion roll. Accepting Gaelen's treatment is not itself grounds to remove him."
+        },
+        {
+          "id": "varon-free-form:b37",
+          "kind": "gmNote",
+          "text": "IF HE STAYS Keep his new convictions. He regards Gaelen's kindness and freedom of form as real evidence, not a lapse the party talked him out of. Let him raise that belief when a disguise is requested, a bodily transformation is condemned, or another companion needs help. Give him a concrete stake and address a PC. Do not repeat a philosophical monologue every rest. He does not become the GM's mouthpiece or explain PC expertise to them."
+        },
+        {
+          "id": "varon-free-form:b38",
+          "kind": "gmNote",
+          "text": "IF THE PARTY FAILS TO RETAIN HIM Run after immediate danger, with time for replies. He chooses Valenwood, his heritage, and a life outside the Shadowscales/Dark Brotherhood. He does not join Gaelen, aid another ritual, or take revenge on the Lanterns. This is a possible future outcome, not his departure already recorded."
+        },
+        {
+          "id": "varon-free-form:b39",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "I'm going to Valenwood. I want to see where I come from."
+        },
+        {
+          "id": "varon-free-form:b40",
+          "kind": "stop",
+          "text": "Let the player he addresses answer. Friendship and departure can coexist. His freedom includes choosing this journey."
+        },
+        {
+          "id": "varon-free-form:b41",
+          "kind": "gmNote",
+          "text": "VARON -- TO ORION, PRIVATELY IF THEIR ACTUAL POSITIONS ALLOW"
+        },
+        {
+          "id": "varon-free-form:b42",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "Finish Hroki's contract. The Brotherhood is discussing a contract on you. Grelod drew attention, and you've kept them waiting. You can still put this right. Be careful."
+        },
+        {
+          "id": "varon-free-form:b43",
+          "kind": "gmNote",
+          "text": "GM: This warning is a new GM-established development for this planned departure, not a message recovered from the transcript. Do not invent an earlier letter, named informant, dispatched assassin, or clock deadline. He warns Orion while there is still a route back into their good graces."
+        },
+        {
+          "id": "varon-free-form:b44",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "Good luck."
+        },
+        {
+          "id": "varon-free-form:b45",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Varon stops beside Saijah. His hand rises toward the scar behind his ear, then drops to his side."
+          ]
+        },
+        {
+          "id": "varon-free-form:b46",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "Vena. I..."
+        },
+        {
+          "id": "varon-free-form:b47",
+          "kind": "stop",
+          "text": "Give Saijah the next words. Never script her affection, rejection, kiss, pursuit, or realization. Hear any concrete invitation to stay before resolving his departure. After her response, play his actual farewell."
+        },
+        {
+          "id": "varon-free-form:b48",
+          "kind": "gmNote",
+          "text": "IF GAELEN IS UNAVAILABLE / THE SCENE IS PHYSICALLY PREVENTED Preserve the real result. No posthumous cure or time rewind. If Varon was cured before disruption, it persists. If not, record TREATMENT PREVENTED and by what, rather than claiming the locked cure happened. This fate guard protects player actions; it is not an invitation to hide the scene until the encounter ends."
+        },
+        {
+          "id": "varon-free-form:b49",
+          "kind": "card",
+          "title": "Current source and supersession notes",
+          "items": [
+            "- The older director's \"No personal cure promised\" and Dawn-defection   framing are superseded FOR THIS SCENE. Treatment and party retention   are separate decisions. Saijah is not his sole permitted rescuer. - Ylva, Bjorn and Mila are settled under the GM's current ruling. Do not   reopen their loyalty to create more recruitment scenes. - GEAR was persuaded by Davinia: his existing records contained the   relevant data; the ritual's supplemental observations were less useful   than working from those records while keeping the Lanterns as allies.   Do not replay his decision as a new appeal to affection or a promise.   Any separate research/officiant reward still requires its actual work. - Orion took skooma in the last fight. Preserve the GM's correction. - The array now has one shared health pool; GM-reported pickup 239.   The old five individual 300-HP trackers are historical, not this save.   The shared-pool disruption/weather conversion still needs its own   explicit prep reconciliation; this document does not invent thresholds. - Nora and other unresolved companions are NEXT design work. Nothing   here restores her parents or guarantees the contents of her gems.",
+            "SOURCES GM's decisions in this conversation, 24 November 2026, are the authority for the locked future scene, Free Form premise, movement benefit, departure/warning, and GEAR clarification. Numeric implementation defaults above are NEW PREP, clearly separated from those decisions. The Narrative/chapter 30.txt:374-403 -- complete private pain/request scene. Npcs/Varon:4 -- repeated surgical changes; Breton is his current face. Npcs/new mythic dawn leader:153-183 -- genuine care; mutable nature. The Narrative/chapter 32.txt -- last played encounter, not this cure."
+          ]
+        },
+        {
+          "id": "varon-free-form:b50",
+          "kind": "card",
+          "title": "Dialogue audit — IX.0–8",
+          "items": [
+            "0: physical staging; private motivations are GM notes. 1: Gaelen's sincerity is sustained after acceptance/refusal. 2: questions, consent, and warning; no unearned lecture. 3: no meta-aware comments about the scene. 4: no interrupted performance. 5: no negation-and-reversal mic-drop or polished farewell stinger. 6: history sourced; new developments labelled future prep. 7: Varon seeks help/answers; Gaelen seeks consent; warning protects Orion. 8: speakers do not explain the rhetorical reason for speaking."
+          ]
+        },
+        {
+          "id": "varon-free-form:b51",
+          "kind": "exit",
+          "description": "Return to Varon’s treatment / ability card",
+          "targetSceneId": "varon-free-form:cure"
+        },
+        {
+          "id": "varon-free-form:b52",
+          "kind": "exit",
+          "description": "Return to the company’s aftermath",
+          "targetSceneId": "bleeding-return:aftermath"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "next-session-prep",
+        "Varon"
+      ]
+    },
+    {
       "id": "bleeding-return:live",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "11 — The room moves again",
-      "subtitle": "One short live opening, then the players act. GEAR’s dilemma becomes actionable.",
+      "subtitle": "GEAR’s decision is settled. Continue from actual actions in the room.",
       "kind": "scene",
       "type": "set-piece",
       "blocks": [
         {
-          "id": "bleeding-return:b17",
-          "kind": "gmNote",
-          "text": "GEAR wants evidence of the Dwemer-related mechanism. Study does not mean joining the Dawn. Keep his actual turn and scanner resources; do not force a ceasefire or decide the party’s answer."
+          "id": "varon-free-form:b53",
+          "kind": "gmAlert",
+          "text": "GEAR’S CHOICE ALREADY HAPPENED. Do not repeat the old practical-choice opening."
         },
         {
-          "id": "bleeding-return:b18",
+          "id": "varon-free-form:b54",
           "kind": "readAloud",
           "paragraphs": [
-            "Gaelen’s hand turns the shard. Red light travels along the floor channels into the cracked stone at the center. Around the array, the robed figures keep their stations. GEAR’s lenses turn between the damaged anchor and the one beside it."
+            "GEAR has chosen to work with you from the records he already holds. The fight around the anchors continues."
           ]
         },
         {
-          "id": "bleeding-return:b19",
-          "kind": "spoken",
-          "speaker": "GEAR",
-          "line": "I need a record of this working before it is destroyed. One anchor while it is operating. One after it breaks. Will you give me time to compare them?"
-        },
-        {
-          "id": "bleeding-return:b20",
-          "kind": "stop",
-          "text": "Look at the table. Let them answer and choose what they actually do. GEAR has requested study, not conversion. Do not answer for Davinia/Ismara or appoint a player as his owner."
-        },
-        {
-          "id": "bleeding-return:b34",
-          "kind": "choices",
-          "prompt": "Their answer to GEAR",
-          "options": [
-            {
-              "id": "bleeding-return:b31",
-              "label": "They give him a concrete opportunity",
-              "blocks": [
-                {
-                  "id": "bleeding-return:b21",
-                  "kind": "spoken",
-                  "speaker": "GEAR",
-                  "line": "I will begin with that one. Please leave it intact until I finish the reading."
-                },
-                {
-                  "id": "bleeding-return:b22",
-                  "kind": "gmNote",
-                  "text": "Point to an actual intact anchor within60ft and line of sight. On GEAR’s turn he spends Major+6FP for the intact scan; record INTACT DATA. He can do this while they attack a different anchor. He then needs one broken anchor scan, Major+6FP, and a retrieved obsidian fragment. Minor to pick up at reach; ally may hand it over. Those two scans and sample are tonight’s new study procedure, not old canon. They do not sustain or strengthen the ritual. No PC must join the Dawn."
-                },
-                {
-                  "id": "bleeding-return:b23",
-                  "kind": "gmNote",
-                  "text": "When the first reading completes, say what he actually measures: the five anchors hold distinct notes; the channels draw them into one harmonic at the root. The broken reading records how that connection releases. His scanner also reveals anchor DR10 and remaining integrity; next ally attack against its scanned target has Advantage. Use actual tracker integrity, not a fresh300."
-                },
-                {
-                  "id": "bleeding-return:b24",
-                  "kind": "exit",
-                  "description": "Track the study and fight",
-                  "targetSceneId": "bleeding-return:combat"
-                }
-              ]
-            },
-            {
-              "id": "bleeding-return:b32",
-              "label": "They promise answers elsewhere",
-              "blocks": [
-                {
-                  "id": "bleeding-return:b25",
-                  "kind": "spoken",
-                  "speaker": "GEAR",
-                  "line": "What will we examine there?"
-                },
-                {
-                  "id": "bleeding-return:b26",
-                  "kind": "gmNote",
-                  "text": "Hear the plan. A named experiment/site/material is a concrete alternative. “We will help later” has already failed him; do not rerun the same persuasion roll or manufacture a promise on their behalf. He asks for an observable next step. No automatic loss of GEAR on a timer."
-                },
-                {
-                  "id": "bleeding-return:b27",
-                  "kind": "exit",
-                  "description": "Keep the room live",
-                  "targetSceneId": "bleeding-return:director"
-                }
-              ]
-            },
-            {
-              "id": "bleeding-return:b33",
-              "label": "They refuse or destroy the chosen anchor",
-              "blocks": [
-                {
-                  "id": "bleeding-return:b28",
-                  "kind": "spoken",
-                  "speaker": "GEAR",
-                  "line": "Then I will record what remains."
-                },
-                {
-                  "id": "bleeding-return:b29",
-                  "kind": "gmNote",
-                  "text": "He may scan another intact anchor if one exists, or take partial broken data if all are gone. Missing the complete comparison means the full officiant reward is not yet earned. His decision to remain or leave comes from the actual conversation, not a hidden loyalty meter. Allow repair of the opportunity before the last usable evidence disappears."
-                },
-                {
-                  "id": "bleeding-return:b30",
-                  "kind": "exit",
-                  "description": "Continue the fight",
-                  "targetSceneId": "bleeding-return:combat"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-return:b35",
+          "id": "varon-free-form:b55",
           "kind": "card",
-          "title": "What the completed study earns — GM-only until he has it",
+          "title": "What actually persuaded GEAR — GM clarification",
           "items": [
-            "Two readings (intact + released) and actual sample → GEAR acquires the harmonic understanding to perform the False Dragonborn soul-carving HIMSELF when the party acquires Mehrunes’ Razor. This is the GM’s approved alternate officiant route, not merely a clue or a substitute weapon.",
-            "He still needs the actual Razor, a Lorkhan-touched site, and a willing participant’s defining renunciation. Costs remain. Tonal Resonator is NOT an extra prerequisite for this route. Study does not prove what happened to all Dwemer, reveal his own core, cure Alfonso, or solve Orion/Davinia’s separate arcs."
+            "ALREADY RESOLVED: Davinia pointed out that the relevant data was already in GEAR’s records. Working from it with the Lanterns was more useful than supplemental ritual observations and losing them as allies.",
+            "Do not rerun his decision, make it about affection, or replace it with a generic promise. Separate research/officiant evidence remains whatever was actually obtained."
           ]
         },
         {
-          "id": "bleeding-return:b36",
+          "id": "varon-free-form:b56",
           "kind": "exit",
-          "description": "Gaelen responds to their actual next move",
+          "description": "Offer Varon real help",
+          "targetSceneId": "varon-free-form:cure"
+        },
+        {
+          "id": "varon-free-form:b57",
+          "kind": "exit",
+          "description": "Continue the live room",
           "targetSceneId": "bleeding-return:director"
         }
       ],
@@ -634,7 +1048,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:director",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "12 — Gaelen: live conversation director",
       "subtitle": "Answer the current player. Restore pressure through the choice in front of them.",
       "kind": "conversation",
@@ -644,6 +1058,24 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "id": "bleeding-return:b37",
           "kind": "gmAlert",
           "text": "This is the live room, not a second entrance. The objective is the working. Each player can still negotiate, examine, fight, stop, or leave. Do not deliver every pitch as a roster."
+        },
+        {
+          "id": "continuation-review:b43",
+          "kind": "exit",
+          "description": "Nora: approved direction and contact proposal",
+          "targetSceneId": "continuation-review:nora"
+        },
+        {
+          "id": "continuation-review:b44",
+          "kind": "exit",
+          "description": "Current rules decisions",
+          "targetSceneId": "continuation-review:decisions"
+        },
+        {
+          "id": "varon-free-form:b64",
+          "kind": "exit",
+          "description": "NEW: Varon — full unconditional help scene",
+          "targetSceneId": "varon-free-form:cure"
         },
         {
           "id": "bleeding-return:b38",
@@ -660,9 +1092,9 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "title": "What did the player just do?",
             "mustSay": [
               "Quiet Wish, once, mid-fight: “I want it to be perfect. Please... let it be perfect.”",
-              "Escape at3anchors down — exact text in the combat trigger."
+              "Shared zero: use shared-array shutdown; resolve Gaelen’s real escape attempt and surviving defenders separately."
             ],
-            "mustSayNote": "The welcome and reveal are already played. Other voice anchors are optional, not a monologue checklist.",
+            "mustSayNote": "Use current state and actual openings. GEAR settled; Ylva/Bjorn/Mila settled. Varon’s free cure and Nora’s contact require real Majors. Shared zero immediately neutralizes array/weather; no scene delays victory.",
             "always": [
               "Sincere. Answers the person who speaks. Gives a true objection its due.",
               "Keeps working. Never lies, threatens, attacks, or retaliates.",
@@ -800,10 +1232,10 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                   },
                   {
                     "say": "Can we stop you?",
-                    "ans": "True answer: three anchors. He does not hide it -- the journal already told them."
+                    "ans": "Neutralize the linked array. Gaelen answers honestly about that physical vulnerability. The three-keystone structure in the journal is lore, not three new HP bars."
                   }
                 ],
-                "room": "One Dawn member keeps adjusting the nearest anchor. Esbern remains outside.",
+                "room": "Use only the surviving Dawn members at their actual stations. Esbern remains outside.",
                 "points": [
                   "Named the three apocalypses",
                   "'Stop maintaining the machine'",
@@ -1179,7 +1611,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "intent": "They study the anchors, root, sap.",
                 "aim": "Show only what their action reveals. The work never pauses for conversation.",
                 "info": [
-                  "Five anchors300HP/DR10. Three down disrupts. Every down weakens weather. Counter-note Major, HardMagic(-4),100 to one anchor ignoringDR.",
+                  "One shared pool, 239 remaining. DR10. Counter-note Major/Hard Magic (-4)/100 bypass. Area effect damages pool once. Shared zero disrupts the working and ends weather; no individual anchor thresholds.",
                   "Combat already active. Touching an anchor is not permission to restart initiative. The alarm is weather, not an instant ritual-completion clock."
                 ],
                 "points": [],
@@ -1258,7 +1690,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "aim": "Gaelen keeps working and talking. He never attacks.",
                 "must": [
                   "Quiet Wish, once, overheard by a PC physically nearest Gaelen while attention is on Jasper: “I want it to be perfect. Please... let it be perfect.”",
-                  "At3anchors down run the exact escape in the combat trigger. The ritual is disrupted; surviving defenders are not automatically dead."
+                  "At shared zero, use the shared-array shutdown outcome immediately. Living defenders and Gaelen’s actual fate remain separate. Do not delay for missed dialogue."
                 ],
                 "info": [
                   "Jasper (guest player) goes for a TPK; the Dawn members fight with him (you run them).",
@@ -1290,7 +1722,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                   "She refused Hircine's offer of silence in Ch.30. He can ask why she chooses the pain.",
                   "Saijah senses first that he is alive, sincere, and 'not like her' (sheet)."
                 ],
-                "room": "Varon watches her. Probably only she can stop him from defecting.",
+                "room": "Varon’s actual need can bring her into V1. She can help him or respect his choice; affection alone does not postpone relief.",
                 "points": [
                   "Healing/replace argument",
                   "Named the migraine"
@@ -1389,29 +1821,16 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "group": "person",
                 "title": "GEAR",
                 "intent": "The Dwemer disappearance -- your approved angle.",
-                "aim": "Ismara already gave GEAR purpose, so Gaelen does not offer purpose. He asks questions.",
-                "anchors": [
-                  {
-                    "text": "What did your makers find, at the end? What do you think happened to them?",
-                    "source": "DRAFT",
-                    "ref": ""
-                  },
-                  {
-                    "text": "You're the part that stayed. What do you make of that?",
-                    "source": "DRAFT",
-                    "ref": ""
-                  }
-                ],
+                "aim": "His choice is settled. Support the agreed work from existing records; track additional evidence separately.",
+                "anchors": [],
                 "info": [
-                  "GEAR is the fragment that remained after the Dwemer vanished; he treats his continued existence as an unresolved error.",
-                  "The offer: the Dawn may be the first experiment that can answer the question his makers left behind. Observe and analyze -- not join.",
-                  "He crouches to GEAR's level and speaks as a colleague.",
-                  "Concrete study procedure is in11 and in the combat card: intact reading, released reading, sample. Earned reward: future Razor officiant. He can study while opposing the ritual. Do not turn every request for data into a defection."
+                  "ALREADY RESOLVED: Davinia pointed out that the relevant data was already in GEAR’s records. Working from it with the Lanterns was more useful than supplemental ritual observations and losing them as allies.",
+                  "Do not rerun his decision, make it about affection, or replace it with a generic promise. Separate research/officiant evidence remains whatever was actually obtained."
                 ],
-                "room": "GEAR may roll toward the array to observe. Ismara gets the chance to answer him.",
+                "room": "Address the PC handling the actual study. Davinia made the recorded argument; do not replay it as Ismara’s new persuasion attempt.",
                 "points": [
-                  "Asked about the makers",
-                  "'The part that stayed'"
+                  "Existing-data agreement honored",
+                  "Actual further research recorded"
                 ],
                 "next": [
                   "hub"
@@ -1422,24 +1841,23 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "group": "person",
                 "title": "Varon",
                 "intent": "The body cut apart and rebuilt to serve.",
-                "aim": "Name the prison. No personal cure promised.",
-                "anchors": [
-                  {
-                    "text": "They rebuilt you so other people could keep using you.",
-                    "source": "DRAFT",
-                    "ref": ""
-                  }
-                ],
+                "aim": "Freely help the man asking. Cure and retention are separate. No defection bargain.",
+                "anchors": [],
                 "info": [
-                  "Varon is exactly the prison Gaelen describes (your words).",
-                  "His plea to Alfonso was desperation; he knows dealing with Alfonso is dealing with the devil.",
-                  "Probably ONLY Saijah can stop him from defecting. Whether she does is her choice.",
-                  "Varon’s request that Alfonso treat his chronic pain already occurred privately; do not expose it as party knowledge. Saijah can intervene through their actual relationship; Alfonso can offer the treatment he already promised. Hear the offer before judging his decision.",
-                  "DELIVER, do not leave as background: when Gaelen offers relief, describe Varon’s hand at his scar to Saijah/Alfonso. Let those PCs act. Give a second visible opportunity if he later approaches the work; announce that movement before deciding a defection. Use actual initiative and positions. If interrupted by an earned fast victory, his treatment request remains for the aftermath."
+                  "Open V1 for the complete exchange, consent terms, effective-now PC alternatives, actual cure and Free Form progression. Do not improvise from the retired no-personal-cure node.",
+                  "Gaelen helps even if Varon stays with the Lanterns and continues opposing him. No oath, debt, concealed price, emotional mutilation or withdrawal of the cure.",
+                  "Varon discloses his own private request to Alfonso. Gaelen does not know it by authorial omniscience.",
+                  "Unless the party actually helps him now, Varon accepts the treatment. A promise or persuasion roll does not postpone it. Resolve physical interference as actual interference, not loyalty.",
+                  "Breton resting image; freedom of form develops through practice. Immediate 3 total Minors. Use V1’s full learning card; no instant unrestricted disguise.",
+                  "If he leaves afterward, use V2: Valenwood, warning Orion, awkward farewell with Saijah. He does not join the Dawn."
                 ],
-                "room": "His hand goes to the scar behind his ear. Stillness.",
+                "room": "His hand at the ear scar is visible to Saijah/Alfonso. Give them the next action. Use the linked V1 scene.",
                 "points": [
-                  "Named the prison"
+                  "Help offered without allegiance",
+                  "Real immediate alternative heard",
+                  "Consent and complete terms",
+                  "Actual cure recorded",
+                  "Retention separate"
                 ],
                 "next": [
                   "saijah",
@@ -1451,19 +1869,14 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "group": "person",
                 "title": "Ylva",
                 "intent": "Judgment: the Companions cast her out.",
-                "aim": "He argues every structure she served judged her.",
-                "anchors": [
-                  {
-                    "text": "Every pack you've belonged to had a rule for throwing you out.",
-                    "source": "DRAFT",
-                    "ref": ""
-                  }
-                ],
+                "aim": "Settled companion: practical care and actual reactions, without another recruitment attempt.",
+                "anchors": [],
                 "info": [
                   "Ylva REFUTES HIM HERSELF: Alfonso is the one person who never judged her, and Gaelen condemning the whole world is itself a judgment (your words).",
-                  "The Companions are not dead -- Jorrvaskr exists; she was kicked out."
+                  "The Companions are not dead -- Jorrvaskr exists; she was kicked out.",
+                  "SETTLED for this encounter: do not reopen loyalty. The Lanterns already met this companion’s immediate need."
                 ],
-                "room": "She looks to Alfonso. If he rejects Gaelen, she moves with him.",
+                "room": "Keep this companion’s next action connected to a PC and the actual room. Their loyalty is not reopened.",
                 "points": [
                   "Made the judgment argument"
                 ],
@@ -1477,20 +1890,15 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "group": "person",
                 "title": "Bjorn",
                 "intent": "Mable, bereavement, and the people beside him.",
-                "aim": "The promise: he never has to lose anyone again. No one ever will.",
-                "anchors": [
-                  {
-                    "text": "You'd never have to bury anyone again. No one would.",
-                    "source": "DRAFT",
-                    "ref": ""
-                  }
-                ],
+                "aim": "Settled companion: practical care and actual reactions, without another recruitment attempt.",
+                "anchors": [],
                 "info": [
                   "Bjorn resists even if nobody says anything (your words). He protects Mila first.",
                   "The party doesn't know who his late wife was -- don't name her.",
-                  "Never name a late wife or the reason for his rejuvenation. Never claim the ritual resurrects Mable."
+                  "Never name a late wife or the reason for his rejuvenation. Never claim the ritual resurrects Mable.",
+                  "SETTLED for this encounter: do not reopen loyalty. The Lanterns already met this companion’s immediate need."
                 ],
-                "room": "He steps between Mila and the ritual.",
+                "room": "Keep this companion’s next action connected to a PC and the actual room. Their loyalty is not reopened.",
                 "points": [
                   "No-more-loss promise"
                 ],
@@ -1504,14 +1912,15 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "group": "person",
                 "title": "Mila",
                 "intent": "Safety, being left behind.",
-                "aim": "No doctrine. Plain words. He doesn't pressure her.",
+                "aim": "Settled companion: practical care and actual reactions, without another recruitment attempt.",
                 "anchors": [],
                 "info": [
                   "Her questions are the rebuttal: \"Does Mable come with us?\" \"Do we remember?\" \"Who takes care of us?\" He will not lie answering.",
                   "NEVER mention her mother's death -- nobody knows it.",
-                  "Route her concrete question to the PC she is beside: does Mable come, do we remember, who looks after us? Give the player the response before Gaelen answers any follow-up."
+                  "Route her concrete question to the PC she is beside: does Mable come, do we remember, who looks after us? Give the player the response before Gaelen answers any follow-up.",
+                  "SETTLED for this encounter: do not reopen loyalty. The Lanterns already met this companion’s immediate need."
                 ],
-                "room": "She watches Bjorn's hands and stays close to him.",
+                "room": "Keep this companion’s next action connected to a PC and the actual room. Their loyalty is not reopened.",
                 "points": [
                   "Answered her questions honestly"
                 ],
@@ -1584,16 +1993,41 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:combat",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "13 — The working: live combat and study",
       "subtitle": "Anchors first. GEAR data second. Speakers remain in the same room.",
       "kind": "combat",
       "type": "combat",
       "blocks": [
         {
-          "id": "bleeding-return:b43",
+          "id": "continuation-review:b129",
           "kind": "gmAlert",
-          "text": "ENTER THE AGREED PICKUP VALUES BEFORE PLAY. Fresh300 bars are template maxima, NOT a saved game. The damaged anchor is not identified in the transcript. Do not press Reset or Deploy. In the tracker buttons, damage is NET afterDR; −100 is Orion’s bypass, not a generic attack."
+          "text": "239 SHARED. DR10. Counter-note Major/Hard Magic (-4)/100 bypass. AoE counts once against linked pool; separate attacks count separately. Zero shuts down working and weather. Use Varon and Nora at actual early openings, without granting parallel ritual progress."
+        },
+        {
+          "id": "continuation-review:b132",
+          "kind": "card",
+          "title": "Needles — at point of use",
+          "items": [
+            "TABLE-ESTABLISHED BASE Four needles were launched in one volley. Each had its own Magic attack roll. Three hits produced 24 fire damage as ONE combined hit, applying the victim's DR once. Successful needles lodge. Three needles permitted a basic ten-foot downward yank. Four were identified as the threshold for greater control. Do not restore the old one-needle attack cap.",
+            "GM'S SUBSEQUENT DESIGN RULING Basic control at three or fewer uses Jasper's Magic roll alone. Fine control is contested: victim's Might against Jasper's Magic. Successful resistance prevents the commanded movement but causes irreducible tearing damage. These are future rules, not actions already played in Chapter 32.",
+            "TONIGHT -- APPROVED LADDER / EXECUTION CARD Summon: existing Bonus, 5 FP; the swarm is already summoned. Volley: Major, up to FOUR needles total, allocated before rolling, 30-foot range and line of sight. Roll Magic separately per needle. Each successful needle adds 8 fire before that victim's mitigation. Group hits by victim; apply DR once to each victim's combined volley. New needles lodge even if armor absorbs the fire, matching the volley/control distinction.",
+            "One lodged needle: basic pull up to 10 feet toward Jasper. Two: horizontal pull up to 10 feet in a chosen direction. Three: pull up to 10 feet in any direction, including down. Each basic command is ONE Minor, ONE victim, Jasper's Magic roll only; failed roll produces no movement or new damage. These direction distinctions and the Minor cost are tonight’s implementation; only the played three-needle downward yank is recovered table fact.",
+            "Four: precise limb command, such as opening a hand or releasing an item. Five: direct the whole body's movement up to 10 feet. Six or more: compel one ordinary weapon attack against a target in that victim's actual reach. Each fine command is ONE Major against ONE victim. Jasper rolls Magic; victim rolls Might. A basic pull remains a basic command even with six needles: extra needles never automatically add a contest to it.",
+            "Opposed resolution: Jasper fails -- no control and no tearing. Jasper succeeds and victim fails -- command happens. Both succeed -- lower d20 wins under the GM guide. Tie: victim holds. If the victim successfully resists a successful fine command, take 8 irreducible damage once for that command, irrespective of needle count. No tearing on a failed Jasper roll. Eight irreducible resistance damage is approved by the GM.",
+            "An induced attack uses the victim's normal attack roll and ordinary weapon damage. No forced spells, FP expenditure, power attacks, automatic critical, extra attacks, or spending the victim's future action budget. Physical obstructions and actual reach still matter. No movement through solid walls. Falling uses the existing falling rule, not free added fire.",
+            "Removal: one Minor removes one lodged needle. Recall: existing Free; recalled needles leave the body and stop counting, without free damage. Record counts per victim. No assumed starting count from an uncertain transcript attribution. No new upkeep or extra damage per lodged needle. Jasper's bought Tempo supplies action slots, not multiplied Bonus/Free actions or a multiplied volley cap inside a single Major. The existing absorption-triggered Bonus needle attack launches ONE needle, with its own Magic roll, range and 8 fire; it is not another four-needle Major volley. This is the absorption-trigger execution, distinct from the Major volley.",
+            "PLAYER INFORMATION -- SAY BEFORE THE NEXT VOLLEY/COMMAND Before the next use, disclose the entire ladder, action costs, resistance, tearing damage, removal, range and recall. Players must know what an additional needle changes and how to remove one. Give each victim their actual count. Keep Jasper's unrelated private resources out of the handout."
+          ]
+        },
+        {
+          "id": "continuation-review:b133",
+          "kind": "card",
+          "title": "Varon / Nora — action accounting",
+          "items": [
+            "Varon cure: Major, touch, willing patient, 8 FP; permanent freedom from surgical pain, three TOTAL Minors; no HP/FP refill. Existing scene and PC alternatives preserved.",
+            "Nora contact: Major, touch to willing Nora’s gem, 8 FP, further Majors maintain; stop on release, loss of consciousness or a Major used elsewhere. Every response consumes parental integrity. No ritual progress during either Major. Use full N1 for observable beats and closure."
+          ]
         },
         {
           "id": "bleeding-return:b44",
@@ -1603,16 +2037,34 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           ]
         },
         {
+          "id": "continuation-review:b38",
+          "kind": "exit",
+          "description": "A — shared-array decision",
+          "targetSceneId": "continuation-review:decisions"
+        },
+        {
+          "id": "continuation-review:b39",
+          "kind": "exit",
+          "description": "B — complete needle rules",
+          "targetSceneId": "continuation-review:needles"
+        },
+        {
+          "id": "continuation-review:b40",
+          "kind": "exit",
+          "description": "C — Nora contact design",
+          "targetSceneId": "continuation-review:nora"
+        },
+        {
           "id": "bleeding-return:b198",
           "kind": "card",
           "title": "Tonight’s dramatic throughline — opportunities, not a compulsory script",
           "items": [
-            "FIRST LIVE OPENING: GEAR’s practical request in11. Then a player acts. Gaelen answers the current person; Jasper continues taking his actual turns. The recap is not replayed as an entrance.",
+            "GEAR resolved last session through Davinia’s argument about existing data and useful allies. Begin the new Varon opportunity instead of replaying his choice.",
             "FIRST ORION OPENING: offer the claims/freedom question from his director node. This pitch was not delivered last session. Give Orion the floor; Nora cannot answer for him. Mark his response, including a refusal to engage.",
-            "WHEN RELIEF IS OFFERED: Varon’s scar-touch must be visible to Saijah or Alfonso. If he approaches the work, show the movement and let them intervene before resolving it. Never declare an off-screen defection. His promised treatment remains an alternative, not a cure already received.",
+            "VARON: use V1. Immediate unconditional cure unless effective help now; party response determines retention, never automatic Dawn defection.",
             "WHEN MEMORY/CONSENT COMES UP: Gaelen must own the uncertainty about remembered people and separate selves. Hear the PC’s answer. Mila may ask her nearby PC “Do we remember?”; do not stage an NPC debate that answers it for them.",
             "MID-FIGHT: Quiet Wish once, overheard by a physically nearby PC while attention is on Jasper. The line is said over the work, not performed to the party.",
-            "AT THREE ANCHORS: honor the earned disruption immediately. Never add HP, delay it for missed dialogue, or make the party kill Jasper first. Resolve his guest player’s continued actions; then give the room time for care and choices."
+            "AT SHARED ZERO: honor the linked shutdown immediately, even if a companion beat has not happened. Resolve surviving opponents; Gaelen’s fate and any real counter to escape remain live."
           ]
         },
         {
@@ -1620,7 +2072,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "combat",
           "combat": {
             "title": "Anchors · current state · GEAR’s evidence",
-            "objective": "Break3of5 anchors to disrupt. All5 staunch the remaining array. Gaelen talks; Jasper fights; assistants keep their stations. Existing wounds and actions persist.",
+            "objective": "Neutralize the shared array: 239 remaining. DR10. Counter-note Major/Hard Magic (-4)/100 bypass. One AoE hits pool once. Zero shuts down array and weather; resolve survivors and Gaelen separately.",
             "statusFields": [
               {
                 "id": "return-field:pickup",
@@ -1630,7 +2082,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
               {
                 "id": "return-field:zone",
                 "label": "Current weather",
-                "initial": "Zone3; change after each anchor"
+                "initial": "Restore actual weather zone. Weather ends at shared zero."
               },
               {
                 "id": "return-field:jasper",
@@ -1665,7 +2117,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
               {
                 "id": "return-field:stations",
                 "label": "Station state",
-                "initial": "1active /2active /3active /4active"
+                "initial": "Verify survivors and real stations; Chapter 32 includes keeper deaths."
               },
               {
                 "id": "return-field:reconstruction",
@@ -1679,8 +2131,8 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
               },
               {
                 "id": "return-field:varon-choice",
-                "label": "Varon: visible offer / intervention / choice",
-                "initial": "Unresolved — no automatic defection"
+                "label": "Varon — cure / retention",
+                "initial": "Use V1 outcome fields; neither event has happened yet"
               },
               {
                 "id": "return-field:identity-question",
@@ -1691,76 +2143,19 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "id": "return-field:escape-delivered",
                 "label": "Gaelen escape delivered",
                 "initial": "No — deliver once if alive at disruption"
-              }
-            ],
-            "trackers": [
+              },
               {
-                "id": "return-anchors",
-                "title": "Anchor integrity — net damage",
-                "description": "Max300 each, DR10. Identify the damaged one and ENTER its agreed remaining integrity before resuming. Source possibilities233/243/253; none is a recovered save.",
-                "targets": [
-                  {
-                    "id": "return-anchor:A",
-                    "label": "A",
-                    "maxHp": 300
-                  },
-                  {
-                    "id": "return-anchor:B",
-                    "label": "B",
-                    "maxHp": 300
-                  },
-                  {
-                    "id": "return-anchor:C",
-                    "label": "C",
-                    "maxHp": 300
-                  },
-                  {
-                    "id": "return-anchor:D",
-                    "label": "D",
-                    "maxHp": 300
-                  },
-                  {
-                    "id": "return-anchor:E",
-                    "label": "E",
-                    "maxHp": 300
-                  }
-                ],
-                "quickDamage": [
-                  1,
-                  10,
-                  100
-                ],
-                "threshold": 3,
-                "thresholdText": "WORKING DISRUPTED — run escape ONCE. Surviving Jasper still gets his own decisions.",
-                "triggerBlocks": [
-                  {
-                    "id": "bleeding-return:b209",
-                    "kind": "gmNote",
-                    "text": "Check Gaelen’s actual fate first. Read the escape below ONLY if he is alive and present, and it has not been delivered. If already dead or gone, skip that read-aloud: the third anchor still breaks, the working still disrupts, and its weather ends."
-                  },
-                  {
-                    "id": "bleeding-return:b45",
-                    "kind": "readAloud",
-                    "paragraphs": [
-                      "The third anchor cracks and the whole undercroft LURCHES -- the red light guttering, the sap-lines withering back out of the root like ivy burned at the stem. Gaelen watches it happen with his head tilted, the way a man watches weather ruin a picnic.",
-                      "\"Hm. Unfinished, then.\" He looks at you -- genuinely, unhurriedly interested. \"You finally showed up. Do you know, I had begun to think no one was coming, all these years. How wonderful. Something new.\"",
-                      "The broken time reaches for him and he steps INTO it, the way you would step into a doorway -- and he is a half-second behind himself, and then a full second, and then he is an afterimage the room forgets to keep."
-                    ]
-                  },
-                  {
-                    "id": "bleeding-return:b46",
-                    "kind": "gmNote",
-                    "text": "Mark escape delivered once. Gaelen falls back toward the Eldergleam; the party does not receive that location as new omniscient knowledge. End the ritual weather, keep active defenders in initiative. All5down staunches the remainder. Do not replay this escape at4or5."
-                  },
-                  {
-                    "id": "bleeding-return:b47",
-                    "kind": "exit",
-                    "description": "After defenders are resolved",
-                    "targetSceneId": "bleeding-return:aftermath"
-                  }
-                ]
+                "id": "varon-free-form:shared-pool",
+                "label": "Shared obelisk pool — GM reported",
+                "initial": "239 remaining; maximum not reconstructed"
+              },
+              {
+                "id": "continuation-review:needles",
+                "label": "Lodged needles by actual victim",
+                "initial": "Verify actual counts; do not infer an uncertain target"
               }
             ],
+            "trackers": [],
             "tierNote": "Roll current character’s turn manually. No tierTableId is bound: Advance round must NOT assign a single Tempo to everyone. Full zone/horror card is immediately below.",
             "cards": [
               {
@@ -1768,9 +2163,9 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "title": "Jasper — guest player",
                 "controller": "player",
                 "items": [
-                  "PICKUP: his second turn is finished. Daedra Flesh active: physical DR50 / spell DR51. HP1000 and FP30 are BUILD maxima/starting stock, NOT recovered current totals. Enter his player’s saved totals. Remaining potions: two restore16FP; four restore16HP, but Burning Heart prevents external HP healing. Master of Elements already activated/spent; track its remaining one-round benefit.",
+                  "PICKUP: Chapter 32 supersedes the old second-turn boundary. Enter Jasper’s actual HP/FP, potions, spent powers and defense duration. Daedra Flesh was identified during play; a later “Dragonhead” transcription does not verify Dragonhide. Two FP potions and four HP potions were earlier stock, not confirmed remaining stock. Burning Heart still prevents external HP healing.",
                   "Might4 / Agility6 / Magic19 / Guile12. Hollow Heart: each enemy starting a turn within15ft loses2FP; Jasper gains those FP without a cap. No invented FP gain for creatures that have no FP left.",
-                  "Guest player chooses Jasper’s words, targets, and decisions. His intended objective is lethal; protect the anchors when disruption is imminent, protect Gaelen if directly threatened, otherwise hunt a decisive target. Gaelen never orders an attack. Breaking3anchors does not automatically kill Jasper.",
+                  "Guest player chooses Jasper’s words, targets, and decisions. His intended objective is lethal; protect the anchors when disruption is imminent, protect Gaelen if directly threatened, otherwise hunt a decisive target. Gaelen never orders an attack. Array shutdown does not automatically kill Jasper.",
                   "Full spell costs, defenses, needles, personal Tempo, and absorption rules: expand the Jasper card directly below these controls."
                 ]
               },
@@ -1779,7 +2174,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "title": "Dawn station keepers — GM",
                 "controller": "gm",
                 "items": [
-                  "TONIGHT’S COMPLETED PREP, not recovered names/builds: four station keepers (six presences total with Gaelen/Jasper). Preserve actual map pieces if the GM placed a different number. Might18 / Agility16 / Magic14 / Guile8; HP160 each, DR16, FP0. MasterTL1 row is already scaled: do not multiply again.",
+                  "TEMPLATE ONLY, not current survivors: originally four station keepers (six presences total with Gaelen/Jasper). Preserve actual map pieces if the GM placed a different number. Might18 / Agility16 / Magic14 / Guile8; HP160 each, DR16, FP0. MasterTL1 row is already scaled: do not multiply again.",
                   "Each normally has1Major+1Minor, modified by chosen mountain Tempo while graft intact. They use their Major maintaining their actual station; this does not heal anchors, increase theirDR, or add a secret countdown. Minor moves/repositions. A keeper forced off station can fight but cannot also maintain it.",
                   "Tool attack: Major, reach5ft, Might18,33 physical before DR. Limited interpose and graft rules are expanded in the keeper card directly below."
                 ]
@@ -1800,11 +2195,28 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                 "items": [
                   "Answers one PC and keeps working. Quiet Wish once, when a nearby PC can overhear while attention is on Jasper. No attacking spell, Nymic Scream, summons, or old Eldergleam combat phases.",
                   "If hit: HP40,FP35; DR22 physical/23 spells; Might8,Agility17,Magic21,Guile15. Start-turn regeneration5; Burning doubles it; Frost or Saijah’s Purifying Strike stops next regeneration. First0: Avoid Death→5. Cornered, he attempts early phase; resolve an actual player counter.",
-                  "Early escape before three anchors leaves the working active. Use the early escape ending, not the third-anchor paragraph. If players earn his death, it stands."
+                  "Early escape before the array is neutralized leaves the working active. Use the early escape ending, not an earned-shutdown paragraph. If players earn his death, it stands."
                 ]
               }
             ],
             "triggers": [
+              {
+                "id": "tonight:nora-opening",
+                "condition": "Gaelen’s first real opportunity with Nora and Orion/Alfonso in hearing; do not hide behind a question gate",
+                "blocks": [
+                  {
+                    "id": "continuation-review:b130",
+                    "kind": "gmNote",
+                    "text": "Nora asks for help. Use actual actions/resources and pause for players. No coerced defection and no recoverable parents."
+                  },
+                  {
+                    "id": "continuation-review:b131",
+                    "kind": "exit",
+                    "description": "N1 — full Nora contact",
+                    "targetSceneId": "continuation-review:nora"
+                  }
+                ]
+              },
               {
                 "id": "return-quietwish",
                 "condition": "Nearest PC can overhear Gaelen while attention is on Jasper — once",
@@ -1882,24 +2294,18 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
               },
               {
                 "id": "return-varon-visible",
-                "condition": "Relief is offered, or Varon considers approaching the working — Saijah/Alfonso can see him",
+                "condition": "First available Gaelen opening: Varon asks for actual help; Saijah/Alfonso can act",
                 "blocks": [
                   {
-                    "id": "bleeding-return:b199",
-                    "kind": "readAloud",
-                    "paragraphs": [
-                      "Varon presses his thumb behind his ear. His fingers shake against the scar."
-                    ]
+                    "id": "varon-free-form:b58",
+                    "kind": "gmNote",
+                    "text": "Do not postpone behind generic speeches or a lore-question gate. Use the full V1 exchange. No automatic Dawn recruitment."
                   },
                   {
-                    "id": "bleeding-return:b200",
-                    "kind": "gmNote",
-                    "text": "Describe this to Saijah or Alfonso at their actual position, then stop for their action. His private request to Alfonso is not public knowledge. If he starts toward an anchor, describe that move before completing it; use his real turn. Hear Saijah’s appeal or Alfonso’s concrete alternative. Nobody owns his choice."
-                  },
-                  {
-                    "id": "bleeding-return:b201",
-                    "kind": "gmNote",
-                    "text": "If ignored: he can question Gaelen or seek access on his turn; an approach is not yet a vow, magical cure, or irreversible betrayal. If he chooses the Dawn after an actual exchange, record whether he leaves, stands aside, or aids a station. If he stays, record what he accepted. No invented loyalty TN or automatic romance check."
+                    "id": "varon-free-form:b59",
+                    "kind": "exit",
+                    "description": "Varon: unconditional cure and control",
+                    "targetSceneId": "varon-free-form:cure"
                   }
                 ]
               },
@@ -1934,17 +2340,17 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "card",
           "title": "Jasper — complete spell, Tempo, and defense reference",
           "items": [
-            "PICKUP: his second turn is finished. Daedra Flesh active: physical DR50 / spell DR51. HP1000 and FP30 are BUILD maxima/starting stock, NOT recovered current totals. Enter his player’s saved totals. Remaining potions: two restore16FP; four restore16HP, but Burning Heart prevents external HP healing. Master of Elements already activated/spent; track its remaining one-round benefit.",
+            "PICKUP: Chapter 32 supersedes the old second-turn boundary. Enter Jasper’s actual HP/FP, potions, spent powers and defense duration. Daedra Flesh was identified during play; a later “Dragonhead” transcription does not verify Dragonhide. Two FP potions and four HP potions were earlier stock, not confirmed remaining stock. Burning Heart still prevents external HP healing.",
             "Might4 / Agility6 / Magic19 / Guile12. Hollow Heart: each enemy starting a turn within15ft loses2FP; Jasper gains those FP without a cap. No invented FP gain for creatures that have no FP left.",
             "Start of Jasper turn, choose ONCE: 1x = 1Major+1Minor free; 2x = 2Majors+2Minors,10 irreducible HP; 3x = 3+3,20HP, Hard(-4) all rolls; 4x = 4+4,30HP, Very Hard(-6) all rolls and lose next Major. Following a4x turn he is capped at2x. Pay HP first, may not reduce him to0. Reactions/Bonus/Free never multiply.",
             "Incinerate: Major,7FP,13fire to one target + Burning3 at start of next3 turns. Lightning Bolt: Major,1FP,3shock +4FP drain. Fireball: Major,4FP,10primary /5 to others within20ft, Burning1 for3turns. Add Necromage+2 harmful damage only against undead.",
             "Fire Storm: Major+Minor,16FP; centered on JASPER, excludes caster;31fire within30ft, half to50ft, Burning2 for2rounds. Tonight’s explicit rounding ruling: outer band15 before target modifiers. Last session’s remote center, exempt Mila/anchors, and double-target Incinerate remain completed exceptions, not free universal targeting rights.",
             "Ash Shell: Major4FP, target resists Might with Disadvantage from Stability; failure encased2rounds, unable to act and immune to damage. Ash Rune: Major10FP to nearby surface; next enemy approach triggers same shell/resistance. Paralyze: Major10FP, Might resistance with Disadvantage; failure loses next turn.",
-            "Bound Needle Swarm: Bonus5FP to summon (already summoned). Major Magic roll,30ft,8fire and pull10ft. Lodged needle removed with Minor; Jasper may yank a lodged target10ft with Minor. Recall Free. Davinia’s previous needle was pulled OUT; do not restore it.",
+            "Bound Needle Swarm: played volley = four individual Magic rolls; each hit 8 fire, sum per victim then apply DR once. Three lodged needles allowed a ten-foot yank. The complete approved ladder is in B and repeated on this page. Disclose it to players before use.",
             "Two separate absorptions: Atronach Stone automatic once/combat; Master Alteration once/encounter requires Magic success, refunds BASE FP. Mark separately. Unmaking adds: original caster loses access to that spell this encounter, takes fire equal to its FP cost, and is Staggered (lose next Major); Jasper gains one zero-FP cast. Tonight’s action ruling: that stolen spell uses its normal action slot; “free” is FP, not a new Bonus action. A successful Unmaking allows a Bonus needle attack at its caster.",
-            "Daedra Flesh: Major25FP, replaces Ebonyflesh, not another layer. Dragonhide: Major25FP, +10DR for3rounds, would reach60physical/61spell. Not cast yet. Stability: Disadvantage on resistance against his Alteration. Magic Resistance+1spellDR is permanent, even when flesh ends.",
+            "Daedra Flesh: Major25FP, replaces Ebonyflesh, not another layer. Dragonhide: Major25FP, +10DR for3rounds, would reach60physical/61spell. Verify actual cast/duration; the late transcript does not establish this spell. Stability: Disadvantage on resistance against his Alteration. Magic Resistance+1spellDR is permanent, even when flesh ends.",
             "Ancestor’s Wrath (players guide:65): once/adventure, lasts3 rounds. Each enemy hitting Jasper in melee takes1 fire and catches fire for2 more damage at the start of its next turn. No FP cost specified. Activation uses the app’s racial Bonus category; do not substitute a proximity aura. Avoid Death: first0HP→5HP conscious, once/adventure, noFP. Second0HP: his player’s last words, then death. No added villain actions, phase bars, or Legendary multiplier.",
-            "Guest player chooses Jasper’s words, targets, and decisions. His intended objective is lethal; protect the anchors when disruption is imminent, protect Gaelen if directly threatened, otherwise hunt a decisive target. Gaelen never orders an attack. Breaking3anchors does not automatically kill Jasper."
+            "Guest player chooses Jasper’s words, targets, and decisions. His intended objective is lethal; protect the anchors when disruption is imminent, protect Gaelen if directly threatened, otherwise hunt a decisive target. Gaelen never orders an attack. Array shutdown does not automatically kill Jasper."
           ]
         },
         {
@@ -1968,8 +2374,8 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "Roll d20 at the START of EACH character’s turn, against the current weather zone. This die sets actions, not success. Do not roll once for the whole round. Jasper uses his purchased personal Tempo instead.",
             "Frozen: 0 actions. Dragging: Major OR Minor. In Step: 1 Major + 1 Minor. Quickened: normal +1 Minor. Unmoored: one full extra turn immediately after this one. Resolve the extra turn without recursively rolling another Tempo die (tonight’s explicit anti-loop ruling). Bonus/Free/Reactions do not multiply.",
             "Zone 3: 1–4 Frozen; 5–8 Dragging; 9–12 In Step; 13–17 Quickened; 18–20 Unmoored. Hidden alarm approximately 6 minutes.",
-            "After one anchor falls, Zone 2: 1–3 Frozen; 4–7 Dragging; 8–13 In Step; 14–18 Quickened; 19–20 Unmoored. Alarm approximately 10 minutes.",
-            "After two fall, Zone 1: 1–2 Frozen; 3–5 Dragging; 6–15 In Step; 16–19 Quickened; 20 Unmoored. Alarm approximately 15 minutes. At three, the ritual is disrupted; end this working’s weather. If Jasper still attacks, keep initiative with ordinary action economy.",
+            "Zone 2 reference (retain actual pickup zone until shared zero): Zone 2: 1–3 Frozen; 4–7 Dragging; 8–13 In Step; 14–18 Quickened; 19–20 Unmoored. Alarm approximately 10 minutes.",
+            "Zone 1 reference: 1–2 Frozen; 3–5 Dragging; 6–15 In Step; 16–19 Quickened; 20 Unmoored. Alarm approximately 15 minutes. Shared zero ends weather at shared zero, not after an individual anchor count.",
             "At Zone 3, natural 1 or 20 also rolls d20 horror: 1–4 this turn’s attack/spell resolves at the start of your next turn; 5–8 damage already landed last round (if target already acted since, stagger it now instead); 9–12 echo-step 15 feet toward your position last round; 13–16 act twice now, lose next turn; 17–20 reroll initiative at this turn’s end. Mark delayed actions/turn loss visibly. Do not retroactively erase a completed action.",
             "The alarm changes WEATHER, not initiative or everyone’s actions immediately. Describe a new visible temporal effect, reset at the current zone’s interval, and keep start-of-turn rolls. Pause the alarm during rules lookup, recap, breaks, and real-world confusion.",
             "Tide-shard bearers choose their weather result. Called shot Very Hard (-6), or a Sunder specifically targeting the graft, can break it; death also breaks it. Then that bearer rolls normally. Jasper’s bespoke paid Tempo is specified on his card; do not silently replace it with a free generic cheat.",
@@ -1981,6 +2387,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "card",
           "title": "Net damage, counter-tone, and common actions",
           "items": [
+            "Needle exception: sum successful needles per victim within one volley, then apply that victim’s DR once. Do not subtract armor separately from each point.",
             "Subtract the target’s DR from EACH ordinary hit. Add flat bonuses first; combine ×2 + ×2 as ×3, never ×4. Natural1 critical; below own TN succeeds; equal TN succeeds with complication; above fails; natural20 catastrophe.",
             "Orion’s counter-note: Major, Hard Magic(-4), 100 damage to one anchor ignoring DR. Tonight’s explicit range completion:60ft, line of sight. Failure spends the action; equality retains success with an actual complication.",
             "Movement, drawing a weapon, drinking a potion: Minor. Alfonso’s reform: Minor. Bracing and perks use the actual character sheet. No free healing or long rest during the pause. Suggesting a plan does not perform it.",
@@ -1995,7 +2402,8 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "items": [
             "Weather alarms do not complete the ritual. During active opposition, the fight decides. If all opposition truly stops, advance the existing physical beats: sap at base → halfway → tops and lock. Do not replay entry.",
             "Tonight’s explicit clock completion: each unopposed round advances one beat. Before the last beat, show sap near the tops and a held note, then ask for actions. Actual help advances work; paused clarification does not. Renewed interference resumes initiative and interrupts unopposed progress.",
-            "At the lock, run the completion ending. No announcements of GM clocks or unseen refugees. The warning is physical, not a surprise penalty for roleplaying."
+            "At the lock, run the completion ending. No announcements of GM clocks or unseen refugees. The warning is physical, not a surprise penalty for roleplaying.",
+            "A Major spent treating Varon or maintaining Nora’s contact is unavailable for advancing the working. Track real action expenditure; a patient scene is not free parallel ritual progress."
           ]
         },
         {
@@ -2021,7 +2429,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:hircine",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "14 — Only if Saijah reaches zero",
       "subtitle": "The later 0HP offer from the existing runsheet. Private voice; no automatic transformation.",
       "kind": "scene",
@@ -2107,7 +2515,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:endings",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "15 — What ending did they actually reach?",
       "subtitle": "Choose the physical result, not the answer the prep hoped for.",
       "kind": "endings",
@@ -2120,42 +2528,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "options": [
             {
               "id": "bleeding-return:b96",
-              "label": "Three anchors down",
-              "blocks": [
-                {
-                  "id": "bleeding-return:b210",
-                  "kind": "gmNote",
-                  "text": "Check Gaelen’s actual fate and the escape-delivered field before the following read-aloud. Skip his escape if dead, absent, or already delivered; preserve the earned disruption."
-                },
-                {
-                  "id": "bleeding-return:b75",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "The third anchor cracks and the whole undercroft LURCHES -- the red light guttering, the sap-lines withering back out of the root like ivy burned at the stem. Gaelen watches it happen with his head tilted, the way a man watches weather ruin a picnic.",
-                    "\"Hm. Unfinished, then.\" He looks at you -- genuinely, unhurriedly interested. \"You finally showed up. Do you know, I had begun to think no one was coming, all these years. How wonderful. Something new.\"",
-                    "The broken time reaches for him and he steps INTO it, the way you would step into a doorway -- and he is a half-second behind himself, and then a full second, and then he is an afterimage the room forgets to keep."
-                  ]
-                },
-                {
-                  "id": "bleeding-return:b76",
-                  "kind": "list",
-                  "items": [
-                    "Deliver escape ONCE if it has not already triggered. Weather ends; Gaelen phases. Jasper and surviving assistants remain actors. Resolve continued attacks or surrender before quiet aftermath. No automatic Jasper death."
-                  ]
-                },
-                {
-                  "id": "bleeding-return:b77",
-                  "kind": "exit",
-                  "description": "Defenders resolved",
-                  "targetSceneId": "bleeding-return:aftermath"
-                }
-              ],
-              "planned": true,
-              "source": "Existing Fire B outcomes, adapted to the recorded pickup"
-            },
-            {
-              "id": "bleeding-return:b97",
-              "label": "All five down",
+              "label": "Shared pool reaches zero — array shutdown",
               "blocks": [
                 {
                   "id": "bleeding-return:b78",
@@ -2165,21 +2538,26 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                   ]
                 },
                 {
-                  "id": "bleeding-return:b79",
-                  "kind": "list",
-                  "items": [
-                    "Gaelen already phased at3; do not replay escape. All5 staunches the array. Eldergleam corruption continues. Resolve Jasper if still active."
+                  "id": "continuation-review:b46",
+                  "kind": "gmNote",
+                  "text": "The linked array is neutralized; end its weather. The wider Eldergleam corruption remains. Resolve surviving defenders and real player actions. If Gaelen is alive and present, use the existing early-phase description below as an attempt, permit a real counter, and mark escape only if it succeeds. If dead/absent/already escaped, omit it. No automatic Jasper death."
+                },
+                {
+                  "id": "continuation-review:b47",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Gaelen releases the shard. His arm shifts a fraction ahead of his body. He steps across the red channel, and his outline draws out behind him."
                   ]
                 },
                 {
-                  "id": "bleeding-return:b80",
+                  "id": "continuation-review:b48",
                   "kind": "exit",
-                  "description": "Take the aftermath",
+                  "description": "Resolve surviving actors, then aftermath",
                   "targetSceneId": "bleeding-return:aftermath"
                 }
               ],
               "planned": true,
-              "source": "Existing Fire B outcomes, adapted to the recorded pickup"
+              "source": "GM shared-pool ruling; tonight’s full linked-array shutdown conversion"
             },
             {
               "id": "bleeding-return:b98",
@@ -2327,7 +2705,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:completion",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "16 — If the working completes",
       "subtitle": "Failure has a physical picture and lasting consequences. Not an omniscient clock announcement.",
       "kind": "resolution",
@@ -2391,12 +2769,33 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:aftermath",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "17 — The room after the fighting",
       "subtitle": "First care for the living, then the relic, evidence, and Greybeards.",
       "kind": "resolution",
       "type": "set-piece",
       "blocks": [
+        {
+          "id": "continuation-review:b49",
+          "kind": "exit",
+          "description": "Nora — actual contact and next research",
+          "targetSceneId": "continuation-review:nora"
+        },
+        {
+          "id": "continuation-review:b50",
+          "kind": "card",
+          "title": "Close the actual encounter",
+          "items": [
+            "Ylva, Bjorn and Mila are settled for this encounter. Retire their old recruitment prompts. Preserve their reactions and practical needs without rerolling loyalty. GEAR's pact is settled; preserve actual research and the future Razor/officiant reward only if its evidence is obtained.",
+            "After the actual outcome: resolve surviving opponents, immediate injuries, Varon's actual provider/cure/retention, Nora's contact and next work, GEAR's actual evidence, and each PC's response. A conversation grants no rest. Do not automatically revive, reload potions, award research or move people. Preserve Mable's burial obligation and the conditional Saijah altar/Hircine beats. Esbern remains outside until actual play brings him in. Use the existing Greybeard/report scenes only after reaching their conditions.",
+            "If everyone stops opposing the ritual, use its existing warned physical progression. Clarification, breaks and a treatment Major do not count as Gaelen also working. A truce with Gaelen does not command Jasper's player. Retreat, negotiation, actual casualties and a counter to Gaelen's escape remain valid outcomes. Never force a success/failure to land a speech."
+          ]
+        },
+        {
+          "id": "varon-free-form:b63",
+          "kind": "gmNote",
+          "text": "VARON UPDATE: use V2. If Gaelen cured him, pain is resolved permanently; Free Form control is developing. If party treatment succeeded, record that actual result. No automatic Dawn defection or reset to waiting."
+        },
         {
           "id": "bleeding-return:b109",
           "kind": "readAloud",
@@ -2407,7 +2806,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
         {
           "id": "bleeding-return:b205",
           "kind": "gmNote",
-          "text": "Close actual decisions before moving on: GEAR’s evidence and allegiance; Varon’s answer and pending treatment; Jasper’s fate; who needs immediate care. If a fast victory skipped a pitch, preserve that victory. Unresolved questions can continue afterward; do not replay a dead or absent Gaelen."
+          "text": "Close GEAR’s already-resolved choice and actual evidence; Varon’s actual provider, permanent cure, developing control and retention; Jasper’s fate; immediate care. Preserve earned victories and actual absences."
         },
         {
           "id": "bleeding-return:b110",
@@ -2457,20 +2856,15 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
               "label": "Varon / Saijah / Alfonso",
               "blocks": [
                 {
-                  "id": "bleeding-return:b116",
+                  "id": "varon-free-form:b61",
                   "kind": "gmNote",
-                  "text": "Varon may ask Alfonso about their private promise. Saijah does not suddenly know the procedure."
+                  "text": "Resolve the actual treatment and retention, not the retired promise-to-talk-later exchange."
                 },
                 {
-                  "id": "bleeding-return:b117",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "Alfonso. When we get out of here—can we talk about what you offered?"
-                },
-                {
-                  "id": "bleeding-return:b118",
-                  "kind": "gmNote",
-                  "text": "An agreement records follow-up, not an accomplished cure. Stopping weather did not cure chronic pain. If Saijah approaches, use his scar-touch and place beside her to give her the floor. No forced romance."
+                  "id": "varon-free-form:b62",
+                  "kind": "exit",
+                  "description": "Varon’s actual aftermath",
+                  "targetSceneId": "varon-free-form:aftermath"
                 }
               ]
             },
@@ -2563,7 +2957,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:altar",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "18 — Saijah: the root altar",
       "subtitle": "The later locked Fire B relic choice, after disruption and only if the Talon trade was refused.",
       "kind": "scene",
@@ -2669,7 +3063,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:gear-reward",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "19 — GEAR’s earned understanding",
       "subtitle": "Only after both scans and the sample. The reward opens a route; it does not select the ending.",
       "kind": "resolution",
@@ -2805,7 +3199,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:greybeards",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "20 — The mountain and the company",
       "subtitle": "Run only after successful disruption. The inner stair preserves the vault secret.",
       "kind": "resolution",
@@ -2908,7 +3302,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "One AP each for completing FireB, once. Sanctuary and scholarship offered. Actual collected inert shards/samples. No automatic Grimoire, graft-ring,1400gold, Razor, or ancestral armor.",
             "GEAR knowledge only if earned; relic power only if dedicated; Hircine trade only if chosen; Jasper death only if it occurred. Preserve actual defectors, captives, and survivors.",
             "Mable’s burial remains owed. Bjorn’s old armor is at home in Windstad/Morthal, not this vault. Decide with the party how they keep the promise.",
-            "The Throat is staunched; Eldergleam continues. Do not undo all temporal aging or declare the province healed. Varon’s pain and mission remain. Valerius’s Ring hears what Orion hears; record actual disclosures, not private events outside earshot."
+            "The Throat is staunched; Eldergleam continues. Do not undo all temporal aging or declare the province healed. Varon’s actual cure and chosen future are recorded in V1/V2; do not reset his pain after treatment. Valerius’s Ring hears what Orion hears; record actual disclosures, not private events outside earshot."
           ]
         },
         {
@@ -2928,12 +3322,22 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-return:close",
-      "moduleId": "bleeding-return:tonight-reviewed",
+      "moduleId": "bleeding-return:tonight-2026-11-30",
       "title": "21 — The next road is theirs",
       "subtitle": "Record tonight’s choices; restore the wider story without a compulsory new adventure.",
       "kind": "resolution",
       "type": "set-piece",
       "blocks": [
+        {
+          "id": "continuation-review:b134",
+          "kind": "gmNote",
+          "text": "Record actual contact, working received, Augur contact, Varon cure/retention, survivors, pool result and escape. No prepared scene becomes played canon automatically."
+        },
+        {
+          "id": "continuation-review:b51",
+          "kind": "gmNote",
+          "text": "Record the chosen A/B/C rules and actual outcomes. Future plans remain prep. Nora’s parents/contact/spells and Varon’s cure are not entered as canon merely because this module contains them."
+        },
         {
           "id": "bleeding-return:b184",
           "kind": "gmNote",
@@ -3011,12 +3415,408 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
         "return-session"
       ],
       "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-return:recap-1",
+      "title": "01 — Returning to the mountain",
+      "type": "set-piece",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "continuation-review:b52",
+          "kind": "gmAlert",
+          "text": "HISTORICAL RECAP: approved recap through the earlier pickup. Chapter 32 follows it. Do not replay GEAR’s choice or use its prior combat resources as current."
+        },
+        {
+          "id": "9b197c5b-763b-4e76-a1fa-ed8ab545684b",
+          "kind": "readAloud",
+          "paragraphs": [
+            "All right. It’s been over a month. We’re going to walk back through how you got here before we start taking turns again. Ask questions as we go.",
+            "You’re underneath High Hrothgar, fighting Jasper Avalon while Gaelen continues the ritual. To get back to that room, we’re going to start with the journey out of Riften."
+          ]
+        },
+        {
+          "id": "fa905d37-16ba-4b96-9be1-812186c8bf2b",
+          "kind": "gmNote",
+          "text": "Read the blue blocks. Section breaks are places to look up and allow contributions; continue without asking the players to remember anything. Nothing advances during re-establishment. Clarifications do not cost turns, FP, or ritual time."
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b1",
+          "description": "Continue the recap",
+          "targetSceneId": "bleeding-return:recap-2"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "Approved spoken re-establishment. Approximately twelve minutes across sections 01–09, with room for questions. Play remains paused throughout."
+    },
+    {
+      "id": "bleeding-return:recap-2",
+      "title": "02 — The road to Ivarstead",
+      "type": "set-piece",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "cbb07239-2f0f-42d3-a9e7-cd0f15eb2d1a",
+          "kind": "readAloud",
+          "paragraphs": [
+            "You left Riften with Esbern, Mila, and the company. Klimmek had brought word of the mountain: black sap bleeding from the stones along the pilgrimage route, strange figures on the Steps, and something happening to time itself.",
+            "Esbern spread his map out on the cart and compared what he knew with what you had encountered. The dragons and the corruption were separate threats. He wanted the Dragonstone from Bleak Falls Barrow so he could locate the dragon graves. You were going to Ivarstead first.",
+            "On the road, you stopped with Ahkari’s caravan.",
+            "There was saffron-and-lavender tea. You traded, bought equipment, and sat around the fire while Ahkari told the children a story about Thornheart Grove. Partway through, she learned the Lanterns were sitting in front of her. Ismara made ice figures to cast the story’s shadows against the tents.",
+            "The children acted it out afterward. Mila joined them and chose to play Saijah, riding the little ice wolf Ismara made for her.",
+            "That was also where Orion and Nora got together, and where Saijah and Varon spoke about being able to depend on him. Saijah tried skooma at the caravan and bought more before you left.",
+            "Then you reached Ivarstead."
+          ]
+        },
+        {
+          "id": "7855d520-90d0-4e95-9243-7c81c54a5ab4",
+          "kind": "gmNote",
+          "text": "Source: The Narrative/chapter 25.txt, the map briefing, caravan story, camp conversations, and skooma sections. Klimmek’s hook is recorded in choice gate 3/gate 3, Fire B. Do not add private camp conversations to the shared recap."
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b2",
+          "description": "Continue the recap",
+          "targetSceneId": "bleeding-return:recap-3"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "Riften, Esbern’s map, and the caravan evening before the climb."
+    },
+    {
+      "id": "bleeding-return:recap-3",
+      "title": "03 — What was happening to the town",
+      "type": "set-piece",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "d0da00f6-5ac1-4c1d-af76-55d5577010ca",
+          "kind": "readAloud",
+          "paragraphs": [
+            "You crossed the bridge into a town with doors hanging open and houses abandoned halfway through ordinary life.",
+            "A meal was still laid out on a table. A door bar had snapped. Drag marks crossed the floor. In another house, a child’s shutters had been torn away. At the miller’s house, a wooden toy lay unfinished among its shavings.",
+            "You found the journal counting the town’s households.",
+            "It began with nineteen households and sixty-one people. As the entries continued, people disappeared, left, or tried to get help. Someone else took over writing when the first writer failed to return. The last entry counted three households and ten residents.",
+            "A woman at the stable tried to wave you inside. She saw something approaching behind you and shut the door.",
+            "Five creatures appeared in the street. They had beaked faces, horns, and three-clawed hands. Fire did little to them. You fought them with ice and lightning, and as they died, their bodies changed through other shapes—including human ones—before coming apart.",
+            "Inside the inn, the survivors had barred the windows and crowded together around the fire. Wilhelm told you about the escort that had tried to reach Riften. Four people came back. Temba hadn’t.",
+            "You investigated the wreck outside town and found more evidence of what had happened.",
+            "Wilhelm gave you Klimmek’s supply pack. He wanted you to reach the Greybeards and ask them to come down. He was staying with the people in the inn.",
+            "You crossed the bridge again and began climbing."
+          ]
+        },
+        {
+          "id": "6f7206c8-8a2b-406b-8535-8418dac65547",
+          "kind": "gmNote",
+          "text": "Source: The Narrative/chapter 26.txt, Parts I–III and V. Keep Temba’s absence distinct from a confirmed death. Do not disclose Alfonso’s concealed infection of the old woman."
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b3",
+          "description": "Continue the recap",
+          "targetSceneId": "bleeding-return:recap-4"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "The abandoned houses, transformed attackers, and survivors waiting for help."
+    },
+    {
+      "id": "bleeding-return:recap-4",
+      "title": "04 — The Steps",
+      "type": "set-piece",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "b4c5c904-60cf-48ba-b6e7-409afd2440c9",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The mountain’s distortion became something you could watch happening.",
+            "Snow fell upward. Mila grew as you travelled. People aged at different rates. The horses changed too. Mable became grey and started favoring a leg.",
+            "Ismara noticed Mila and Balthazzar were changing together. You worked out that contact mattered, and tied yourselves together with rope so the company could share what happened instead of drifting apart.",
+            "You encountered the shard-bearing people guarding the path. They described themselves as protectors, keeping outsiders from interrupting a ceremony. Some had escaped lives they spoke about quite openly. They carried black crystal grown through their bodies.",
+            "Those shards let them work with the mountain’s distorted time. During the fighting, they could deliberately take extra actions at a cost to themselves.",
+            "You fought them on the narrow mountainside. People were thrown toward the drop. Orion broke spell concentration with his music. Ylva transformed. Ismara intercepted a firestorm. Saijah brought down the remaining zealot.",
+            "The crystal was woven through those people. When you removed it, their bodies aged and changed until they came apart.",
+            "Alfonso gained the obsidian skeleton he could use as a body.",
+            "During that encounter, GEAR went over the edge. By the time you noticed he was missing, he had already begun making his way back up alone. Ismara later worked on ways to help him travel safely over the ice.",
+            "You continued upward."
+          ]
+        },
+        {
+          "id": "de1deb2a-e072-41f1-b5af-6ec8b091cc25",
+          "kind": "gmNote",
+          "text": "Source: The Narrative/chapter 27.txt, Parts I–V; chapter 28.txt, Part I. GEAR’s fall is an established event, not a new accusation or forced interpretation of the party’s intentions."
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b4",
+          "description": "Continue the recap",
+          "targetSceneId": "bleeding-return:recap-5"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "Temporal changes, the rope, the shard-bearing defenders, and GEAR’s fall."
+    },
+    {
+      "id": "bleeding-return:recap-5",
+      "title": "05 — The other stair and High Hrothgar",
+      "type": "set-piece",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "d4f0243c-2942-403d-a167-5b806972d1d5",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Saijah followed the white stag away from the marked path. She summoned a gull, named her Petunia, and sent word back to the company.",
+            "The stag led her to another stairway and an old inscription. It described a door beneath the summit that would open to a company speaking together in true need.",
+            "You chose to take that route.",
+            "Along it were the animal totems: enormous carvings, and living animals larger than their ordinary counterparts. Ylva stopped before the fox carving. You took rubbings as you passed. Saijah’s headache eased for a time.",
+            "The route eventually rejoined the main Steps, where you encountered the troll.",
+            "You tried to pass it under magical concealment. Moving Bjorn and Mable left a trail in the snow. The troll followed it and struck them.",
+            "Mable died there.",
+            "You drew the troll away long enough to get clear and continued to High Hrothgar.",
+            "Arngeir recognized Klimmek’s pack. You told him about Ivarstead and asked the Greybeards to intervene. You argued with them about what was happening below.",
+            "Their answer remained that the Voice was not for this.",
+            "Arngeir did explain that something was attacking the root of the mountain. The Throat was one of the Towers holding the world together. A door beneath the monastery led toward the working.",
+            "That door was inside the troll’s den."
+          ]
+        },
+        {
+          "id": "6e3494ed-af20-4f2f-ba73-115a1eea05f5",
+          "kind": "gmNote",
+          "text": "Source: The Narrative/chapter 28.txt, Parts II–VI. Recount the first pass by the troll before the return fight; do not collapse the two visits into one battle."
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b5",
+          "description": "Continue the recap",
+          "targetSceneId": "bleeding-return:recap-6"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "Petunia, the totems, Mable’s death, and the Greybeards’ answer."
+    },
+    {
+      "id": "bleeding-return:recap-6",
+      "title": "06 — Returning to the den",
+      "type": "set-piece",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "6369f883-99e8-4f92-a6c5-d1491967572c",
+          "kind": "readAloud",
+          "paragraphs": [
+            "You went back down and fought the troll.",
+            "The black sap changed its body as the fight continued. New arms grew from it. Your attacks stripped its defenses. Ismara used telekinesis to work a blade against it. Alfonso attacked with fire. Orion’s music, the atronachs, and the rest of the company kept pressure on it.",
+            "Orion went down and Varon brought him back. Other members of the company were injured and pulled back into the fight.",
+            "Saijah took skooma and attacked from the air.",
+            "When the troll began drawing Mable’s remains into its body, Bjorn charged it and tore her free. He later put himself between the creature and Ylva, taking a blow that almost killed him.",
+            "Saijah delivered the finishing shot.",
+            "Afterward, Ismara collected the black sap in an ice container. Bjorn knelt with Mable’s remains against his chest. Mila put her arms around him.",
+            "Saijah tried to join them. Mila held out a hand and stopped her.",
+            "At the sealed wall, Hircine offered Saijah relief from the noise and pain in her head. He wanted the hawk talon. He also offered freedom from the consequences of taking skooma.",
+            "Ylva urged her to accept.",
+            "Saijah chose Kynareth. Hircine withdrew, and the pain and crash returned.",
+            "While the company worked on the inscription, Bjorn started loading Mable onto Balthazzar. Mila helped with the ropes. He intended to walk to Morthal and bury her in the marsh.",
+            "You asked him to stay.",
+            "You brought up Mila’s safety. You reminded him that you were trying to look after him as he had looked after you. Orion called Mable a Lantern. Ismara made an ice casket to preserve her for the journey home.",
+            "You gathered around Bjorn and held him while he cried.",
+            "He stayed with you."
+          ]
+        },
+        {
+          "id": "0311c342-d4e4-4f32-b3eb-397aebabdccf",
+          "kind": "gmNote",
+          "text": "Source: The Narrative/chapter 29.txt, the troll fight and aftermath; chapter 30.txt, Parts I–II. Do not reveal Mila’s unspoken history as the explanation for her raised hand. Burial remains owed."
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b6",
+          "description": "Continue the recap",
+          "targetSceneId": "bleeding-return:recap-7"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "The troll fight, Hircine’s offer, and persuading Bjorn to stay."
+    },
+    {
+      "id": "bleeding-return:recap-7",
+      "title": "07 — The vault",
+      "type": "set-piece",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "f9ad55e1-c048-4913-83b7-797205c7959c",
+          "kind": "readAloud",
+          "paragraphs": [
+            "You returned to the Greybeards for the translation, then came back to open the wall.",
+            "Every voice had to speak together. GEAR’s vocal mechanism kept a timing he couldn’t change, so everyone practiced matching him.",
+            "You spoke in his rhythm. The mountain answered, and the wall opened.",
+            "The Vault of the Return lay beyond it: Atmoran carvings, mammoth ivory, bronze tablets, and records of the original Five Hundred Companions. Ylva stood looking at the history of the order she had belonged to. Esbern began writing everything down.",
+            "Saijah found the returning arrow beneath Kyne’s hawk.",
+            "Alfonso found the funeral terrace and its scriptures: the dead laid out for birds, wolves, fungi, and decay to return them to the world. Ylva joined him there. They spoke about the wolf, the bones, and the way the Companions had treated her appetite.",
+            "Orion and Nora examined the chained musical stele. They learned that a counter-tone could break the enchanted bindings described in its inscriptions. Orion took a rubbing.",
+            "Ismara had built GEAR a mechanical harness to help him cross the ice.",
+            "Later, Bjorn asked to speak to Davinia. Ismara yielded the surface. Davinia sat beside him with her cloak around them while he looked at the hands he remembered from thirty years earlier.",
+            "She remained present afterward. She fitted Mila’s armor and found her a stone spear. Alfonso helped Mila try to make fire; she produced a shock spell instead.",
+            "Near the inner bronze doors, you found Jasper Avalon’s journal.",
+            "You had left him for dead in the Pale Lady’s tomb. The early pages described hunger, freezing, and prayers to Arkay. The later pages described rescue by the Dawn and work on five anchors beneath the mountain."
+          ]
+        },
+        {
+          "id": "f73a98f7-7c0e-41e5-bf61-55b15aa3a818",
+          "kind": "gmNote",
+          "text": "Source: The Narrative/chapter 30.txt, Parts III–IV. Keep the stele’s private patron intervention, Ismara’s private handling of Davinia, and Varon’s private plea to Alfonso out of this shared recap. The wording and order of the approved recap are preserved; the harness paragraph is a recollection of work completed before the vault."
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b7",
+          "description": "Continue the recap",
+          "targetSceneId": "bleeding-return:recap-8"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "The company’s shared cadence, discoveries, Davinia’s return, and Jasper’s journal."
+    },
+    {
+      "id": "bleeding-return:recap-8",
+      "title": "08 — Meeting Gaelen",
+      "type": "set-piece",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "bfefa239-d75b-433b-8319-bbf977e0a167",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Beyond the bronze doors, you found the undercroft.",
+            "Red channels crossed the floor toward the mountain’s exposed root. Black sap ran through cracks in the stone. Five obsidian anchors stood around it, with crimson-robed figures tending the working.",
+            "Gaelen welcomed you.",
+            "He knew who you were. He knew about changes you had made to yourselves. When you questioned him, he said Mehrunes Dagon had told him about you.",
+            "He described the world as a prison built from fixed laws: time, flesh, sickness, death. He argued that your victories kept people alive within those same conditions. Someone you healed could become sick again. Someone you saved would eventually die.",
+            "He wanted to change those conditions. He asked you to help him.",
+            "He spoke to Saijah about the dying roots and whether healing required allowing them to change. He spoke to Alfonso about placing his soul outside his original body. He challenged Davinia’s claim that she had acted only to protect herself, pointing to what she had done for other people.",
+            "When asked what happened if you refused, he said he would let you go and hoped you might speak again.",
+            "When questioned about the danger of his work, he said that he and his followers had chosen to risk their lives for it.",
+            "GEAR recognized something in the machinery."
+          ]
+        },
+        {
+          "id": "c8bd3931-b044-4079-a3d8-a6baf1e2c9a1",
+          "kind": "gmNote",
+          "text": "Source: The Narrative/chapter 31.txt, Parts II–IV. Present Gaelen’s claims as his claims, not objective guarantees about what the Unmaking will preserve. His invitation and the Lanterns’ responses are historical events, not instructions for their current choices."
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b8",
+          "description": "Continue the recap",
+          "targetSceneId": "bleeding-return:recap-9"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "Restore Gaelen’s stated case and the offers the company heard."
+    },
+    {
+      "id": "bleeding-return:recap-9",
+      "title": "09 — GEAR’s objection and the paused fight",
+      "type": "combat",
+      "kind": "scene",
+      "blocks": [
+        {
+          "id": "continuation-review:b53",
+          "kind": "gmAlert",
+          "text": "HISTORICAL PAUSE POINT. Play subsequently continued through Chapter 32. The precise CURRENT pickup is the linked scene below; GEAR’s decision here has since been resolved."
+        },
+        {
+          "id": "5b09fd05-84f2-45c8-bf83-0fa259e348e3",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Gaelen asked GEAR what his makers had discovered, what had happened to them, and why he had remained.",
+            "GEAR began considering the working. He asked Alfonso and Saijah about his purpose. You told him that he could choose for himself and that you valued him as a companion.",
+            "He continued examining what was happening.",
+            "When asked whether the ritual would extinguish life, GEAR distinguished it from the event that had erased his makers. He said this would do something else.",
+            "You chose to oppose the ritual.",
+            "Alfonso told Gaelen his arguments made sense, but that he would not accept change that happened without his name on it.",
+            "One of the hooded figures revealed himself as Jasper Avalon.",
+            "Jasper said the Dawn had found him when he was freezing and praying for help. He believed they had saved him. He chose to defend them.",
+            "Jasper set his own pace within the mountain’s distorted time. He cast Daedra Flesh, summoned the needles, and attacked.",
+            "You began damaging the anchors. Jasper intercepted attacks on the working. Davinia drove him into an anchor with telekinetic force. Bjorn and Ylva also attacked the array.",
+            "GEAR asked you to stop.",
+            "He said the technology could help him understand what happened to his people. You offered to help him find answers afterward. He asked how. You continued with the attack while he considered what you had said.",
+            "Mila cast Flames during the fighting. Gaelen congratulated her and Alfonso.",
+            "Gaelen also addressed Ylva about the packs that had rejected her. She stayed with Alfonso.",
+            "Jasper completed another turn: a firestorm, lightning against Davinia, and fire against Saijah and Ylva.",
+            "Gaelen continued turning the anchor while he asked you to work together.",
+            "That is the moment we stopped."
+          ]
+        },
+        {
+          "id": "82c3e092-930b-4521-bdf6-19a3e973cc24",
+          "kind": "gmNote",
+          "text": "After the recap, let the table ask questions. Then confirm positions, resources, and conditions before resuming initiative. Play remains paused while this is done."
+        },
+        {
+          "id": "dcfd75df-f3e6-4dab-a201-77557c1b8a0c",
+          "kind": "gmNote",
+          "text": "Sources: The Narrative/chapter 31.txt; raw transcript attachment 20fe87e2-ac3e-4f3f-9f57-7ba629190005/pasted-text.txt; scratch/SCENE_22_PICKUP_AND_MECHANICS_AUDIT.md. The current approved GEAR angle in FIRE_B_SESSION_RUNSHEET.html:1722 is investigation of the Dwemer disappearance; Ismara already gave him purpose. No final defection has been resolved."
+        },
+        {
+          "id": "continuation-review:b54",
+          "kind": "exit",
+          "description": "Now restore the actual Chapter 32 continuation",
+          "targetSceneId": "bleeding-return:pickup"
+        }
+      ],
+      "enemies": [],
+      "exits": [
+        {
+          "id": "bleeding-return:b9",
+          "description": "Check the existing fight before resuming",
+          "targetSceneId": "bleeding-return:pickup"
+        }
+      ],
+      "tags": [],
+      "schemaVersion": 2,
+      "moduleId": "bleeding-return:tonight-2026-11-30",
+      "subtitle": "The unanswered investigation, Jasper’s allegiance, and the precise narrative pickup."
     }
   ],
-  "sourcePath": "C:\\Users\\fbrown\\Projects\\Frogs-5-skyrim\\Toryggs legacy\\Adventure modules\\choice gate 3\\The Bleeding Stair - Tonight.module.json",
+  "sourcePath": "C:\\Users\\fbrown\\Projects\\Frogs-5-skyrim\\Toryggs legacy\\Adventure modules\\choice gate 3\\The Bleeding Stair - Continuation Review.module.json",
   "tierTables": [],
   "schemaVersion": 2,
-  "badge": "23 NOVEMBER · RETURN SESSION",
-  "navTitle": "RECAP 01–09 → PICKUP → LIVE ROOM → ENDING",
-  "description": "Start at 01. Read the approved recap, reconcile the saved fight at 10, then run 11–14. Gaelen answers; Jasper fights; the party chooses."
+  "badge": "TONIGHT · CURRENT FIGHT + VARON + NORA",
+  "navTitle": "START → FIGHT → VARON / NORA → OUTCOME",
+  "description": "Current Chapter 32 continuation. Shared pool 239; approved needle ladder; Varon cure and retention; Nora complete contact scene, irreversible parental loss and Augur research path. Historical recap optional. Existing browser saves untouched."
 };

@@ -85,6 +85,35 @@ export const officialEquipment: OfficialEquipment[] = [
   { name: "Dragonbone Sword", type: "weapon", damage: 16, description: "Finesse + Dragonslayer: +2 damage against dragons" },
 
   // ─────────────────────────────────────────────────────────────────────────
+  // WEAPONS — One-Handed Curved Blades  (Flowing Strike: bonus attack once Minor Actions spent)
+  // Tier 2 (Blades Sword 4), Tier 3 (Elsweyr Saber 6), Tier 4 (Alik'r Scimitar 8), Tier 5 (Imga Longblade 12)
+  // ─────────────────────────────────────────────────────────────────────────
+  {
+    name: "Blades Sword",
+    type: "weapon",
+    damage: 4,
+    description: "Flowing Strike: Once all Minor Actions are spent this turn, a hit triggers one immediate additional attack roll (cannot chain). An Akaviri katana, the traditional blade of the Blades order.",
+  },
+  {
+    name: "Elsweyr Saber",
+    type: "weapon",
+    damage: 6,
+    description: "Flowing Strike: Once all Minor Actions are spent this turn, a hit triggers one immediate additional attack roll (cannot chain). Common trade-route curved saber.",
+  },
+  {
+    name: "Alik'r Scimitar",
+    type: "weapon",
+    damage: 8,
+    description: "Flowing Strike: Once all Minor Actions are spent this turn, a hit triggers one immediate additional attack roll (cannot chain). Forged in the Hammerfell Redguard scimitar tradition.",
+  },
+  {
+    name: "Imga Longblade",
+    type: "weapon",
+    damage: 12,
+    description: "Flowing Strike: Once all Minor Actions are spent this turn, a hit triggers one immediate additional attack roll (cannot chain). Legendary katana crafted by the great-ape smiths of Elsweyr's deep forests.",
+  },
+
+  // ─────────────────────────────────────────────────────────────────────────
   // WEAPONS — One-Handed War Axes  (Hack & Slash: Power Attack causes 1 Bleed)
   // Tier 1 (Iron 5), Tier 2 (Steel 7), Tier 3 (Dwarven 9, Orcish 9),
   // Tier 4 (Glass 11), Tier 5 (Ebony 15, Daedric ~15)

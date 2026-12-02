@@ -1,4 +1,36 @@
-import { Kit } from "@/types/character";
+import { InventoryItem, Kit } from "@/types/character";
+
+/**
+ * Standard Adventurer's Pack (players guide, "Standard Adventurer's Pack"):
+ * granted to every newly created character regardless of chosen Starting Kit.
+ */
+export const STANDARD_ADVENTURERS_PACK: InventoryItem[] = [
+  { name: "Backpack", quantity: 1, kind: "misc" },
+  { name: "Bedroll", quantity: 1, kind: "misc" },
+  { name: "Waterskin", quantity: 1, kind: "misc" },
+  { name: "Tinderbox", quantity: 1, kind: "misc" },
+  { name: "Torch", quantity: 1, kind: "misc" },
+  { name: "Rations (Days)", quantity: 3, kind: "misc" },
+];
+
+export function mergeWithStandardAdventurersPack(kitItems: InventoryItem[]): InventoryItem[] {
+  const merged = new Map<string, InventoryItem>();
+  const addItem = (item: InventoryItem) => {
+    const key = item.name.trim().toLowerCase();
+    const existing = merged.get(key);
+    if (existing) {
+      merged.set(key, {
+        ...existing,
+        quantity: existing.quantity + item.quantity,
+      });
+    } else {
+      merged.set(key, { ...item });
+    }
+  };
+  kitItems.forEach(addItem);
+  STANDARD_ADVENTURERS_PACK.forEach(addItem);
+  return Array.from(merged.values());
+}
 
 /**
  * Starting kits.

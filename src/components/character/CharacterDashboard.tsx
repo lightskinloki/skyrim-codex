@@ -35,6 +35,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToastAction } from "@/components/ui/toast";
 import { Heart, Zap, Sword, Shield, Settings, Plus, UserPlus, Play, RotateCcw, Package, Download, Minus, BookText, Edit2, Trash2, X, Check, ScrollText, Sparkles, AlertTriangle, LogOut, Swords } from "lucide-react";
 import { officialEquipment } from "@/data/equipment";
+import { normalizeEquipmentEquippedState, syncPortraitWithEquipment, toggleEquipItem } from "@/lib/canonicalGear";
 import { resolveInventoryItem } from "@/utils/itemLookup";
 import { isHomebrewItem, mergeHomebrewEntry, mergeInventoryItem } from "@/utils/itemPicker";
 import { 
@@ -381,6 +382,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
   const [showGrantAP, setShowGrantAP] = useState(false);
   const [showEquipment, setShowEquipment] = useState(false);
   const [showAppearance, setShowAppearance] = useState(false);
+  const [combatPortalMinimized, setCombatPortalMinimized] = useState(false);
   const [goldModal, setGoldModal] = useState<{
     isOpen: boolean;
     type: 'add' | 'remove';
@@ -697,6 +699,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
       return;
     }
     const fresh = { ...withPerCombatReset(currentCharacter), combatMode: true };
+    setCombatPortalMinimized(false);
     setCurrentCharacter(fresh);
     onUpdateCharacter(fresh);
     toast({
@@ -712,6 +715,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
     // character; inside it, the mode is just a view and changes nothing.
     const base = enabled && !fightActive ? withPerCombatReset(currentCharacter) : currentCharacter;
     const updatedCharacter = { ...base, combatMode: enabled };
+    setCombatPortalMinimized(false);
 
     // Apprentice stone FP regeneration happens at end of turn, not mode toggle
     setCurrentCharacter(updatedCharacter);
@@ -759,7 +763,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
 
   // Get equipment including Khajiit claws
   const getAllEquipment = (): Equipment[] => {
-    const equipment = [...currentCharacter.equipment];
+    const equipment = [...normalizeEquipmentEquippedState(currentCharacter.equipment)];
     const totalAp = currentCharacter.totalAp ?? currentCharacter.ap;
     
     // Add Khajiit claws if character is Khajiit
@@ -769,12 +773,50 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
         id: "khajiit-claws",
         name: "Khajiit Claws",
         type: "weapon",
+        equipped: true,
         damage: clawDamage,
         description: `Natural weapons that scale with character tier. Current tier: ${getCharacterTier(totalAp)}`
       });
     }
     
     return equipment;
+  };
+
+  const applyEquipmentUpdate = (nextEquipment: Equipment[]) => {
+    const nextPortrait =
+      currentCharacter.portrait && currentCharacter.portrait.autoSyncEquipment !== false
+        ? syncPortraitWithEquipment(currentCharacter.portrait, nextEquipment)
+        : currentCharacter.portrait;
+    const updatedCharacter = updateCharacterResources({
+      ...currentCharacter,
+      equipment: nextEquipment,
+      ...(nextPortrait ? { portrait: nextPortrait } : {}),
+    });
+    setCurrentCharacter(updatedCharacter);
+    onUpdateCharacter(updatedCharacter);
+  };
+
+  const handleToggleEquip = (itemId: string) => {
+    const { nextEquipment, actionNote, equippedNow } = toggleEquipItem(
+      currentCharacter.equipment,
+      itemId
+    );
+    applyEquipmentUpdate(nextEquipment);
+    const targetName = nextEquipment.find((e) => e.id === itemId)?.name || "Equipment";
+    if (currentCharacter.combatMode) {
+      toast({
+        title: equippedNow ? `Equipped ${targetName} (Combat)` : `Stowed ${targetName} (Combat)`,
+        description: actionNote,
+      });
+    } else {
+      toast({
+        title: equippedNow ? `Equipped ${targetName}` : `Unequipped ${targetName}`,
+        description:
+          currentCharacter.portrait && currentCharacter.portrait.autoSyncEquipment !== false
+            ? "Portrait appearance updated automatically."
+            : undefined,
+      });
+    }
   };
 
   // Equipment Management Functions
@@ -785,7 +827,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
       const matches = officialEquipment.filter(item => 
         item.name.toLowerCase().includes(value.toLowerCase())
       );
-      setEquipmentSuggestions(matches.slice(0, 5));
+      setEquipmentSuggestions(matches.slice(0, 12));
     } else {
       setEquipmentSuggestions([]);
     }
@@ -811,6 +853,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
       id: `custom-${Date.now()}`,
       name: equipmentForm.name,
       type: equipmentForm.type,
+      equipped: false,
       ...(equipmentForm.damage && { damage: parseInt(equipmentForm.damage) }),
       ...(equipmentForm.dr && { dr: parseInt(equipmentForm.dr), baseDr: parseInt(equipmentForm.dr) }),
       ...(equipmentForm.description && { description: equipmentForm.description }),
@@ -826,13 +869,12 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
       }),
     };
 
-    const updatedCharacter = {
-      ...currentCharacter,
-      equipment: [...currentCharacter.equipment, newEquipment]
-    };
-
-    setCurrentCharacter(updatedCharacter);
-    onUpdateCharacter(updatedCharacter);
+    const normalizedCurrent = normalizeEquipmentEquippedState(currentCharacter.equipment);
+    applyEquipmentUpdate([...normalizedCurrent, newEquipment]);
+    toast({
+      title: "Added to Pack (Stowed)",
+      description: `${newEquipment.name} was added unequipped. Click Equip when ready to wear or wield it.`,
+    });
     setAddingEquipment(false);
     setEquipmentForm(EMPTY_EQUIP_FORM);
     setEquipmentSuggestions([]);
@@ -872,7 +914,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
         }
       : undefined;
 
-    const updatedEquipment = currentCharacter.equipment.map(item => {
+    const updatedEquipment = normalizeEquipmentEquippedState(currentCharacter.equipment).map(item => {
       if (item.id === itemId) {
         return {
           ...item,
@@ -887,25 +929,16 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
       return item;
     });
 
-    const updatedCharacter = {
-      ...currentCharacter,
-      equipment: updatedEquipment
-    };
-
-    setCurrentCharacter(updatedCharacter);
-    onUpdateCharacter(updatedCharacter);
+    applyEquipmentUpdate(updatedEquipment);
     setEditingEquipmentId(null);
     setEquipmentForm(EMPTY_EQUIP_FORM);
   };
   
   const handleDeleteEquipment = (itemId: string) => {
-    const updatedCharacter = {
-      ...currentCharacter,
-      equipment: currentCharacter.equipment.filter(item => item.id !== itemId)
-    };
-
-    setCurrentCharacter(updatedCharacter);
-    onUpdateCharacter(updatedCharacter);
+    const nextEquipment = normalizeEquipmentEquippedState(currentCharacter.equipment).filter(
+      item => item.id !== itemId
+    );
+    applyEquipmentUpdate(nextEquipment);
   };
 
   const handleEnchantmentChargeAdjust = (equipmentId: string, amount: number) => {
@@ -1259,10 +1292,17 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
           {/* Center Column - Equipment & Inventory */}
           <div className="space-y-6">
             <Card className="p-6 bg-card-secondary">
-              <h3 className="font-cinzel font-semibold text-primary mb-4 flex items-center">
-                <Sword className="w-5 h-5 mr-2" />
-                Equipment
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 className="font-cinzel font-semibold text-primary flex items-center">
+                  <Sword className="w-5 h-5 mr-2" />
+                  Equipment
+                </h3>
+                {currentCharacter.combatMode && (
+                  <Badge variant="outline" className="text-[11px] border-amber-500/50 text-amber-400">
+                    Combat active: swapping gear costs an action
+                  </Badge>
+                )}
+              </div>
               
               <div className="space-y-3">
                 {getAllEquipment().filter(item => item.id !== 'khajiit-claws').length > 0 ? (
@@ -1296,7 +1336,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
                             )}
                             <select
                               value={equipmentForm.type}
-                              onChange={(e) => setEquipmentForm({ ...equipmentForm, type: e.target.value as any })}
+                              onChange={(e) => setEquipmentForm({ ...equipmentForm, type: e.target.value as Equipment["type"] })}
                               className="w-full px-3 py-2 bg-background border rounded"
                             >
                               <option value="weapon">Weapon</option>
@@ -1390,10 +1430,28 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
                       }
                       
                       return (
-                        <div key={item.id || index} className="p-3 bg-muted rounded">
+                        <div
+                          key={item.id || index}
+                          className={`p-3 rounded border transition-colors ${
+                            item.equipped
+                              ? "bg-primary/10 border-primary/50"
+                              : "bg-muted/60 border-transparent opacity-85"
+                          }`}
+                        >
                           <div className="flex items-start justify-between">
                             <div className="flex-1 min-w-0">
-                              <p className="font-medium">{item.name}</p>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <p className="font-medium">{item.name}</p>
+                                {item.equipped ? (
+                                  <Badge variant="default" className="text-[10px] py-0 h-4">
+                                    Equipped
+                                  </Badge>
+                                ) : (
+                                  <Badge variant="outline" className="text-[10px] py-0 h-4 text-muted-foreground">
+                                    Stowed
+                                  </Badge>
+                                )}
+                              </div>
                               <p className="text-sm text-muted-foreground capitalize">{item.type}</p>
                               {item.description && (
                                 <p className="text-xs text-muted-foreground mt-1">{item.description}</p>
@@ -1433,7 +1491,16 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
                                 )}
                               </div>
                               {!isKhajiitClaws && (
-                                <div className="flex gap-1">
+                                <div className="flex items-center gap-1">
+                                  <Button
+                                    size="sm"
+                                    variant={item.equipped ? "default" : "outline"}
+                                    onClick={() => handleToggleEquip(item.id)}
+                                    className="h-7 px-2 text-xs"
+                                    title={currentCharacter.combatMode ? "Switching gear in combat costs an action" : undefined}
+                                  >
+                                    {item.equipped ? "Equipped" : "Equip"}
+                                  </Button>
                                   <Button
                                     size="sm"
                                     variant="ghost"
@@ -1540,7 +1607,7 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
                     )}
                     <select
                       value={equipmentForm.type}
-                      onChange={(e) => setEquipmentForm({ ...equipmentForm, type: e.target.value as any })}
+                      onChange={(e) => setEquipmentForm({ ...equipmentForm, type: e.target.value as Equipment["type"] })}
                       className="w-full px-3 py-2 bg-background border rounded"
                     >
                       <option value="weapon">Weapon</option>
@@ -1993,12 +2060,12 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
           </DialogContent>
         </Dialog>
 
-        {currentCharacter.combatMode && (
+        {currentCharacter.combatMode && !combatPortalMinimized && (
           <PlayerCombatPortal
             character={currentCharacter}
             onUpdateCharacter={handleUpdateCharacter}
             onClose={() => handleCombatModeToggle(false)}
-            onMinimize={() => handleCombatModeToggle(false)}
+            onMinimize={() => setCombatPortalMinimized(true)}
             onBrace={(bonus, label) => tableSeat?.sendBrace(bonus, label)}
             onBraceClear={() => tableSeat?.sendBrace(0, "")}
             roster={tableRoster}
@@ -2007,11 +2074,17 @@ export function CharacterDashboard({ character, onUpdateCharacter, onCreateNewCh
         )}
 
         {/* The way back in, without hunting for the toggle. */}
-        {!currentCharacter.combatMode && fightActive && (
+        {((currentCharacter.combatMode && combatPortalMinimized) ||
+          (!currentCharacter.combatMode && fightActive)) && (
           <Button
             size="lg"
             className="fixed bottom-6 right-6 z-40 shadow-lg shadow-amber-500/20"
-            onClick={() => handleCombatModeToggle(true)}
+            onClick={() => {
+              setCombatPortalMinimized(false);
+              if (!currentCharacter.combatMode) {
+                handleCombatModeToggle(true);
+              }
+            }}
           >
             <Swords className="h-5 w-5 mr-2" />
             Return to combat
