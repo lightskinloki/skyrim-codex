@@ -193,12 +193,22 @@ export type PortraitRenderAge =
   | 'elder';
 
 export interface PortraitRenderOptions {
+  usePreRenderOnly?: boolean;
   bodyType: PortraitBodyType;
   customBodyNote?: string;
   expression: PortraitRenderExpression;
   customExpressionNote?: string;
   age: PortraitRenderAge;
   customAgeNote?: string;
+}
+
+export interface PortraitRenderHistoryItem {
+  id: string;
+  createdAt: string;
+  bodyType: PortraitBodyType;
+  expression: PortraitRenderExpression;
+  age: PortraitRenderAge;
+  promptSummary: string;
 }
 
 export interface PortraitConfig {
@@ -222,6 +232,8 @@ export interface PortraitConfig {
   offhandWeaponTint?: PortraitTint;
   autoSyncEquipment?: boolean;
   renderOptions?: PortraitRenderOptions;
+  renderedPortraitId?: string;
+  renderHistory?: PortraitRenderHistoryItem[];
   paletteOptions?: PortraitPaletteOptions;
 }
 

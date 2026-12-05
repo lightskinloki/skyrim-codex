@@ -5,6 +5,7 @@ import { Race, StandingStone, Kit, CharacterSkill, Stats, PortraitConfig } from 
 import { calculateFinalStats, calculateMaxHP, calculateMaxFP, calculateTotalDR } from "@/utils/characterCalculations";
 import { skills } from "@/data/skills";
 import { CharacterPortraitCanvas } from "../CharacterPortraitCanvas";
+import { useStoredPortrait } from "@/lib/portraitStorage";
 
 interface CreatorSummaryPanelProps {
   race: Race | null;
@@ -26,6 +27,10 @@ export function CreatorSummaryPanel({
   currentStep 
 }: CreatorSummaryPanelProps) {
   const finalStats = race && stone ? calculateFinalStats(stone.baseStats, race) : null;
+  const renderedDataUrl = useStoredPortrait(
+    portrait?.renderedPortraitId,
+    Boolean(portrait?.renderOptions?.usePreRenderOnly)
+  );
   
   const getStatDisplay = (stat: keyof Stats, value: number) => {
     const bonusStat = race?.bonus === stat;
@@ -66,15 +71,23 @@ export function CreatorSummaryPanel({
       </CardHeader>
       
       <CardContent className="flex-1 space-y-4 overflow-y-auto">
-        {(portrait || race?.image) && (
+        {(renderedDataUrl || portrait || race?.image) && (
           <div className="mx-auto w-40 aspect-[764/1024] rounded-lg overflow-hidden border border-primary/40 shadow-md bg-[#0c1d24]">
-            <CharacterPortraitCanvas
-              portrait={portrait}
-              bodyBuild={portrait?.renderOptions?.bodyType}
-              fallbackRaceImage={race?.image}
-              fallbackAlt={race?.name || "Character preview"}
-              className="w-full h-full"
-            />
+            {renderedDataUrl ? (
+              <img
+                src={renderedDataUrl}
+                alt={characterName || race?.name || "Character preview"}
+                className="w-full h-full object-cover object-top"
+              />
+            ) : (
+              <CharacterPortraitCanvas
+                portrait={portrait}
+                bodyBuild={portrait?.renderOptions?.bodyType}
+                fallbackRaceImage={race?.image}
+                fallbackAlt={race?.name || "Character preview"}
+                className="w-full h-full"
+              />
+            )}
           </div>
         )}
 

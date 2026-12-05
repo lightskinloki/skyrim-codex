@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { CharacterDashboard } from "@/components/character/CharacterDashboard";
 import { WelcomeScreen } from "@/components/character/WelcomeScreen";
 import { LoadCharacterModal } from "@/components/character/LoadCharacterModal";
@@ -23,12 +24,25 @@ function takeJoinCode(): string | null {
 }
 
 const Index = () => {
+  const location = useLocation();
+  const openCharacterId = (location.state as { openCharacterId?: string } | null)?.openCharacterId;
   const [joinCode] = useState(takeJoinCode);
-  const [appMode, setAppMode] = useState<'select' | 'player' | 'gm'>(joinCode ? 'player' : 'select');
-  const [currentCharacter, setCurrentCharacter] = useState<Character | null>(null);
-  const [showWelcome, setShowWelcome] = useState(true);
+  const [initialOpened] = useState<Character | null>(() =>
+    openCharacterId ? characterStorage.getCharacter(openCharacterId) : null
+  );
+  const [appMode, setAppMode] = useState<'select' | 'player' | 'gm'>(
+    joinCode || initialOpened ? 'player' : 'select'
+  );
+  const [currentCharacter, setCurrentCharacter] = useState<Character | null>(initialOpened);
+  const [showWelcome, setShowWelcome] = useState(!initialOpened);
   const [showLoadModal, setShowLoadModal] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    if (openCharacterId) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, [openCharacterId]);
 
   const handleCreateNewCharacter = (newCharacter: Character) => {
     const result = characterStorage.saveCharacter(newCharacter);
@@ -64,7 +78,7 @@ const Index = () => {
 
   const handleEndSession = () => {
     setCurrentCharacter(null);
-    setShowWelcome(false);
+    setShowWelcome(true);
     setAppMode('select');
   };
 

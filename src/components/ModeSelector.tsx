@@ -91,10 +91,10 @@ export function ModeSelector({ onSelectMode }: ModeSelectorProps) {
             Battle map — the four-buffer renderer, in development
           </Link>
           <Link
-            to="/characters"
+            to="/legacy-creator"
             className="text-xs text-muted-foreground underline decoration-dotted underline-offset-4 hover:text-primary"
           >
-            Character creator — bust and body from one spec
+            Legacy character creator — with AI portrait upscaling
           </Link>
         </div>
       </div>
