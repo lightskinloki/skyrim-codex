@@ -1004,16 +1004,16 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
                   "text": "Give the Lanterns the choice to accept, refuse, attack or ask questions. If they accept, ask whom he may approach and what they need. Use only his remaining resources and established healing; no full-party refill, resurrection or claim he can fix broken time. Resolve offered help before a voluntary departure. If nobody wants him to stay, proceed to the actual departure attempt."
                 },
                 {
+                  "id": "bleeding-finale-1209:b266",
+                  "kind": "gmNote",
+                  "text": "Read the departure below only when he actually attempts to leave, after accepted care or the party’s refusal. If restrained, keep him present and resolve those restraints first."
+                },
+                {
                   "id": "bleeding-finale-1209:b82",
                   "kind": "readAloud",
                   "paragraphs": [
                     "Gaelen takes his hand off the anchor. Fire rises around him from the floor."
                   ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b266",
-                  "kind": "gmNote",
-                  "text": "Read the departure below only when he actually attempts to leave, after accepted care or the party’s refusal. If restrained, keep him present and resolve those restraints first."
                 },
                 {
                   "id": "bleeding-finale-1209:b83",
@@ -2205,7 +2205,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "SAIJAH / ELDERGLEAM: preserve the evidence she encountered: gildergreen corruption, the Throat, the repeated word TOWER and pain from separate sources. The planned connection belongs to her player on the road out, days later. If she makes it now, hear her; never require a predetermined realization or deliver it through an NPC.",
             "DANICA / THE HEART: the real Eldergleam’s location belongs to the chosen sisters. Reconciliation with Danica is the established Kynareth cure route; one sister is in Whiterun, another visiting Solitude. These are GM knowledge until learned. No named map pin or automatic disclosure from Esbern.",
             "OPEN INTERVENTIONS: gildergreen nodes remain saveable. The Solitude node is the planned strong first opportunity; prepare the actual road encounter when the party chooses its road. Hircine’s Alpha/cull alternative remains later, including Ylva’s long-fuse part. Tonight’s Talon choice does not play that reckoning early.",
-            "THE CAMPAIGN FORK: GEAR’s earned officiant competence opens the existing False Dragonborn route; Razor, site, sacrifice and costs remain. Bjorn’s unexplained changes continue to support the other path without confirming him here. Neither route is selected tonight by prep.",
+            "THE CAMPAIGN FORK: The Augur’s recording unlocks the False Dragonborn route in either outcome; GEAR and the Augur still need a little more data and synthesis, or the party can pursue the Mysterium Xarxes; Razor, site, sacrifice and costs remain. Bjorn’s unexplained changes continue to support the other path without confirming him here. Neither route is selected tonight by prep.",
             "STRATEGIC THREAD: Esbern still needs the Dragonstone. Bleak Falls leads back toward Alduin’s Wall / Sky Haven and the campaign’s dragon investigation. Burial, rest, companion care and other obligations are real competing priorities; his request does not pick the next adventure.",
             "REWARD PRIORITY: the broad gate outline mentions a Word of Power. The detailed module Scene23 and current runsheet specify sanctuary, scholarship and Word Wall locations instead of an instant Shout. Use that specific reward here; do not invent a new Word or a Dragonborn recognition ceremony."
           ]
