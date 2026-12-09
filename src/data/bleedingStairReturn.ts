@@ -1,8 +1,8 @@
 /* Generated content only: build_final_three_rounds.ts. Prior editions remain in the campaign archive. */
 import type { CampaignModule } from "@/types/campaign";
 export const BLEEDING_STAIR_RETURN: CampaignModule = {
-  "id": "bleeding-return:finale-2026-12-09",
-  "name": "The Bleeding Stair — TONIGHT · 9 December · Three Rounds",
+  "id": "bleeding-return:finale-2026-12-09:two-outcomes",
+  "name": "The Bleeding Stair — TONIGHT · 9 December · Both Outcomes",
   "badge": "9 DECEMBER · FINAL THREE ROUNDS",
   "navTitle": "ADDRESS → PICKUP → THREE ROUNDS → OUTCOME → CARE → ROAD",
   "description": "Post-November-30 continuation: Ismara next; shared array 175 remaining (GM recollection); Varon already cured, Nora contact already closed. Three full initiative cycles remain. New edition; prior saves untouched.",
@@ -12,7 +12,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
   "scenes": [
     {
       "id": "bleeding-finale-1209:address",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "00 — Before we start: table address",
       "subtitle": "Read these bullets first, outside the fiction. No clock is running.",
       "kind": "endings",
@@ -72,7 +72,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:pickup",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "01 — Where we actually stopped",
       "subtitle": "Ismara next. 175 shared HP. Three cycles remain. No companion-scene replay.",
       "kind": "opening",
@@ -140,7 +140,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:combat",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "02 — LIVE: three rounds",
       "subtitle": "Keep this open for initiative. Reference cards and both endings are one jump away.",
       "kind": "combat",
@@ -438,7 +438,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:jasper",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "03 — Jasper: assistant-player reference",
       "subtitle": "Current sheet controls remaining resources. Full costs, action economy and defenses.",
       "kind": "combat",
@@ -501,7 +501,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:needles",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "04 — Needle Swarm: give players these rules",
       "subtitle": "Approved four-needle volley and full control ladder. No redesign tonight.",
       "kind": "combat",
@@ -541,7 +541,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:rules",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "05 — Weather, keepers and actions",
       "subtitle": "Reference only: these pages never restart the encounter.",
       "kind": "combat",
@@ -560,7 +560,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "At Zone 3, natural 1 or 20 also rolls d20 horror: 1–4 this turn’s attack/spell resolves at the start of your next turn; 5–8 damage already landed last round (if target already acted since, stagger it now instead); 9–12 echo-step 15 feet toward your position last round; 13–16 act twice now, lose next turn; 17–20 reroll initiative at this turn’s end. Mark delayed actions/turn loss visibly. Do not retroactively erase a completed action.",
             "Tide-shard bearers choose their weather result. Called shot Very Hard (-6), or a Sunder specifically targeting the graft, can break it; death also breaks it. Then that bearer rolls normally. Jasper’s bespoke paid Tempo is specified on his card; do not silently replace it with a free generic cheat.",
             "Aging remains part of the mountain: Zone 1 Frozen/Dragging hours, In Step about a day, Quickened several days, Unmoored weeks; Zone 2 doubles and Zone 3 quadruples. Keep the already-played table’s aging scale if it differs. Alfonso accrues rust, not biological aging. Do not explain Bjorn’s exception or reset Mila to a child.",
-            "Tonight’s completion is the three-cycle clock, not a real-time alarm. Keep the saved weather zone through this final sequence; do not turn real table debate into extra aging or ritual progress. Shutdown ends this array’s weather. Completion ends this encounter’s weather-action rolls and applies the explicit story consequences on the completion page."
+            "Tonight’s completion is the three-cycle clock, not a real-time alarm. Keep the saved weather zone through this final sequence; do not turn real table debate into extra aging or ritual progress. Shutdown ends this array’s weather. On completion, time remains broken; if combat continues, retain the current weather rules. Once initiative ends, use the continuing temporal effects as fiction until further mechanics are established."
           ]
         },
         {
@@ -619,7 +619,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gaelen",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "06 — Gaelen: answer the person in front of him",
       "subtitle": "Short responses on real turns. His help is real; the ritual’s risk is real.",
       "kind": "conversation",
@@ -765,7 +765,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:shutdown",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "07A — Shared zero: the working stops",
       "subtitle": "Immediate, including on the final action of the third round.",
       "kind": "endings",
@@ -883,7 +883,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:completion",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "07B — Third pulse: the ritual completes",
       "subtitle": "Run only at the third full-cycle boundary with shared HP above zero.",
       "kind": "endings",
@@ -900,7 +900,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
         {
           "id": "bleeding-finale-1209:b81",
           "kind": "gmAlert",
-          "text": "Set Rounds remaining to 0 and mark COMPLETED, not disrupted. Tonight’s local working succeeds; the campaign does not instantly end and all of Tamriel is not erased in this room. Breaking anchors afterward cannot undo the pulse that already occurred. No invented completion-damage blast, automatic deaths or inevitable defeat of every survivor."
+          "text": "Set Rounds remaining to 0 and mark COMPLETED, not disrupted. The Tower is fully corrupted and temporal flow across Tamriel breaks down. This is the same world outcome whether the party fought, withdrew, surrendered or negotiated. Breaking anchors afterward cannot undo the completed working. The campaign continues; do not invent an immediate damage blast or automatic deaths."
         },
         {
           "id": "bleeding-finale-1209:b88",
@@ -955,8 +955,9 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "list",
           "title": "GM — exact consequence scope",
           "items": [
-            "The Throat’s corruption has advanced instead of being staunched. End the encounter’s weather-action roller at this release; retain all actual aging, wounds and conditions. Do not invent a second completion clock to keep the same fight going.",
-            "The wider Unmaking accelerates. High Hrothgar’s Way of the Voice/sanctuary victory is not awarded. The Greybeards’ immediate condition must be discovered, not declared “all dead” from this room.",
+            "The working fully corrupts the Throat: the Tower remains present, but the temporal order it supports breaks down across all Tamriel. The mountain’s distortions were the warning; time is now affected beyond it. Exact effects, locations and pace remain to be established through play. This is not a lesser effect caused by damage to the array.",
+            "If combat continues, retain the current temporal weather rules. Once initiative ends, the corruption persists; do not keep rolling a combat action table for ordinary travel. Retain all actual aging, wounds and conditions. The ritual itself has finished.",
+            "The wider Unmaking accelerates. High Hrothgar’s Way of the Voice/sanctuary victory is not automatically awarded. The Greybeards’ immediate condition remains undecided and must be discovered, not declared “all dead” from this room.",
             "Saijah’s mountain-linked distress worsens unless her chosen Hircine trade already silenced that channel. Describe pain, not new numerical penalties or involuntary belief. Eldergleam remains threatened.",
             "No success-only altar dedication, AP reward or automatic loot. Already-earned evidence, Varon’s permanent cure and Nora’s working remain theirs. GEAR does not lose stored observations because the ritual won."
           ]
@@ -995,7 +996,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:withdrawal",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "08 — Retreat, truce or party down",
       "subtitle": "A real exit and real rescues. Neither a forced win nor a surprise TPK.",
       "kind": "endings",
@@ -1101,7 +1102,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:aftermath",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "09 — After danger: give them room",
       "subtitle": "Use the outcome they earned. Then Varon, Nora, evidence and the road.",
       "kind": "resolution",
@@ -1211,7 +1212,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:varon",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "10 — Varon chooses what comes next",
       "subtitle": "His cure is settled. His future still belongs to him.",
       "kind": "conversation",
@@ -1379,7 +1380,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:nora",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "11 — Nora: keep the notes, stay with her",
       "subtitle": "The contact is over. The working is in Saijah’s satchel. This is the next step, not a second reveal.",
       "kind": "conversation",
@@ -1550,7 +1551,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:hircine",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "12 — Only if Saijah reaches zero",
       "subtitle": "The later 0HP offer from the existing runsheet. Private voice; no automatic transformation.",
       "kind": "scene",
@@ -1641,7 +1642,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:altar",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "13 — After shutdown: the root altar",
       "subtitle": "The later locked Fire B relic choice, after disruption and only if the Talon trade was refused.",
       "kind": "scene",
@@ -1752,7 +1753,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gear-reward",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "14 — GEAR: the earned Razor route",
       "subtitle": "Only after both scans and the sample. The reward opens a route; it does not select the ending.",
       "kind": "resolution",
@@ -1899,7 +1900,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:greybeards",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "15 — After shutdown: the Greybeards",
       "subtitle": "Run only after successful disruption. The inner stair preserves the vault secret.",
       "kind": "resolution",
@@ -2027,7 +2028,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:close",
-      "moduleId": "bleeding-return:finale-2026-12-09",
+      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
       "title": "16 — Esbern, the promises and the road",
       "subtitle": "Close on actual results and player intentions. Do not force the next adventure.",
       "kind": "resolution",
