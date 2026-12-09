@@ -1,18 +1,18 @@
 /* Generated content only: build_final_three_rounds.ts. Prior editions remain in the campaign archive. */
 import type { CampaignModule } from "@/types/campaign";
 export const BLEEDING_STAIR_RETURN: CampaignModule = {
-  "id": "bleeding-return:finale-2026-12-09:companions",
-  "name": "The Bleeding Stair — TONIGHT · 9 December · Three Rounds · Companions",
+  "id": "bleeding-return:finale-2026-12-09",
+  "name": "The Bleeding Stair — TONIGHT · 9 December · Three Rounds",
   "badge": "9 DECEMBER · FINAL THREE ROUNDS",
   "navTitle": "ADDRESS → PICKUP → THREE ROUNDS → OUTCOME → CARE → ROAD",
-  "description": "Current finale plus full Bjorn, Mila, Ylva and Varon ability-reveal scenes. Ismara next; 175 shared remaining (GM recollection); three cycles remain. Varon cure/Nora contact already played. Updated edition preserves prior saves and combat control IDs.",
+  "description": "Post-November-30 continuation: Ismara next; shared array 175 remaining (GM recollection); Varon already cured, Nora contact already closed. Three full initiative cycles remain. New edition; prior saves untouched.",
   "sourcePath": "C:\\Users\\fbrown\\Projects\\Frogs-5-skyrim\\Toryggs legacy\\Adventure modules\\choice gate 3\\The Bleeding Stair - Final Three Rounds.module.json",
   "schemaVersion": 2,
   "tierTables": [],
   "scenes": [
     {
       "id": "bleeding-finale-1209:address",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "00 — Before we start: table address",
       "subtitle": "Read these bullets first, outside the fiction. No clock is running.",
       "kind": "endings",
@@ -72,7 +72,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:pickup",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "01 — Where we actually stopped",
       "subtitle": "Ismara next. 175 shared HP. Three cycles remain. No companion-scene replay.",
       "kind": "opening",
@@ -140,7 +140,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:combat",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "02 — LIVE: three rounds",
       "subtitle": "Keep this open for initiative. Reference cards and both endings are one jump away.",
       "kind": "combat",
@@ -425,17 +425,6 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "exit",
           "description": "Withdrawal or party down",
           "targetSceneId": "bleeding-finale-1209:withdrawal"
-        },
-        {
-          "id": "bleeding-finale-1209:b328",
-          "kind": "gmNote",
-          "text": "VARON’S MISSED BENEFIT: three total Minors per ordinary turn, only when his actual conditions/Tempo permit. Use those legal actions normally on his controller’s turn. His first voluntary shaping experiment is after danger, on 09D."
-        },
-        {
-          "id": "bleeding-finale-1209:b329",
-          "kind": "exit",
-          "description": "After danger: Varon’s visible ability reveal",
-          "targetSceneId": "bleeding-finale-1209:varon-reveal"
         }
       ],
       "enemies": [],
@@ -449,7 +438,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:jasper",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "03 — Jasper: assistant-player reference",
       "subtitle": "Current sheet controls remaining resources. Full costs, action economy and defenses.",
       "kind": "combat",
@@ -512,7 +501,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:needles",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "04 — Needle Swarm: give players these rules",
       "subtitle": "Approved four-needle volley and full control ladder. No redesign tonight.",
       "kind": "combat",
@@ -552,7 +541,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:rules",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "05 — Weather, keepers and actions",
       "subtitle": "Reference only: these pages never restart the encounter.",
       "kind": "combat",
@@ -630,7 +619,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gaelen",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "06 — Gaelen: answer the person in front of him",
       "subtitle": "Short responses on real turns. His help is real; the ritual’s risk is real.",
       "kind": "conversation",
@@ -776,7 +765,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:shutdown",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "07A — Shared zero: the working stops",
       "subtitle": "Immediate, including on the final action of the third round.",
       "kind": "endings",
@@ -894,7 +883,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:completion",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "07B — Third pulse: the ritual completes",
       "subtitle": "Run only at the third full-cycle boundary with shared HP above zero.",
       "kind": "endings",
@@ -1006,7 +995,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:withdrawal",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "08 — Retreat, truce or party down",
       "subtitle": "A real exit and real rescues. Neither a forced win nor a surprise TPK.",
       "kind": "endings",
@@ -1112,7 +1101,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:aftermath",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "09 — After danger: give them room",
       "subtitle": "Use the outcome they earned. Then Varon, Nora, evidence and the road.",
       "kind": "resolution",
@@ -1160,46 +1149,6 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "id": "bleeding-finale-1209:b116",
           "kind": "stop",
           "text": "Name each survivor’s visible condition using their actual sheets. Ask: What does everyone do now? Let the party treat wounds, gather people, talk, leave or inspect. Do not begin an NPC-to-NPC cutscene while players wait."
-        },
-        {
-          "id": "bleeding-finale-1209:b320",
-          "kind": "gmAlert",
-          "text": "COMPANION SCENES: settled loyalty does not mean these beats are spent. Give the players the visible openings below; no correct-question gate. Follow their responses rather than reading all scenes as NPC-only cutscenes."
-        },
-        {
-          "id": "bleeding-finale-1209:b321",
-          "kind": "spoken",
-          "speaker": "MILA",
-          "line": "Did you see? I made fire."
-        },
-        {
-          "id": "bleeding-finale-1209:b322",
-          "kind": "gmNote",
-          "text": "If she is present and able to speak, direct that opening to her actual teacher/nearby PC now; continue on 09B without repeating it. Other openings are below and on their own pages. Immediate danger always comes first."
-        },
-        {
-          "id": "bleeding-finale-1209:b323",
-          "kind": "exit",
-          "description": "Bjorn — the promise to Mable and his changed body",
-          "targetSceneId": "bleeding-finale-1209:bjorn"
-        },
-        {
-          "id": "bleeding-finale-1209:b324",
-          "kind": "exit",
-          "description": "Mila — recognize her fire spell and help with her hands",
-          "targetSceneId": "bleeding-finale-1209:mila"
-        },
-        {
-          "id": "bleeding-finale-1209:b325",
-          "kind": "exit",
-          "description": "Ylva — practical help and company with Alfonso",
-          "targetSceneId": "bleeding-finale-1209:ylva"
-        },
-        {
-          "id": "bleeding-finale-1209:b326",
-          "kind": "exit",
-          "description": "Varon — first freedom-of-form experiment",
-          "targetSceneId": "bleeding-finale-1209:varon-reveal"
         },
         {
           "id": "bleeding-finale-1209:b117",
@@ -1261,883 +1210,8 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
       "schemaVersion": 2
     },
     {
-      "id": "bleeding-finale-1209:bjorn",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
-      "title": "09A — Bjorn: help me take her home",
-      "subtitle": "The promise after Mable’s death; his changed body and the people still beside him.",
-      "kind": "conversation",
-      "type": "social",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b184",
-          "kind": "gmAlert",
-          "text": "AFTER IMMEDIATE DANGER. Use only surviving, conscious participants at their actual locations. If someone needs emergency care, resolve it first. On completion/retreat, stage this at the first safe pause, not beside active enemies. No loyalty rerolls, compulsory romance, resource refill or forced PC actions."
-        },
-        {
-          "id": "bleeding-finale-1209:b185",
-          "kind": "gmNote",
-          "text": "Begin with the nearby PC. If Mila is beside Bjorn, use the hands beat; otherwise he asks for that PC’s company and goes to her only when actual movement permits. Ismara is currently fronting; do not automatically call her Davinia or switch the PC’s driver."
-        },
-        {
-          "id": "bleeding-finale-1209:b186",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Bjorn sets his borrowed weapon down within reach. He opens his hands and looks at the palms. Then he looks toward the stairs."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b187",
-          "kind": "spoken",
-          "speaker": "BJORN",
-          "line": "Will you come with me? I need to go back up to Mable."
-        },
-        {
-          "id": "bleeding-finale-1209:b188",
-          "kind": "stop",
-          "text": "Give the PC the answer. Let them ask about him, offer company, collect the others or explain an immediate danger. Do not move the party upstairs yet."
-        },
-        {
-          "id": "bleeding-finale-1209:b205",
-          "kind": "choices",
-          "prompt": "How the PC takes it",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o191",
-              "label": "They agree to go with him / help with Mable",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b189",
-                  "kind": "spoken",
-                  "speaker": "BJORN",
-                  "line": "Thank you. We’ll need Balthazar."
-                },
-                {
-                  "id": "bleeding-finale-1209:b190",
-                  "kind": "gmNote",
-                  "text": "Account for the group and actual wounded before moving. At the upper den, run the preserved-remains beat below. This is following through on the promise, not another vote on whether he stays."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o195",
-              "label": "Someone still needs rescuing or the exit is unsafe",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b192",
-                  "kind": "spoken",
-                  "speaker": "BJORN",
-                  "line": "All right. Who needs carrying?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b193",
-                  "kind": "stop",
-                  "text": "Let the player name the actual need. Use his available actions and strength normally. His agreement to help does not erase Mable or grant instant extraction."
-                },
-                {
-                  "id": "bleeding-finale-1209:b194",
-                  "kind": "gmNote",
-                  "text": "Return to his request once the rescue is safe. He is not abandoning the company or demanding that a wounded person be left behind."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o201",
-              "label": "They ask about fighting again / his younger body",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b196",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Bjorn turns one hand over. His fingers close, then open again."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b197",
-                  "kind": "spoken",
-                  "speaker": "BJORN",
-                  "line": "I remembered how to do all of it."
-                },
-                {
-                  "id": "bleeding-finale-1209:b198",
-                  "kind": "stop",
-                  "text": "Let the PC answer. He is talking about fighting, not confirming a Dragonborn identity. If asked what he wants now, use the next line."
-                },
-                {
-                  "id": "bleeding-finale-1209:b199",
-                  "kind": "spoken",
-                  "speaker": "BJORN",
-                  "line": "I want to drive the cart again."
-                },
-                {
-                  "id": "bleeding-finale-1209:b200",
-                  "kind": "gmNote",
-                  "text": "Hear reassurance or a practical offer. Do not explain his rejuvenation, disclose his wife’s identity or turn this into a new refusal to protect the company."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o204",
-              "label": "They offer another vague promise / want to hurry past him",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b202",
-                  "kind": "spoken",
-                  "speaker": "BJORN",
-                  "line": "Before we leave. Please help me get her ready."
-                },
-                {
-                  "id": "bleeding-finale-1209:b203",
-                  "kind": "stop",
-                  "text": "Ask for the practical arrangement: who accompanies him, who preserves the remains and who gets Balthazar? Do not make this another persuasion roll or silently resolve it off-screen."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b206",
-          "kind": "card",
-          "title": "When Mila is beside him — aim the question at a PC",
-          "items": [
-            "Existing beat: Bjorn takes Mila’s hands and turns them over to examine her fingers. If they are still burned he asks the nearby PC for help; if already healed, acknowledge that care instead of recreating wounds.",
-            "Use the separate Mila page for her response and the player’s participation. Do not perform a long Bjorn–Mila conversation to yourself."
-          ],
-          "open": false
-        },
-        {
-          "id": "bleeding-finale-1209:b214",
-          "kind": "choices",
-          "prompt": "When they actually reach the upper den",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o211",
-              "label": "Mable’s remains are still in the preserved container",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b207",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Mable’s name shows through the ice around her remains. Bjorn kneels beside the container and rests his hand against it."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b208",
-                  "kind": "spoken",
-                  "speaker": "BJORN",
-                  "line": "Will it hold for the journey?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b209",
-                  "kind": "stop",
-                  "text": "Address the player who made or is maintaining the preservation. Let them inspect it and answer. No decay surprise, new preservation cost or magical expiry is added here."
-                },
-                {
-                  "id": "bleeding-finale-1209:b210",
-                  "kind": "gmNote",
-                  "text": "They choose who carries/loads the actual container and leads Balthazar. Do not automatically narrate a PC doing it. Record the burial commitment and chosen route; the funeral itself belongs at the place they reach."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o213",
-              "label": "The party has already moved or reworked the container",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b212",
-                  "kind": "gmNote",
-                  "text": "Describe its actual location and condition, then use Bjorn’s question there. Do not duplicate the remains or recreate an old container. If they have provided different effective preservation, honor it."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b215",
-          "kind": "exit",
-          "description": "Mila — the hands and her first fire spell",
-          "targetSceneId": "bleeding-finale-1209:mila"
-        },
-        {
-          "id": "bleeding-finale-1209:b216",
-          "kind": "exit",
-          "description": "Return to the company",
-          "targetSceneId": "bleeding-finale-1209:aftermath"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:mila",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
-      "title": "09B — Mila: did you see?",
-      "subtitle": "Recognize what she did; let a player offer care and the next lesson.",
-      "kind": "conversation",
-      "type": "social",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b217",
-          "kind": "gmAlert",
-          "text": "AFTER IMMEDIATE DANGER. Use only surviving, conscious participants at their actual locations. If someone needs emergency care, resolve it first. On completion/retreat, stage this at the first safe pause, not beside active enemies. No loyalty rerolls, compulsory romance, resource refill or forced PC actions."
-        },
-        {
-          "id": "bleeding-finale-1209:b218",
-          "kind": "gmNote",
-          "text": "She is physically/adolescence-aged by the mountain, with limited education and experience. Do not restore the obsolete eight-year-old/1HP template, baby-talk her, or erase her successful fire spell. Stage with Alfonso, the actual current Ismara/Davinia driver, or another PC who is present."
-        },
-        {
-          "id": "bleeding-finale-1209:b219",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Mila holds her hands out, palms upward. She bends her fingers, then looks up at you."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b220",
-          "kind": "spoken",
-          "speaker": "MILA",
-          "line": "Did you see? I made fire."
-        },
-        {
-          "id": "bleeding-finale-1209:b221",
-          "kind": "stop",
-          "text": "Give the addressed player the next words. Let them recognize her success, ask what she did, inspect her hands or offer help. She is not required to earn her place by being useful."
-        },
-        {
-          "id": "bleeding-finale-1209:b230",
-          "kind": "choices",
-          "prompt": "Use her actual condition",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o226",
-              "label": "Her fingers still have the burns from the cast",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b222",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "The skin across her fingers is reddened where the flame caught her."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b223",
-                  "kind": "spoken",
-                  "speaker": "MILA",
-                  "line": "Can you show me how to keep it off my hands?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b224",
-                  "kind": "gmNote",
-                  "text": "If Bjorn is already with her, he turns her hands over and asks the PC, “Can you look at these?” Then stop for the player; no NPC-only treatment scene."
-                },
-                {
-                  "id": "bleeding-finale-1209:b225",
-                  "kind": "stop",
-                  "text": "Let the PC decide how to help. Use an actual healing ability, potion or practical treatment with its real cost. No automatic HP loss for superficial marks and no automatic heal because someone says something kind."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o229",
-              "label": "Her hands were already treated / the marks have healed",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b227",
-                  "kind": "spoken",
-                  "speaker": "MILA",
-                  "line": "Can you show me how to keep it off my hands next time?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b228",
-                  "kind": "gmNote",
-                  "text": "Name the actual prior treatment if known. Do not inflict the burn again or require another potion to let the conversation proceed."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b245",
-          "kind": "choices",
-          "prompt": "How she takes the player’s response",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o236",
-              "label": "They praise her / offer to teach",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b231",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Mila spreads her fingers and holds them the way she did for the spell."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b232",
-                  "kind": "spoken",
-                  "speaker": "MILA",
-                  "line": "Like this?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b233",
-                  "kind": "stop",
-                  "text": "Let the player demonstrate or explain. This is a lesson they conduct, not a conclusion the GM puts in their mouth."
-                },
-                {
-                  "id": "bleeding-finale-1209:b234",
-                  "kind": "spoken",
-                  "speaker": "MILA",
-                  "line": "Will you practice with me when we get outside?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b235",
-                  "kind": "gmNote",
-                  "text": "Record the actual offer and mentor. This short exchange awards no automatic spell, rank, FP or completed downtime session. Existing recorded mentorship remains; do not reset it."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o240",
-              "label": "They are frightened for her / ask her to stop casting for now",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b237",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Mila lowers her hands."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b238",
-                  "kind": "spoken",
-                  "speaker": "MILA",
-                  "line": "When can we try again?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b239",
-                  "kind": "stop",
-                  "text": "Let the player offer a safer place, supervision or another task. She can be disappointed and still listen. A safety boundary does not mean they rejected her accomplishment."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o244",
-              "label": "They dismiss her or immediately turn away",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b241",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Mila closes her hands and looks down at them."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b242",
-                  "kind": "spoken",
-                  "speaker": "MILA",
-                  "line": "Can you look later?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b243",
-                  "kind": "gmNote",
-                  "text": "Leave the offer available. No forced guilt, threatened expulsion, automatic departure or punishment damage. If they return later, she still has the same question."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b246",
-          "kind": "gmNote",
-          "text": "If she asks about the proposed new world while Gaelen is still genuinely available, her existing questions are “Do we remember?” and “Who takes care of us?” Address the nearby PC first and hear their answer. Do not replay an already-answered question or invent a promise from Gaelen; he cannot guarantee separate selves or memories."
-        },
-        {
-          "id": "bleeding-finale-1209:b247",
-          "kind": "exit",
-          "description": "Bjorn and the promise to Mable",
-          "targetSceneId": "bleeding-finale-1209:bjorn"
-        },
-        {
-          "id": "bleeding-finale-1209:b248",
-          "kind": "exit",
-          "description": "Return to the company",
-          "targetSceneId": "bleeding-finale-1209:aftermath"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:ylva",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
-      "title": "09C — Ylva: company after the fight",
-      "subtitle": "Her acceptance of Alfonso continues through practical help and a real conversation.",
-      "kind": "conversation",
-      "type": "social",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b249",
-          "kind": "gmAlert",
-          "text": "AFTER IMMEDIATE DANGER. Use only surviving, conscious participants at their actual locations. If someone needs emergency care, resolve it first. On completion/retreat, stage this at the first safe pause, not beside active enemies. No loyalty rerolls, compulsory romance, resource refill or forced PC actions."
-        },
-        {
-          "id": "bleeding-finale-1209:b250",
-          "kind": "gmNote",
-          "text": "Use Alfonso’s actual form. Her dakhma conversation and acceptance already happened; this is the follow-through. Her tension with Saijah remains. Do not force reconciliation, romance, a new loyalty test or the later Hircine/Alpha reckoning."
-        },
-        {
-          "id": "bleeding-finale-1209:b262",
-          "kind": "choices",
-          "prompt": "Their actual bodies — read one opening",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o254",
-              "label": "Ylva can speak normally; Alfonso is assembled",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b251",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Ylva comes over to Alfonso. She looks him up and down, then holds out a hand."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b252",
-                  "kind": "spoken",
-                  "speaker": "YLVA",
-                  "line": "Come sit with me."
-                },
-                {
-                  "id": "bleeding-finale-1209:b253",
-                  "kind": "stop",
-                  "text": "Alfonso decides whether he takes her hand or joins her. Do not narrate his movement or affection."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o258",
-              "label": "Ylva can speak normally; Alfonso is still scattered",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b255",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Ylva comes to the scattered obsidian and crouches beside it."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b256",
-                  "kind": "spoken",
-                  "speaker": "YLVA",
-                  "line": "Do you need a hand?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b257",
-                  "kind": "stop",
-                  "text": "Alfonso chooses how to answer or reform. Reform is his existing Minor Action if initiative still matters. Gathering pieces does not automatically heal him or perform his action."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o261",
-              "label": "She is still a wolf and speech in that form is not established",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b259",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "The red-and-gold wolf comes to Alfonso and lowers her head beside him. She settles onto the stone and looks up at him."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b260",
-                  "kind": "stop",
-                  "text": "Give Alfonso the next action. Use gestures and her response to his approach; do not grant a new speaking ability. The spoken branches below wait until she actually returns to a form in which she can talk. She need not transform just to complete a checklist."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b278",
-          "kind": "choices",
-          "prompt": "Once they can talk — follow what Alfonso actually brings up",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o266",
-              "label": "He joins her / accepts the help",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b263",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Ylva shifts over and pats the stone beside her."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b264",
-                  "kind": "spoken",
-                  "speaker": "YLVA",
-                  "line": "There. Stay a minute."
-                },
-                {
-                  "id": "bleeding-finale-1209:b265",
-                  "kind": "stop",
-                  "text": "Let Alfonso choose the topic. She wants his company. No compulsory kiss or assumption that accepting a seat is agreeing to sex."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o270",
-              "label": "He asks why she stayed / brings up Gaelen’s offer",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b267",
-                  "kind": "spoken",
-                  "speaker": "YLVA",
-                  "line": "I like you as you are."
-                },
-                {
-                  "id": "bleeding-finale-1209:b268",
-                  "kind": "stop",
-                  "text": "Let Alfonso answer. Her acceptance is genuine. Do not cap it with a lecture on what the player should have learned."
-                },
-                {
-                  "id": "bleeding-finale-1209:b269",
-                  "kind": "gmNote",
-                  "text": "If he asks about Jorrvaskr, she can honestly say she was cast out for enjoying the beast blood; the Companions still exist. If he asks about the dakhma, use what the player remembers and her existing wolf/meat and rot/bone kinship, rather than replaying their whole reconciliation."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o274",
-              "label": "He asks about Saijah / Hircine",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b271",
-                  "kind": "spoken",
-                  "speaker": "YLVA",
-                  "line": "He came to speak to her. After all these years."
-                },
-                {
-                  "id": "bleeding-finale-1209:b272",
-                  "kind": "stop",
-                  "text": "Give Alfonso room. She can describe the doorway encounter she witnessed, but knows neither Saijah’s unspoken thoughts nor a private divine conversation beyond what was disclosed."
-                },
-                {
-                  "id": "bleeding-finale-1209:b273",
-                  "kind": "gmNote",
-                  "text": "Hear what he offers without turning the scene into an automatic apology to Saijah. No new divine offer, blood rite, loss of wolf form or completed crisis of faith happens here."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o277",
-              "label": "He wants space / needs to help someone else",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b275",
-                  "kind": "spoken",
-                  "speaker": "YLVA",
-                  "line": "All right. Come find me after."
-                },
-                {
-                  "id": "bleeding-finale-1209:b276",
-                  "kind": "gmNote",
-                  "text": "She lets him go. Her acceptance remains. Use any later meeting he initiates; do not seize his body, follow him through every conversation or punish the refusal."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b279",
-          "kind": "exit",
-          "description": "Return to the company",
-          "targetSceneId": "bleeding-finale-1209:aftermath"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:varon-reveal",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
-      "title": "09D — Varon: the first change",
-      "subtitle": "Show the new freedom of form before deciding whether he stays. Cure already complete.",
-      "kind": "conversation",
-      "type": "social",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b280",
-          "kind": "gmAlert",
-          "text": "AFTER IMMEDIATE DANGER. Use only surviving, conscious participants at their actual locations. If someone needs emergency care, resolve it first. On completion/retreat, stage this at the first safe pause, not beside active enemies. No loyalty rerolls, compulsory romance, resource refill or forced PC actions."
-        },
-        {
-          "id": "bleeding-finale-1209:b281",
-          "kind": "gmNote",
-          "text": "Use with Saijah or Alfonso present. If dead/incapacitated, postpone; no resurrection or automatic demonstration. The missed movement benefit is announced in the address/pickup: on his next legal turn use THREE TOTAL Minors, modified by actual conditions/Tempo. No new attack, teleport or automatic rescue is granted to demonstrate it."
-        },
-        {
-          "id": "bleeding-finale-1209:b282",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Varon passes a finger along the skin behind his ear. He follows it up to the rounded tip and holds it there. Then he looks toward you."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b283",
-          "kind": "spoken",
-          "speaker": "VARON",
-          "line": "Will you watch for a moment? Tell me if you see it move."
-        },
-        {
-          "id": "bleeding-finale-1209:b284",
-          "kind": "stop",
-          "text": "Give the addressed PC the floor. They may inspect, ask what he is trying, offer help, decline or ask him to wait. This is his first experiment, not the cure repeated."
-        },
-        {
-          "id": "bleeding-finale-1209:b317",
-          "kind": "choices",
-          "prompt": "What they do",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o309",
-              "label": "They watch / he makes the first attempt",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b285",
-                  "kind": "card",
-                  "title": "FIRST PRACTICE — execute here",
-                  "items": [
-                    "Stage 0 practice: ONE Standard Magic roll against Varon’s OWN current Magic score, only after fighting. One qualifying study session per in-fiction day. Check whether today’s session has already happened before recording another.",
-                    "Below score: success. Equal: success with complication. Natural1: critical success, still only one practice credit, not instant mastery. Above score: failed practice, no lost prior credit or pain return. Natural20: harmless temporary cosmetic mismatch, no injury.",
-                    "Three successful daily sessions earn Stage1 local control. This experiment is at most the first success. It does not grant full disguises, voice copying, racial abilities, new stats, healing, extra limbs or a new body-size envelope."
-                  ],
-                  "open": false
-                },
-                {
-                  "id": "bleeding-finale-1209:b308",
-                  "kind": "choices",
-                  "prompt": "Read only the rolled result",
-                  "options": [
-                    {
-                      "id": "bleeding-finale-1209:o291",
-                      "label": "Success / natural1",
-                      "blocks": [
-                        {
-                          "id": "bleeding-finale-1209:b286",
-                          "kind": "readAloud",
-                          "paragraphs": [
-                            "The tip of Varon’s ear rises beneath his finger. The rounded edge stretches into a point. He takes his hand away. The point holds.",
-                            "He touches it again. The edge draws back into the rounded shape."
-                          ]
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b287",
-                          "kind": "spoken",
-                          "speaker": "VARON",
-                          "line": "Did you see that?"
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b288",
-                          "kind": "stop",
-                          "text": "Let the player inspect or react. They saw physical tissue change, not a disguise being peeled away."
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b289",
-                          "kind": "spoken",
-                          "speaker": "VARON",
-                          "line": "I want to try it again tomorrow."
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b290",
-                          "kind": "gmNote",
-                          "text": "Record one successful daily practice at most. Critical success makes the movement steadier; it does not skip the learning track."
-                        }
-                      ]
-                    },
-                    {
-                      "id": "bleeding-finale-1209:o296",
-                      "label": "Equal score — success with complication",
-                      "blocks": [
-                        {
-                          "id": "bleeding-finale-1209:b292",
-                          "kind": "readAloud",
-                          "paragraphs": [
-                            "The tip of Varon’s ear stretches into a point. He touches it again and the point rounds off. A narrow streak of hair above it has changed color."
-                          ]
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b293",
-                          "kind": "spoken",
-                          "speaker": "VARON",
-                          "line": "Did my hair do that too?"
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b294",
-                          "kind": "stop",
-                          "text": "Let the PC respond. The extra hair streak is a harmless visible complication, not a new injury or permanent curse."
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b295",
-                          "kind": "gmNote",
-                          "text": "Record the one practice success. The incidental color change fades before the next rest; no mechanical bonus, penalty or second practice credit."
-                        }
-                      ]
-                    },
-                    {
-                      "id": "bleeding-finale-1209:o302",
-                      "label": "Failure",
-                      "blocks": [
-                        {
-                          "id": "bleeding-finale-1209:b297",
-                          "kind": "readAloud",
-                          "paragraphs": [
-                            "Varon keeps his finger against his ear. He lowers his hand, then feels along the edge again."
-                          ]
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b298",
-                          "kind": "spoken",
-                          "speaker": "VARON",
-                          "line": "I can’t make it do it yet."
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b299",
-                          "kind": "stop",
-                          "text": "Let the player offer study or company. He can explain Gaelen’s promise of learning to change, but do not claim this failed attempt demonstrated mastered shapeshifting."
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b300",
-                          "kind": "spoken",
-                          "speaker": "VARON",
-                          "line": "Will you try this with me again tomorrow?"
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b301",
-                          "kind": "gmNote",
-                          "text": "Today’s attempt is spent. Preserve all earlier successes and the permanent cure. No repeated rolls to force tonight’s reveal."
-                        }
-                      ]
-                    },
-                    {
-                      "id": "bleeding-finale-1209:o307",
-                      "label": "Natural20 — harmless mismatch",
-                      "blocks": [
-                        {
-                          "id": "bleeding-finale-1209:b303",
-                          "kind": "readAloud",
-                          "paragraphs": [
-                            "A small patch of hair above Varon’s ear turns pale. He touches the patch, then looks at his fingers."
-                          ]
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b304",
-                          "kind": "spoken",
-                          "speaker": "VARON",
-                          "line": "That was supposed to be my ear."
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b305",
-                          "kind": "stop",
-                          "text": "Give the player the reaction. Play his surprise plainly, not as a slapstick transformation or a renewed agony scene."
-                        },
-                        {
-                          "id": "bleeding-finale-1209:b306",
-                          "kind": "gmNote",
-                          "text": "No success credit. The cosmetic mismatch fades before the next rest. The cure and three-Minor benefit remain; no injury, racial shift or loss of control over his whole body."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o313",
-              "label": "They ask what Gaelen changed / fear a hidden price",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b310",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "He said I could learn to change it myself. I want to find out how."
-                },
-                {
-                  "id": "bleeding-finale-1209:b311",
-                  "kind": "stop",
-                  "text": "Let the player ask, examine or propose work. Do not automatically perform an experiment for them."
-                },
-                {
-                  "id": "bleeding-finale-1209:b312",
-                  "kind": "gmNote",
-                  "text": "Give the actual terms in GM language if needed: his current Breton body is coherent anatomy; the old surgery damage is gone; learning to alter it does not change his memories, identity or allegiance. No upkeep ties the cure to Gaelen. Ordinary injury still needs ordinary treatment. No free racial package or HP/FP refill."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o316",
-              "label": "They ask to wait / cannot spare the attention now",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b314",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "All right. When we stop, then?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b315",
-                  "kind": "gmNote",
-                  "text": "Record the concrete invitation or leave it open. No resentment score, failed cure or automatic departure for postponing a safe experiment. If he practices alone later, record only what actually happens."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b318",
-          "kind": "exit",
-          "description": "Varon — what he wants to do next",
-          "targetSceneId": "bleeding-finale-1209:varon"
-        },
-        {
-          "id": "bleeding-finale-1209:b319",
-          "kind": "exit",
-          "description": "Return to the company",
-          "targetSceneId": "bleeding-finale-1209:aftermath"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
       "id": "bleeding-finale-1209:varon",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "10 — Varon chooses what comes next",
       "subtitle": "His cure is settled. His future still belongs to him.",
       "kind": "conversation",
@@ -2160,12 +1234,6 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "id": "bleeding-finale-1209:b126",
           "kind": "stop",
           "text": "Address Saijah or Alfonso, whichever is actually with him. Give them the floor. He can appreciate Gaelen and still oppose the ritual or stay with the Lanterns."
-        },
-        {
-          "id": "bleeding-finale-1209:b327",
-          "kind": "exit",
-          "description": "First, if they have time: show his first small change",
-          "targetSceneId": "bleeding-finale-1209:varon-reveal"
         },
         {
           "id": "bleeding-finale-1209:b127",
@@ -2311,7 +1379,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:nora",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "11 — Nora: keep the notes, stay with her",
       "subtitle": "The contact is over. The working is in Saijah’s satchel. This is the next step, not a second reveal.",
       "kind": "conversation",
@@ -2482,7 +1550,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:hircine",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "12 — Only if Saijah reaches zero",
       "subtitle": "The later 0HP offer from the existing runsheet. Private voice; no automatic transformation.",
       "kind": "scene",
@@ -2573,7 +1641,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:altar",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "13 — After shutdown: the root altar",
       "subtitle": "The later locked Fire B relic choice, after disruption and only if the Talon trade was refused.",
       "kind": "scene",
@@ -2684,7 +1752,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gear-reward",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "14 — GEAR: the earned Razor route",
       "subtitle": "Only after both scans and the sample. The reward opens a route; it does not select the ending.",
       "kind": "resolution",
@@ -2831,7 +1899,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:greybeards",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "15 — After shutdown: the Greybeards",
       "subtitle": "Run only after successful disruption. The inner stair preserves the vault secret.",
       "kind": "resolution",
@@ -2959,7 +2027,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:close",
-      "moduleId": "bleeding-return:finale-2026-12-09:companions",
+      "moduleId": "bleeding-return:finale-2026-12-09",
       "title": "16 — Esbern, the promises and the road",
       "subtitle": "Close on actual results and player intentions. Do not force the next adventure.",
       "kind": "resolution",
