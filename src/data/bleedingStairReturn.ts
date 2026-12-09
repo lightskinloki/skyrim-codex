@@ -958,7 +958,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "If combat continues, retain the current temporal weather rules. Once initiative ends, the corruption persists; do not keep rolling a combat action table for ordinary travel. Retain all actual aging, wounds and conditions. The ritual itself has finished.",
             "The wider Unmaking accelerates. High Hrothgar’s Way of the Voice/sanctuary victory is not automatically awarded. The Greybeards’ immediate condition remains undecided and must be discovered, not declared “all dead” from this room.",
             "Saijah’s mountain-linked distress worsens unless her chosen Hircine trade already silenced that channel. Describe pain, not new numerical penalties or involuntary belief. Eldergleam remains threatened.",
-            "No success-only altar dedication, AP reward or automatic loot. Already-earned evidence, Varon’s permanent cure and Nora’s working remain theirs. GEAR does not lose stored observations because the ritual won."
+            "AP: 1 each for the defeated troll, retained even if the ritual completes. No additional ritual-success AP on this branch. Count the troll award once; if already recorded, do not award it again. No success-only altar dedication or automatic loot. Already-earned evidence, Varon’s permanent cure and Nora’s working remain theirs."
           ]
         },
         {
@@ -1953,7 +1953,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "card",
           "title": "What they actually leave with",
           "items": [
-            "One AP each for completing FireB, once. Sanctuary and scholarship offered. Actual collected inert shards/samples. No automatic Grimoire, graft-ring,1400gold, Razor, or ancestral armor.",
+            "Two AP each total: 1 for the defeated troll and 1 for stopping the ritual. Count each award once; subtract any AP already recorded. Sanctuary and scholarship offered. Actual collected inert shards/samples. No automatic Grimoire, graft-ring,1400gold, Razor, or ancestral armor.",
             "The Augur’s recording unlocks the False Dragonborn route either way; further data and synthesis remain; relic power only if dedicated; Hircine trade only if chosen; Jasper death only if it occurred. Preserve actual defectors, captives, and survivors.",
             "Mable’s burial remains owed. Bjorn’s old armor is at home in Windstad/Morthal, not this vault. Decide with the party how they keep the promise.",
             "The Throat is staunched; Eldergleam continues. Do not undo all temporal aging or declare the province healed. Varon’s actual cure and chosen future are recorded in V1/V2; do not reset his pain after treatment. Valerius’s Ring hears what Orion hears; record actual disclosures, not private events outside earshot."
@@ -2050,7 +2050,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "Gaelen and Jasper: alive/dead/escaped/captured; actual keeper survivors; actual deaths and rescues. No automatic return of a dead NPC.",
             "Each sheet: current HP/FP, needles, paralysis and other conditions, spent powers/absorptions/potions, active substances, actual aging. Use the existing save/export; do not press Reset encounter.",
             "Varon: permanent cure, 3 total Minors, Stage 0/practice earned, stay/leave/open and how the company treated him. Nora: working holder, Augur contact, observed findings, next research promise; no invented parent rescue.",
-            "False Dragonborn route unlocked by the Augur’s recording in either outcome; record remaining data and synthesis work, or the Mysterium Xarxes route. Saijah: altar dedication/trade only if actually chosen. AP once on success only; collected loot only.",
+            "False Dragonborn route unlocked by the Augur’s recording in either outcome; record remaining data and synthesis work, or the Mysterium Xarxes route. Saijah: altar dedication/trade only if actually chosen. AP total per player: 1 on failure (troll), 2 on success (troll + stopped ritual). Count each award once and subtract AP already recorded; collected loot only.",
             "Mable/Balthazar/Mila and all companions accounted for. Burial promise, rest location, player-chosen next intention. New prep is not entered as played canon."
           ]
         },
