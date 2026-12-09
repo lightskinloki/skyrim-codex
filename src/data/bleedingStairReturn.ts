@@ -1,8 +1,8 @@
 /* Generated content only: build_final_three_rounds.ts. Prior editions remain in the campaign archive. */
 import type { CampaignModule } from "@/types/campaign";
 export const BLEEDING_STAIR_RETURN: CampaignModule = {
-  "id": "bleeding-return:finale-2026-12-09:reward",
-  "name": "The Bleeding Stair — TONIGHT · 9 December · Final Rewards",
+  "id": "bleeding-return:finale-2026-12-09:fractured-time",
+  "name": "The Bleeding Stair — TONIGHT · 9 December · Fractured Time",
   "badge": "9 DECEMBER · FINAL THREE ROUNDS",
   "navTitle": "ADDRESS → PICKUP → THREE ROUNDS → OUTCOME → CARE → ROAD",
   "description": "Post-November-30 continuation: Ismara next; shared array 175 remaining (GM recollection); Varon already cured, Nora contact already closed. Three full initiative cycles remain. New edition; prior saves untouched.",
@@ -12,7 +12,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
   "scenes": [
     {
       "id": "bleeding-finale-1209:address",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "00 — Before we start: table address",
       "subtitle": "Read these bullets first, outside the fiction. No clock is running.",
       "kind": "endings",
@@ -72,7 +72,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:pickup",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "01 — Where we actually stopped",
       "subtitle": "Ismara next. 175 shared HP. Three cycles remain. No companion-scene replay.",
       "kind": "opening",
@@ -140,7 +140,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:combat",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "02 — LIVE: three rounds",
       "subtitle": "Keep this open for initiative. Reference cards and both endings are one jump away.",
       "kind": "combat",
@@ -437,7 +437,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:jasper",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "03 — Jasper: assistant-player reference",
       "subtitle": "Current sheet controls remaining resources. Full costs, action economy and defenses.",
       "kind": "combat",
@@ -500,7 +500,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:needles",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "04 — Needle Swarm: give players these rules",
       "subtitle": "Approved four-needle volley and full control ladder. No redesign tonight.",
       "kind": "combat",
@@ -540,7 +540,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:rules",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "05 — Weather, keepers and actions",
       "subtitle": "Reference only: these pages never restart the encounter.",
       "kind": "combat",
@@ -618,7 +618,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gaelen",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "06 — Gaelen: answer the person in front of him",
       "subtitle": "Short responses on real turns. His help is real; the ritual’s risk is real.",
       "kind": "conversation",
@@ -764,7 +764,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:shutdown",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "07A — Shared zero: the working stops",
       "subtitle": "Immediate, including on the final action of the third round.",
       "kind": "endings",
@@ -882,7 +882,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:completion",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "07B — Third pulse: the ritual completes",
       "subtitle": "Run only at the third full-cycle boundary with shared HP above zero.",
       "kind": "endings",
@@ -982,6 +982,12 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "exit",
           "description": "When immediate danger has ended, care and next choices",
           "targetSceneId": "bleeding-finale-1209:aftermath"
+        },
+        {
+          "id": "bleeding-finale-1209:b211",
+          "kind": "exit",
+          "description": "Completed ritual only: obsidian reward and broken time",
+          "targetSceneId": "bleeding-finale-1209:fractured-time"
         }
       ],
       "enemies": [],
@@ -995,7 +1001,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:withdrawal",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "08 — Retreat, truce or party down",
       "subtitle": "A real exit and real rescues. Neither a forced win nor a surprise TPK.",
       "kind": "endings",
@@ -1101,7 +1107,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:aftermath",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "09 — After danger: give them room",
       "subtitle": "Use the outcome they earned. Then Varon, Nora, evidence and the road.",
       "kind": "resolution",
@@ -1198,6 +1204,12 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "exit",
           "description": "Return to Esbern and choose the road",
           "targetSceneId": "bleeding-finale-1209:close"
+        },
+        {
+          "id": "bleeding-finale-1209:b212",
+          "kind": "exit",
+          "description": "Completed ritual only: obsidian reward and broken time",
+          "targetSceneId": "bleeding-finale-1209:fractured-time"
         }
       ],
       "enemies": [],
@@ -1211,7 +1223,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:varon",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "10 — Varon chooses what comes next",
       "subtitle": "His cure is settled. His future still belongs to him.",
       "kind": "conversation",
@@ -1379,7 +1391,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:nora",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "11 — Nora: keep the notes, stay with her",
       "subtitle": "The contact is over. The working is in Saijah’s satchel. This is the next step, not a second reveal.",
       "kind": "conversation",
@@ -1550,7 +1562,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:hircine",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "12 — Only if Saijah reaches zero",
       "subtitle": "The later 0HP offer from the existing runsheet. Private voice; no automatic transformation.",
       "kind": "scene",
@@ -1641,7 +1653,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:altar",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "13 — After shutdown: the root altar",
       "subtitle": "The later locked Fire B relic choice, after disruption and only if the Talon trade was refused.",
       "kind": "scene",
@@ -1752,7 +1764,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gear-reward",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "14 — GEAR: the earned Razor route",
       "subtitle": "The Augur’s recording unlocks the route on either outcome. Further synthesis and materials remain.",
       "kind": "resolution",
@@ -1836,7 +1848,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:greybeards",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "15 — After shutdown: the Greybeards",
       "subtitle": "Run only after successful disruption. The inner stair preserves the vault secret.",
       "kind": "resolution",
@@ -1964,7 +1976,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:close",
-      "moduleId": "bleeding-return:finale-2026-12-09:reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
       "title": "16 — Esbern, the promises and the road",
       "subtitle": "Close on actual results and player intentions. Do not force the next adventure.",
       "kind": "resolution",
@@ -2051,6 +2063,158 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "id": "bleeding-finale-1209:b189",
           "kind": "exit",
           "description": "End tonight. Preserve the outcome and prepare the destination they actually chose."
+        },
+        {
+          "id": "bleeding-finale-1209:b213",
+          "kind": "exit",
+          "description": "Completed ritual only: obsidian reward and broken time",
+          "targetSceneId": "bleeding-finale-1209:fractured-time"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:fractured-time",
+      "moduleId": "bleeding-return:finale-2026-12-09:fractured-time",
+      "title": "07C — Completion: the shards and broken time",
+      "subtitle": "Use only after the ritual completes. The reward and the global consequence both endure.",
+      "kind": "resolution",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:b190",
+          "kind": "gmAlert",
+          "text": "FAILURE ONLY: the array completed. Temporal flow across Tamriel is broken. The same world consequence follows fighting, withdrawal, surrender or negotiation. The ritual is not weakened by damage short of shutdown."
+        },
+        {
+          "id": "bleeding-finale-1209:b191",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The light inside the obsidian shifts. For a moment, a crack crosses the surface of one shard. It closes, then opens again."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b192",
+          "kind": "gmNote",
+          "text": "There are five usable fragments, enough for the five players, distributed across the array. They must actually be recovered when accessible; do not put one in a character’s possession without their action. If the party leaves the chamber, the pieces remain at the array until events establish otherwise. The fragments are permanent items; record who has each."
+        },
+        {
+          "id": "bleeding-finale-1209:b193",
+          "kind": "stop",
+          "text": "Let the party decide whether to examine or recover the shards. If the Augur or GEAR can actually examine them, they can explain the ability. Give the complete rules before anyone commits HP."
+        },
+        {
+          "id": "bleeding-finale-1209:b194",
+          "kind": "handout",
+          "title": "Dawn Obsidian — personal Tempo",
+          "text": "A character carrying one empowered shard can choose their own personal Tempo anywhere, at the start of each turn. Choose once for that turn; this replaces the weather’s action-economy result for that bearer. The shard does not protect anyone else or make the bearer immune to other temporal effects.\n\n1×: 1 Major and 1 Minor; no HP cost. 2×: 2 Majors and 2 Minors; pay 10 irreducible HP. 3×: 3 Majors and 3 Minors; pay 20 irreducible HP and take −4 to all rolls that turn. 4×: 4 Majors and 4 Minors; pay 30 irreducible HP and take −6 to all rolls that turn; lose the next Major.\n\nPay before acting. The HP cost cannot be reduced and cannot reduce you to 0 HP. Bonus Actions, Reactions and Free Actions do not multiply. After choosing 4×, your next turn is capped at 2×. Extra turns do not create extra ritual pulses. Conditions and actual action restrictions still apply.\n\nEach shard serves its current bearer. A shard grants no extra HP and no immunity to aging, injury, or the consequences of broken time."
+        },
+        {
+          "id": "bleeding-finale-1209:b195",
+          "kind": "gmNote",
+          "text": "These are the Jasper-scale prices discussed for the reward; the highest levels may be unaffordable at current HP. Higher HP later can make them possible. No additional charge, attunement quest or per-adventure limit is established."
+        },
+        {
+          "id": "bleeding-finale-1209:b196",
+          "kind": "card",
+          "title": "Across Tamriel — GM guidance",
+          "items": [
+            "Time breaks down across Tamriel as soon as the ritual completes; effects are uneven across places and people. The mountain’s existing distortions were the warning, not the limit of the new condition.",
+            "Show effects through travel, food and medicine, separated loved ones, messengers and orders arriving out of sequence. Let people investigate and react. Keep the Dragon Cult, Dagon and other threats distinct; broken time can disrupt their existing plans without making them allies.",
+            "The shards control the bearer’s combat Tempo. They do not automatically synchronize the group, prevent aging, repair the Tower or erase other temporal effects. Do not impose new aging rolls or numerical penalties without an established rule.",
+            "The exact timing of wider manifestations and the Greybeards’ condition remain GM decisions. The campaign continues; do not narrate the end of Tamriel, automatic deaths or a fixed immediate global schedule."
+          ],
+          "open": false
+        },
+        {
+          "id": "bleeding-finale-1209:b208",
+          "kind": "choices",
+          "prompt": "What the party actually does",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:o200",
+              "label": "They reach Esbern at the bronze doors",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b197",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Esbern stands by the bronze doors with his notes open. He looks up as you approach."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:b198",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "How long were you in there?"
+                },
+                {
+                  "id": "bleeding-finale-1209:b199",
+                  "kind": "stop",
+                  "text": "Let the party answer. Esbern experienced a different interval from theirs. Choose and record his elapsed time when this scene is run; the exact number has not been established. If he moved or cannot be here, use his actual position and condition."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:o202",
+              "label": "They reach the den and Mable’s remains",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b201",
+                  "kind": "gmNote",
+                  "text": "Mable and Balthazar remain where events placed them. Let the players check the preserved remains and animal and decide how to honor their burial promise. Do not add a surprise aging roll or decide their condition without established play."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:o207",
+              "label": "They reach Ivarstead and the people can be met",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b203",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "The smell of warm bread reaches the common room. A plate on the counter holds a loaf with green mold across its cut face. Beside it, a second loaf is warm to the touch."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:b204",
+                  "kind": "spoken",
+                  "speaker": "INNKEEPER",
+                  "line": "Klimmek came back this morning."
+                },
+                {
+                  "id": "bleeding-finale-1209:b205",
+                  "kind": "gmNote",
+                  "text": "If Klimmek is present and the actual timeline permits, he says he has been back for days. Treat both accounts as what those people experienced; do not force the party to settle the discrepancy immediately. If a character is absent or events contradict this setup, adapt the same local time discrepancy to people actually present."
+                },
+                {
+                  "id": "bleeding-finale-1209:b206",
+                  "kind": "stop",
+                  "text": "Let the players question them, inspect the food, help, or choose their next destination."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b209",
+          "kind": "exit",
+          "description": "After danger: people, evidence and choices",
+          "targetSceneId": "bleeding-finale-1209:aftermath"
+        },
+        {
+          "id": "bleeding-finale-1209:b210",
+          "kind": "exit",
+          "description": "Return to Esbern and the road",
+          "targetSceneId": "bleeding-finale-1209:close"
         }
       ],
       "enemies": [],
