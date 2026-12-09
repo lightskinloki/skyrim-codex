@@ -1,8 +1,8 @@
 /* Generated content only: build_final_three_rounds.ts. Prior editions remain in the campaign archive. */
 import type { CampaignModule } from "@/types/campaign";
 export const BLEEDING_STAIR_RETURN: CampaignModule = {
-  "id": "bleeding-return:finale-2026-12-09:two-outcomes",
-  "name": "The Bleeding Stair — TONIGHT · 9 December · Both Outcomes",
+  "id": "bleeding-return:finale-2026-12-09:reward",
+  "name": "The Bleeding Stair — TONIGHT · 9 December · Final Rewards",
   "badge": "9 DECEMBER · FINAL THREE ROUNDS",
   "navTitle": "ADDRESS → PICKUP → THREE ROUNDS → OUTCOME → CARE → ROAD",
   "description": "Post-November-30 continuation: Ismara next; shared array 175 remaining (GM recollection); Varon already cured, Nora contact already closed. Three full initiative cycles remain. New edition; prior saves untouched.",
@@ -12,7 +12,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
   "scenes": [
     {
       "id": "bleeding-finale-1209:address",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "00 — Before we start: table address",
       "subtitle": "Read these bullets first, outside the fiction. No clock is running.",
       "kind": "endings",
@@ -72,7 +72,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:pickup",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "01 — Where we actually stopped",
       "subtitle": "Ismara next. 175 shared HP. Three cycles remain. No companion-scene replay.",
       "kind": "opening",
@@ -113,7 +113,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "card",
           "title": "Continuity that stays settled",
           "items": [
-            "GEAR chose the Lanterns because Davinia showed that the useful data was already in his records. Do not reopen his loyalty. Further scan/sample work is a separate reward track.",
+            "GEAR chose the Lanterns through Davinia’s existing-records argument. The Augur recorded and scanned the working: the False Dragonborn route is unlocked regardless of ritual outcome. GEAR and the Augur still need a little more data to synthesize a workable ritual, or the party can pursue the Mysterium Xarxes as another route.",
             "Varon accepted the cure. Nora accepted the contact and received the working; Saijah holds it. Do not stage another offer, ask for renewed consent, refund their earlier costs, or narrate the encounters as unplayed.",
             "Nora saw deterioration. The complete protection/battery mechanism was not clearly disclosed in the recovered play. Explain it only through a present examination or conversation, not as something every character already knew.",
             "Orion took skooma. Preserve his actual dose, effects and time remaining; none is refilled by the real-world break.",
@@ -140,7 +140,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:combat",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "02 — LIVE: three rounds",
       "subtitle": "Keep this open for initiative. Reference cards and both endings are one jump away.",
       "kind": "combat",
@@ -269,12 +269,11 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
               },
               {
                 "id": "bleeding-finale-1209:legacy:return-gear-card",
-                "title": "GEAR — live study",
+                "title": "GEAR and the Augur — recorded working",
                 "items": [
-                  "On GEAR’s actual turn: intact scan Major,6FP,60ft line of sight. Released-anchor scan another Major,6FP. Retrieve an obsidian sample at reach with Minor or accept one from an ally. Study can happen during the fight.",
-                  "Record all three evidence fields. Spend12FP from his current pool. If insufficient, he reports the shortage; use an actual recharge or another agreed solution, not a refill.",
-                  "The party can attack a different anchor during his scan. Intact data remains after that anchor breaks. A released scan after disruption is valid. If every intact anchor is lost first, retain partial data without the full officiant unlock.",
-                  "Scanner benefit: announce actual integrity/DR; next ally attack against that target has Advantage. The study neither repairs nor accelerates the working. Reward: competence for the future Razor procedure, not the answer to the Dwemer disappearance."
+                  "The Augur has recorded and scanned the working. The False Dragonborn route is unlocked regardless of the ritual outcome.",
+                  "GEAR and the Augur still need a little more data and synthesis to make a workable ritual; the precise remaining research is not yet specified. The Mysterium Xarxes is another path to the ritual.",
+                  "The old intact-scan / released-scan / sample checklist is not a gate. Do not charge its FP or actions unless GEAR actually chooses a separate action using his existing abilities."
                 ]
               },
               {
@@ -438,7 +437,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:jasper",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "03 — Jasper: assistant-player reference",
       "subtitle": "Current sheet controls remaining resources. Full costs, action economy and defenses.",
       "kind": "combat",
@@ -501,7 +500,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:needles",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "04 — Needle Swarm: give players these rules",
       "subtitle": "Approved four-needle volley and full control ladder. No redesign tonight.",
       "kind": "combat",
@@ -541,7 +540,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:rules",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "05 — Weather, keepers and actions",
       "subtitle": "Reference only: these pages never restart the encounter.",
       "kind": "combat",
@@ -619,7 +618,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gaelen",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "06 — Gaelen: answer the person in front of him",
       "subtitle": "Short responses on real turns. His help is real; the ritual’s risk is real.",
       "kind": "conversation",
@@ -765,7 +764,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:shutdown",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "07A — Shared zero: the working stops",
       "subtitle": "Immediate, including on the final action of the third round.",
       "kind": "endings",
@@ -883,7 +882,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:completion",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "07B — Third pulse: the ritual completes",
       "subtitle": "Run only at the third full-cycle boundary with shared HP above zero.",
       "kind": "endings",
@@ -996,7 +995,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:withdrawal",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "08 — Retreat, truce or party down",
       "subtitle": "A real exit and real rescues. Neither a forced win nor a surprise TPK.",
       "kind": "endings",
@@ -1102,7 +1101,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:aftermath",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "09 — After danger: give them room",
       "subtitle": "Use the outcome they earned. Then Varon, Nora, evidence and the road.",
       "kind": "resolution",
@@ -1160,7 +1159,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "Nora has just cried through the contact. Ask Orion/Saijah/Alfonso whether they sit with her, look at the sheet or need space. Do not assign their feelings. Varon’s decision needs a present conversation, not a hidden affection check.",
             "If Bjorn needs help, bring that need to a player: Mable’s preserved remains and Balthazar are still in the upper den, and burial in the marsh remains promised. Do not leave them behind when selecting the next road.",
             "Mila and Ylva stay with the company under the established ruling. Do not manufacture defections to repeat the companion argument. Wounds and practical requests can still need attention.",
-            "Actual intact scan/released scan/sample remain obtainable only where physically possible. Give GEAR a chance to take a released reading after shutdown. Keep partial evidence when the full set is impossible."
+            "The Augur’s recording has unlocked the False Dragonborn route regardless of ritual outcome. GEAR and the Augur need a little more data to synthesize a usable ritual, or the party can pursue the Mysterium Xarxes as another route. Do not require the former intact-scan/released-scan/sample checklist."
           ],
           "open": false
         },
@@ -1212,7 +1211,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:varon",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "10 — Varon chooses what comes next",
       "subtitle": "His cure is settled. His future still belongs to him.",
       "kind": "conversation",
@@ -1380,7 +1379,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:nora",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "11 — Nora: keep the notes, stay with her",
       "subtitle": "The contact is over. The working is in Saijah’s satchel. This is the next step, not a second reveal.",
       "kind": "conversation",
@@ -1551,7 +1550,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:hircine",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "12 — Only if Saijah reaches zero",
       "subtitle": "The later 0HP offer from the existing runsheet. Private voice; no automatic transformation.",
       "kind": "scene",
@@ -1642,7 +1641,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:altar",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "13 — After shutdown: the root altar",
       "subtitle": "The later locked Fire B relic choice, after disruption and only if the Talon trade was refused.",
       "kind": "scene",
@@ -1753,103 +1752,45 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gear-reward",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "14 — GEAR: the earned Razor route",
-      "subtitle": "Only after both scans and the sample. The reward opens a route; it does not select the ending.",
+      "subtitle": "The Augur’s recording unlocks the route on either outcome. Further synthesis and materials remain.",
       "kind": "resolution",
       "type": "set-piece",
       "blocks": [
         {
           "id": "bleeding-finale-1209:b173",
-          "kind": "card",
-          "title": "Get the evidence without withholding the scene",
-          "items": [
-            "Intact scan: Major, 6 FP, 60 feet and line of sight to a still-active anchor. Released scan: another Major, 6 FP, same range to the released array/fragments. Actual sample: Minor at reach or an ally’s actual handoff. Spend from GEAR’s actual resources. All three together grant the full officiant competence.",
-            "If the intact scan happened before shutdown, it stays recorded. A released scan after shutdown is valid; take time once immediate danger allows. If no intact reading was ever taken and all intact anchors are gone, preserve partial evidence rather than invent a scan or strip his pre-existing records. Missing evidence is not a new betrayal or loyalty debate.",
-            "The read-aloud below requires a sample actually in his hand and the full comparison completed. With partial evidence instead, GEAR tells a PC: “I need the intact reading to compare it with this.” Let players propose a real surviving source; do not announce the full reward as earned."
-          ],
-          "open": false
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b150",
           "kind": "gmAlert",
-          "text": "GATE: intact scan + released scan + retrieved fragment. Partial data does not grant the full procedure. If something missing remains obtainable, give the party that actual opportunity."
+          "text": "UNLOCKED REGARDLESS OF THE RITUAL OUTCOME. The Augur recorded and scanned the working. The party has the foundational data; do not gate the route behind separate intact/released scans or a fragment."
         },
         {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b151",
+          "id": "bleeding-finale-1209:b174",
           "kind": "readAloud",
           "paragraphs": [
-            "GEAR turns the obsidian fragment between two metal fingers. His lenses shift to the broken surface, then back to you."
+            "GEAR turns toward you. His lenses shift as he speaks."
           ]
         },
         {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b152",
+          "id": "bleeding-finale-1209:b175",
+          "kind": "gmNote",
+          "text": "GEAR and the Augur need a little more data and collaborative synthesis to turn the recorded work into a ritual that will work. The precise additional data and synthesis procedure have not yet been specified: do not invent a mandatory checklist, duration, cost or completed ritual. The Mysterium Xarxes is an alternative way to obtain the ritual. Neither route grants the materials automatically."
+        },
+        {
+          "id": "bleeding-finale-1209:b176",
           "kind": "spoken",
           "speaker": "GEAR",
-          "line": "This is a method for changing the shape of a soul. I can execute the harmonic procedure. The instrument must be Mehrunes’ Razor."
+          "line": "The Augur recorded the working. We have the data. With more study, the Augur and I can use it to make a ritual for the soul."
         },
         {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b153",
-          "kind": "handout",
-          "title": "The earned route — give these terms before any commitment",
-          "text": "GEAR can perform the harmonic soul-carving once you obtain Mehrunes’ Razor. You still need a Lorkhan-touched site and a defining aspect of self named aloud and renounced. No extra Tonal Resonator is required for this route.\nThe carved shape can receive dragon souls and instantly learn Shouts. Permanent costs: −2 maximum HP, −2 maximum FP, −2 Persuasion TN, +2 Intimidation TN. Restoration healing deals1 irreducible damage instead of healing. The named sacrifice is truly lost.\nEvery Shout is Major,0FP, followed by Soul Dissonance on the full d20 table below. This is an available future procedure, not something performed or agreed to tonight."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b154",
+          "id": "bleeding-finale-1209:b177",
           "kind": "stop",
-          "text": "Give the discovery to the players. Ask what they want to examine or compare. GEAR does not decide they should become False Dragonborn."
+          "text": "Let the players ask questions and decide whether to pursue the work. They may instead seek the Mysterium Xarxes. This is an available path, not a transformation already performed."
         },
         {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b163",
-          "kind": "choices",
-          "prompt": "What they ask / decide",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b160",
-              "label": "Can it make us Dragonborn?",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b155",
-                  "kind": "spoken",
-                  "speaker": "GEAR",
-                  "line": "It can reproduce the shape required to receive a dragon’s soul. The original soul must be cut to make that shape."
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b156",
-                  "kind": "gmNote",
-                  "text": "Practical officiant competence, not prophecy or a discovery about his own core. Explain ALL costs before consent. He has not acquired the Razor or learned its current location. This route has no extra Tonal Resonator prerequisite."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b161",
-              "label": "What does it cost?",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b157",
-                  "kind": "gmNote",
-                  "text": "Give the whole handout in plain GM language before anyone chooses. Permanent costs are not hidden behind a further question."
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b158",
-                  "kind": "handout",
-                  "title": "The carved soul — what choosing it means",
-                  "text": "Required: Mehrunes’ Razor; a Lorkhan-touched site (Lunar Forge, Underforge, or Atronach Stone on the appropriate night); a defining aspect of self named aloud and renounced. GEAR can perform the harmonic procedure after this earned study.\nBoon: absorb slain dragon souls and instantly learn Shouts from Word Walls/the Elder Scroll. This is a forged soul, not proof of Akatosh’s selection.\nPermanent costs: −2 maximum HP; −2 maximum FP; −2 Persuasion TN; +2 Intimidation TN. Restoration healing deals1 irreducible damage INSTEAD of healing. The defining sacrifice is truly lost.\nA Shout is Major,0FP, immediately followed by the Soul Dissonance d20 backlash. The full table is below. This opens a future option; listening is not consent."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b162",
-              "label": "They want a different application / decline",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b159",
-                  "kind": "gmNote",
-                  "text": "Hear the proposal. GEAR can compare relevant data without solving every metaphysical problem. Record the experiment. Existing Resonator quests still provide their own capabilities. The earned route stays available if they decline it now. No compulsory sacrifice."
-                }
-              ]
-            }
-          ]
+          "id": "bleeding-finale-1209:b178",
+          "kind": "handout",
+          "title": "The False Dragonborn — established requirements and costs",
+          "text": "The ritual requires Mehrunes’ Razor, a Lorkhan-touched site and a defining aspect of self named aloud and renounced. The Augur and GEAR must synthesize their method using a little more data; the Mysterium Xarxes is another way to obtain the ritual.\n\nA completed forgery can absorb dragon souls and learn Shouts. The established costs are −2 maximum HP, −2 maximum FP, −2 Persuasion TN, +2 Intimidation TN, and Restoration healing deals 1 irreducible damage instead of healing. The named sacrifice is lost. Each Shout uses a Major, costs 0 FP and is followed by a roll on the Soul Dissonance table. Explain the terms before anyone commits."
         },
         {
           "id": "bleeding-finale-1209:legacy:bleeding-return:b164",
@@ -1879,12 +1820,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           ]
         },
         {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b165",
-          "kind": "gmNote",
-          "text": "Gaelen’s current character document specifies real care on a replaced non-mortal substrate. Do not portray him as emotionless from older ritual language. This reward grants no authority to carve an unwilling person."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b166",
+          "id": "bleeding-finale-1209:b179",
           "kind": "exit",
           "description": "Return to aftermath; choose the earned outcome",
           "targetSceneId": "bleeding-finale-1209:aftermath"
@@ -1900,14 +1836,14 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:greybeards",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "15 — After shutdown: the Greybeards",
       "subtitle": "Run only after successful disruption. The inner stair preserves the vault secret.",
       "kind": "resolution",
       "type": "set-piece",
       "blocks": [
         {
-          "id": "bleeding-finale-1209:b174",
+          "id": "bleeding-finale-1209:b180",
           "kind": "gmAlert",
           "text": "SUCCESS ONLY: use after actual shutdown, not after completion. Do not declare the masters dead on the failure branch; their condition remains to be learned."
         },
@@ -2006,7 +1942,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "title": "What they actually leave with",
           "items": [
             "One AP each for completing FireB, once. Sanctuary and scholarship offered. Actual collected inert shards/samples. No automatic Grimoire, graft-ring,1400gold, Razor, or ancestral armor.",
-            "GEAR knowledge only if earned; relic power only if dedicated; Hircine trade only if chosen; Jasper death only if it occurred. Preserve actual defectors, captives, and survivors.",
+            "The Augur’s recording unlocks the False Dragonborn route either way; further data and synthesis remain; relic power only if dedicated; Hircine trade only if chosen; Jasper death only if it occurred. Preserve actual defectors, captives, and survivors.",
             "Mable’s burial remains owed. Bjorn’s old armor is at home in Windstad/Morthal, not this vault. Decide with the party how they keep the promise.",
             "The Throat is staunched; Eldergleam continues. Do not undo all temporal aging or declare the province healed. Varon’s actual cure and chosen future are recorded in V1/V2; do not reset his pain after treatment. Valerius’s Ring hears what Orion hears; record actual disclosures, not private events outside earshot."
           ]
@@ -2028,43 +1964,43 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:close",
-      "moduleId": "bleeding-return:finale-2026-12-09:two-outcomes",
+      "moduleId": "bleeding-return:finale-2026-12-09:reward",
       "title": "16 — Esbern, the promises and the road",
       "subtitle": "Close on actual results and player intentions. Do not force the next adventure.",
       "kind": "resolution",
       "type": "set-piece",
       "blocks": [
         {
-          "id": "bleeding-finale-1209:b175",
+          "id": "bleeding-finale-1209:b181",
           "kind": "gmNote",
           "text": "Stage this when they actually reach Esbern at the bronze doors. If he has moved through play, use that position. Success and failure both reach this conversation if survivors get out."
         },
         {
-          "id": "bleeding-finale-1209:b176",
+          "id": "bleeding-finale-1209:b182",
           "kind": "readAloud",
           "paragraphs": [
             "Esbern stands beside his notes at the bronze doors. He looks toward the undercroft, then counts the people coming back."
           ]
         },
         {
-          "id": "bleeding-finale-1209:b177",
+          "id": "bleeding-finale-1209:b183",
           "kind": "spoken",
           "speaker": "ESBERN",
           "line": "What happened in there?"
         },
         {
-          "id": "bleeding-finale-1209:b178",
+          "id": "bleeding-finale-1209:b184",
           "kind": "stop",
           "text": "Let the players report it. If a PC died, give their player room. Do not interrupt a farewell to deliver a hook."
         },
         {
-          "id": "bleeding-finale-1209:b179",
+          "id": "bleeding-finale-1209:b185",
           "kind": "spoken",
           "speaker": "ESBERN",
           "line": "I still need the Dragonstone. Without that map, I’m guessing at graves."
         },
         {
-          "id": "bleeding-finale-1209:b180",
+          "id": "bleeding-finale-1209:b186",
           "kind": "gmNote",
           "text": "Bleak Falls remains a continuing story objective, not a newly expiring emergency. His request does not move the party. Burial, rest, companion research and other urgent obligations remain real choices."
         },
@@ -2094,7 +2030,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           ]
         },
         {
-          "id": "bleeding-finale-1209:b181",
+          "id": "bleeding-finale-1209:b187",
           "kind": "list",
           "title": "SAVE THE ACTUAL ENDING",
           "items": [
@@ -2102,17 +2038,17 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
             "Gaelen and Jasper: alive/dead/escaped/captured; actual keeper survivors; actual deaths and rescues. No automatic return of a dead NPC.",
             "Each sheet: current HP/FP, needles, paralysis and other conditions, spent powers/absorptions/potions, active substances, actual aging. Use the existing save/export; do not press Reset encounter.",
             "Varon: permanent cure, 3 total Minors, Stage 0/practice earned, stay/leave/open and how the company treated him. Nora: working holder, Augur contact, observed findings, next research promise; no invented parent rescue.",
-            "GEAR: intact/released/sample each separate; officiant competence only if earned. Saijah: altar dedication/trade only if actually chosen. AP once on success only; collected loot only.",
+            "False Dragonborn route unlocked by the Augur’s recording in either outcome; record remaining data and synthesis work, or the Mysterium Xarxes route. Saijah: altar dedication/trade only if actually chosen. AP once on success only; collected loot only.",
             "Mable/Balthazar/Mila and all companions accounted for. Burial promise, rest location, player-chosen next intention. New prep is not entered as played canon."
           ]
         },
         {
-          "id": "bleeding-finale-1209:b182",
+          "id": "bleeding-finale-1209:b188",
           "kind": "stop",
           "text": "Ask each player for a final action or next-session intention. End once those actions and the actual saves are recorded. The campaign continues beyond this ritual."
         },
         {
-          "id": "bleeding-finale-1209:b183",
+          "id": "bleeding-finale-1209:b189",
           "kind": "exit",
           "description": "End tonight. Preserve the outcome and prepare the destination they actually chose."
         }
