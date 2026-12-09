@@ -169,17 +169,20 @@ onUpdateCharacter({ ...character, usedAbilities: newUsed });
 ## Current State
 
 **Current session edition — 2026-12-09:** `src/data/bleedingStairReturn.ts`
-exports `bleeding-return:finale-2026-12-09`, titled
-"The Bleeding Stair — TONIGHT · 9 December · Three Rounds".
+exports `bleeding-return:finale-2026-12-09:companions`, titled
+"The Bleeding Stair — TONIGHT · 9 December · Three Rounds · Companions".
 This supersedes the November library editions below, which are historical.
 The approved table address opens the module. Pickup: Ismara next,175 shared
 array HP (GM recollection), three full initiative cycles remaining. Varon's
 cure and Nora's parental contact are already played; do not replay them.
 The final sequence is explicitly self-sustaining unless shared HP reaches0.
 The countdown field is manual; Advance round does not decrement it.
-18 native scenes; typecheck/build and isolated-browser navigation/persistence
+22 native scenes, including expanded Bjorn/Mila/Ylva aftermath and Varon's first
+small shape-change experiment. Existing combat block/field IDs stay stable;
+distinct module name/id prevents overwriting an already-adopted older edition.
+Typecheck/build and isolated-browser navigation/persistence
 checks passed. Existing user saves and combat engine are untouched.
-Campaign source: `build_final_three_rounds.ts`, portable Final Three Rounds
+Campaign source: `build_final_three_rounds.ts` + `build_companion_aftermath.ts`, portable Final Three Rounds
 module, and `TONIGHT - DECEMBER 9 GM PREP.txt` in choice gate3.
 User explicitly requested publication to main so this can run on the hosted
 app. Do not leave requested session delivery sequestered to localhost.
