@@ -1,10 +1,10 @@
 /* Generated content only: build_final_three_rounds.ts. Prior editions remain in the campaign archive. */
 import type { CampaignModule } from "@/types/campaign";
 export const BLEEDING_STAIR_RETURN: CampaignModule = {
-  "id": "bleeding-return:finale-2026-12-09:aftermath",
-  "name": "The Bleeding Stair — TONIGHT · 9 December · Finale & Aftermath",
-  "badge": "9 DECEMBER · FINAL THREE ROUNDS",
-  "navTitle": "ADDRESS → PICKUP → THREE ROUNDS → OUTCOME → CARE → ROAD",
+  "id": "bleeding-return:finale-2026-12-09:three-fires",
+  "name": "The Bleeding Stair — TONIGHT · 9 December · Finale, Aftermath & Three Fires",
+  "badge": "9 DECEMBER · FINALE & NEXT GATE",
+  "navTitle": "ADDRESS → PICKUP → THREE ROUNDS → OUTCOME → CARE → THREE FIRES",
   "description": "Post-November-30 continuation: Ismara next; shared array 175 remaining (GM recollection); Varon already cured, Nora contact already closed. Three full initiative cycles remain. New edition; prior saves untouched.",
   "sourcePath": "C:\\Users\\fbrown\\Projects\\Frogs-5-skyrim\\Toryggs legacy\\Adventure modules\\choice gate 3\\The Bleeding Stair - Final Three Rounds.module.json",
   "schemaVersion": 2,
@@ -12,7 +12,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
   "scenes": [
     {
       "id": "bleeding-finale-1209:address",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "00 — Before we start: table address",
       "subtitle": "Read these bullets first, outside the fiction. No clock is running.",
       "kind": "endings",
@@ -72,7 +72,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:pickup",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "01 — Where we actually stopped",
       "subtitle": "Ismara next. 175 shared HP. Three cycles remain. No companion-scene replay.",
       "kind": "opening",
@@ -140,7 +140,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:combat",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "02 — LIVE: three rounds",
       "subtitle": "Keep this open for initiative. Reference cards and both endings are one jump away.",
       "kind": "combat",
@@ -465,7 +465,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:jasper",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "03 — Jasper: assistant-player reference",
       "subtitle": "Current sheet controls remaining resources. Full costs, action economy and defenses.",
       "kind": "combat",
@@ -528,7 +528,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:needles",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "04 — Needle Swarm: give players these rules",
       "subtitle": "Approved four-needle volley and full control ladder. No redesign tonight.",
       "kind": "combat",
@@ -568,7 +568,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:rules",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "05 — Weather, keepers and actions",
       "subtitle": "Reference only: these pages never restart the encounter.",
       "kind": "combat",
@@ -646,7 +646,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gaelen",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "06 — Gaelen: answer the person in front of him",
       "subtitle": "Short responses on real turns. His help is real; the ritual’s risk is real.",
       "kind": "conversation",
@@ -810,7 +810,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:bjorn-turn",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "06A — Gaelen’s turn: Bjorn",
       "subtitle": "Loss, Mila, and the people he is protecting now.",
       "kind": "conversation",
@@ -885,7 +885,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:mila-turn",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "06B — Gaelen’s turn: Mila",
       "subtitle": "Her questions concern the people she loves.",
       "kind": "conversation",
@@ -965,7 +965,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:ylva-turn",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "06C — Gaelen’s turn: Ylva",
       "subtitle": "The hunt, judgment, and Alfonso’s acceptance.",
       "kind": "conversation",
@@ -1068,7 +1068,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:shutdown",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "07A — Shared zero: the working stops",
       "subtitle": "Immediate, including on the final action of the third round.",
       "kind": "endings",
@@ -1210,7 +1210,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:completion",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "07B — Third pulse: the ritual completes",
       "subtitle": "Run only at the third full-cycle boundary with shared HP above zero.",
       "kind": "endings",
@@ -1430,7 +1430,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:fractured-time",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "07C — Completion: the shards and broken time",
       "subtitle": "Use only after the ritual completes. The reward and the global consequence both endure.",
       "kind": "resolution",
@@ -1619,7 +1619,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:withdrawal",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "08 — Retreat, truce or party down",
       "subtitle": "A real exit and real rescues. Neither a forced win nor a surprise TPK.",
       "kind": "endings",
@@ -1725,7 +1725,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:aftermath",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "09 — After danger: give them room",
       "subtitle": "The danger has actually ended. Give the result room, then let players choose their next action.",
       "kind": "resolution",
@@ -1975,7 +1975,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:varon",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "10 — Varon chooses what comes next",
       "subtitle": "The permanent cure is already real. Let a player share the relief and his next choice.",
       "kind": "conversation",
@@ -2329,7 +2329,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:nora",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "11 — Nora: keep the notes, stay with her",
       "subtitle": "The contact is over. The working is in Saijah’s satchel. This is the next step, not a second reveal.",
       "kind": "conversation",
@@ -2612,7 +2612,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:hircine",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "12 — Only if Saijah reaches zero",
       "subtitle": "The later 0HP offer from the existing runsheet. Private voice; no automatic transformation.",
       "kind": "scene",
@@ -2703,7 +2703,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:altar",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "13 — After shutdown: the root altar",
       "subtitle": "The later locked Fire B relic choice, after disruption and only if the Talon trade was refused.",
       "kind": "scene",
@@ -2824,7 +2824,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gear-reward",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "14 — GEAR: the earned Razor route",
       "subtitle": "The Augur’s recording unlocks the route on either outcome. Further synthesis and materials remain.",
       "kind": "resolution",
@@ -2957,7 +2957,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:esbern-reunion",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "09B — At the bronze doors: Esbern",
       "subtitle": "First physical reunion on the way out; hear the report before planning the road.",
       "kind": "conversation",
@@ -3176,7 +3176,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:den-return",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "09C — The upper den: Mable and Balthazar",
       "subtitle": "Recover the people and belongings they promised to bring home.",
       "kind": "conversation",
@@ -3405,7 +3405,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:greybeards",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "15 — After shutdown: the Greybeards",
       "subtitle": "Run only after successful disruption. The inner stair preserves the vault secret.",
       "kind": "resolution",
@@ -3596,7 +3596,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:greybeards-completion",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "15B — Completion: High Hrothgar remains",
       "subtitle": "Only if the party actually returns to the monastery. No evacuation.",
       "kind": "conversation",
@@ -3794,7 +3794,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:close",
-      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
       "title": "16 — Before the descent: what they are carrying forward",
       "subtitle": "Their next destination and present arrangements. The session does not end here automatically.",
       "kind": "resolution",
@@ -3939,7 +3939,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
         {
           "id": "bleeding-finale-1209:after249",
           "kind": "gmAlert",
-          "text": "PREPARATION HANDOFF, NOT AN IN-FICTION ENDING: the descent and individual introspection moments are the next writing pass. The GM specifically permits narrated PC feelings for that descent sequence only. No character’s feelings, actions or conclusion are prescribed by this aftermath. Do not read this production note to the players."
+          "text": "DESCENT HANDOFF: individual introspection remains a separate writing pass. The GM permits narrated PC feelings for that descent sequence only. Scene17 supplies the choice gate AFTER the party actually descends; its link does not narrate the journey, grant a rest, or require arriving at an intact inn. If tonight stops before that, preserve their actual position."
         },
         {
           "id": "bleeding-finale-1209:after250",
@@ -3956,7 +3956,413 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
         {
           "id": "bleeding-finale-1209:after252",
           "kind": "exit",
-          "description": "Continue into the descent when its next prepared sequence is ready. If play stops here voluntarily, save the actual state without granting a rest."
+          "description": "After playing the descent: the next Three Fires at the first road stop",
+          "targetSceneId": "bleeding-finale-1209:three-fires"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:three-fires",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
+      "title": "17 — At the foot: three messages",
+      "subtitle": "Deliver every essential hook openly before asking for a destination.",
+      "kind": "conversation",
+      "type": "social",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:gate1",
+          "kind": "gmNote",
+          "text": "WHEN: after the actual descent, at the first road stop near Ivarstead. The party left their crystal cart in the stable; let them deal with its actual condition and the surviving townspeople before a road decision. Chapter26 leaves the inn barricaded and its residents endangered, not a functioning safe tavern. Do not restore the town, revive residents, or pronounce unseen deaths to stage this scene. If they bypass the village, meet the courier at their next real road stop. If they remain at High Hrothgar, defer delivery until actual contact with a messenger."
+        },
+        {
+          "id": "bleeding-finale-1209:gate2",
+          "kind": "gmNote",
+          "text": "NEW DELIVERY PREP: one ordinary travelling courier, Nord, carries two circulated appeals and a sealed letter for Davinia. The appeals are road-post notices meant to reach armed help and mages, not letters whose senders somehow knew the party was in a secret vault. The personal letter was routed toward the Lanterns’ last reported road, Ivarstead. The courier has stayed below the mountain and knows nothing of the ritual, its outcome, or the vault. Play the meeting as a road encounter, not three messengers materializing together."
+        },
+        {
+          "id": "bleeding-finale-1209:gate3",
+          "kind": "readAloud",
+          "paragraphs": [
+            "A courier lowers a leather satchel onto the ground and pulls out a bundle of folded papers. Two sheets have been copied in several hands. A third is sealed, with Davinia’s name across the front."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate4",
+          "kind": "spoken",
+          "speaker": "COURIER — Nord",
+          "line": "Are you the Obsidian Lanterns? I have a letter for Davinia. And these are going to anyone who can help."
+        },
+        {
+          "id": "bleeding-finale-1209:gate5",
+          "kind": "stop",
+          "text": "Let a player answer and choose whether to take the papers. No delivery fee, recognition roll, arrest, or forced disclosure of Esbern. If they conceal their identity, the public appeals are still offered; the personal letter can be delivered privately after the addressee identifies herself. Do not open or confiscate a PC’s letter for them."
+        },
+        {
+          "id": "bleeding-finale-1209:gate6",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The courier opens the first copied sheet."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate7",
+          "kind": "spoken",
+          "speaker": "COURIER — Nord",
+          "line": "Markarth is asking for fighters. An army of dead men is coming against the city. The gate watch says they need help holding the approach."
+        },
+        {
+          "id": "bleeding-finale-1209:gate8",
+          "kind": "handout",
+          "title": "READ ALOUD — circulated appeal from Markarth’s gate watch",
+          "text": "To those who can carry arms: Markarth needs help. Armed dead are advancing against the city. Bring fighters, healers, and supplies to the gates. Ask for the watch officer and report what you have seen on the roads. The gates were held when this dispatch left us."
+        },
+        {
+          "id": "bleeding-finale-1209:gate9",
+          "kind": "stop",
+          "text": "Pause for the players’ first reaction. The concrete job is to reach Markarth and help defend the city. The report establishes an active siege threat, not a city already lost. No check is required to receive the location, danger, or request."
+        },
+        {
+          "id": "bleeding-finale-1209:gate10",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The second sheet has the College of Winterhold written across its heading."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate11",
+          "kind": "spoken",
+          "speaker": "COURIER — Nord",
+          "line": "This one asks for mages. The College is restricting entry. They’re having disturbances around the Eye of Magnus, and someone inside is asking for outside help."
+        },
+        {
+          "id": "bleeding-finale-1209:gate12",
+          "kind": "handout",
+          "title": "READ ALOUD — an apprentice’s copied appeal",
+          "text": "To mages who can reach Winterhold: please come to the College. Entry is being restricted. Ancano is interfering, and the disturbances around the Eye of Magnus are getting worse. We need someone from outside to find what is happening. Come to the College bridge and ask to speak with the mages inside. Send help before the restrictions become a complete closure. — An apprentice of the College of Winterhold"
+        },
+        {
+          "id": "bleeding-finale-1209:gate13",
+          "kind": "stop",
+          "text": "Give Nora’s companions and the players room to respond. This is evidence of a crisis to investigate. The apprentice does not know Sildonia’s identity, her Seed, or the hidden plan; do not read those secrets aloud. Ancano’s interference and the Dawn infiltration are distinct, not a newly invented alliance."
+        },
+        {
+          "id": "bleeding-finale-1209:gate21",
+          "kind": "choices",
+          "prompt": "The personal letter — preserve the recipient’s control",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:gate-o17",
+              "label": "Davinia / her current controller accepts and opens it",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate14",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "The letter is signed Valerius Caelus."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:gate15",
+                  "kind": "handout",
+                  "title": "FOR DAVINIA’S PLAYER — Valerius’s summons",
+                  "text": "Davinia,\n\nYou will be at the Blue Palace, in Solitude, by the eighth of Sun’s Height. Bring Orion. We have matters to settle before my coronation.\n\nValerius Caelus"
+                },
+                {
+                  "id": "bleeding-finale-1209:gate16",
+                  "kind": "stop",
+                  "text": "Give this text privately if the player wants privacy. She chooses what to share and how to answer. This repeats the existing preparation’s date; it does not establish how many days remain or claim that every prior audience line was spoken at the table. Do not tell the rest of the party the letter’s contents against her decision."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:gate-o20",
+              "label": "They refuse it / the recipient keeps it sealed",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate18",
+                  "kind": "spoken",
+                  "speaker": "COURIER — Nord",
+                  "line": "It’s from Valerius Caelus. For Davinia, at the Blue Palace in Solitude."
+                },
+                {
+                  "id": "bleeding-finale-1209:gate19",
+                  "kind": "stop",
+                  "text": "That spoken delivery instruction supplies the destination and sender without forcing the seal or revealing private terms. The unopened letter remains available. Refusal neither accepts his terms nor triggers instant punishment. If they decline possession altogether, record that rather than putting it in a satchel invisibly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate22",
+          "kind": "gmNote",
+          "text": "Say this plainly if the private letter remains private: “The third lead is Valerius calling Davinia to Solitude. Its terms are hers to disclose.” All three destinations are now available to the table without forcing private information into public speech."
+        },
+        {
+          "id": "bleeding-finale-1209:gate32",
+          "kind": "choices",
+          "prompt": "If they question the courier",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:gate-o25",
+              "label": "How did you find us? / did you climb?",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate23",
+                  "kind": "spoken",
+                  "speaker": "COURIER — Nord",
+                  "line": "I was sent toward Ivarstead. I’ve stayed below the mountain."
+                },
+                {
+                  "id": "bleeding-finale-1209:gate24",
+                  "kind": "gmNote",
+                  "text": "A normal route inquiry, not supernatural tracking. No knowledge of the secret door, exact party positions, private conversations, or current ritual result."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:gate-o28",
+              "label": "How fresh is this? / who is responsible?",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate26",
+                  "kind": "spoken",
+                  "speaker": "COURIER — Nord",
+                  "line": "I carried the papers. I haven’t seen either place myself."
+                },
+                {
+                  "id": "bleeding-finale-1209:gate27",
+                  "kind": "gmNote",
+                  "text": "Distinguish dispatch from eyewitness. No invented casualty figures, exact army strength, travel-day deadline, or hidden villain’s name. The date on Valerius’s letter is the established eighth of Sun’s Height; compare it to the actual campaign calendar, not today’s real date. If time broke, dates and transit intervals warrant verification; they do not make the threats disappear."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:gate-o31",
+              "label": "Can you carry a reply?",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate29",
+                  "kind": "spoken",
+                  "speaker": "COURIER — Nord",
+                  "line": "Write the name and where it needs to go."
+                },
+                {
+                  "id": "bleeding-finale-1209:gate30",
+                  "kind": "stop",
+                  "text": "Let them compose the actual reply and choose its recipient. Carrying a letter grants no guaranteed immediate arrival, audience, truce, reinforcements or resolution of a distant crisis. Record what is sent; no invented fee gates tonight’s decision."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate33",
+          "kind": "card",
+          "title": "GM TRUTH — what is behind these reports, not information the courier possesses",
+          "items": [
+            "MARKARTH: Otar the Mad’s draugr siege; the Namira coven gives Alfonso a separate personal lead in the Reach. The dispatch neither identifies Otar nor exposes the coven. Discover those through the selected adventure.",
+            "WINTERHOLD: Sildonia the Chanter is a covert visiting researcher, targeting the Eye with the Seed of Unraveling. Ancano’s separate Thalmor interference supplies cover. Do not announce her identity, give the Eye to the party, or assert the College is already in the Deadlands.",
+            "SOLITUDE: Valerius wants the Caelus claim and political control, with the Jagged Crown part of his ambitions. He does not learn the Crown’s Namira nature through this letter. His actual prior audience and what Ismara disclosed remain whatever play established. No new enthrallment of Elisif or completed coronation is declared here.",
+            "These arrivals activate the next planned Rising Tides gate; they are authored future preparation, not proof the events happened before the current fight. Mountain success/failure does not silently resolve these independent threats."
+          ],
+          "open": false
+        },
+        {
+          "id": "bleeding-finale-1209:gate34",
+          "kind": "exit",
+          "description": "All three messages delivered: the fourth road and the choice",
+          "targetSceneId": "bleeding-finale-1209:next-road"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:next-road",
+      "moduleId": "bleeding-return:finale-2026-12-09:three-fires",
+      "title": "18 — Three Fires, and the Dragonstone",
+      "subtitle": "Let them make an informed next-road choice. Save their answer, not an unplayed adventure.",
+      "kind": "resolution",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:gate35",
+          "kind": "gmNote",
+          "text": "Run after the three reports, once immediate shelter, wounds, residents and transport have been addressed. Do not bury the decision under unrelated NPC scenes. All three hooks were delivered in17; repeat their gist freely if distracted play interrupted them. If Esbern is still concealed, deliver his line privately to a present PC rather than making him expose himself to the courier."
+        },
+        {
+          "id": "bleeding-finale-1209:gate36",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The two appeals lie beside the map. Markarth is west. Winterhold is on the northern coast. Solitude lies farther to the northwest."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate37",
+          "kind": "spoken",
+          "speaker": "ESBERN",
+          "line": "I still need the Dragonstone from Bleak Falls Barrow. Bring it back, and I can start mapping the dragon graves."
+        },
+        {
+          "id": "bleeding-finale-1209:gate38",
+          "kind": "readAloud",
+          "tag": "GM — state the available choice plainly",
+          "paragraphs": [
+            "You have three new calls for help: the siege at Markarth, the trouble at the College, and Valerius’s summons to Solitude. Bleak Falls Barrow is still available as a fourth road, to recover the Dragonstone for Esbern.",
+            "You can also answer a letter, make arrangements for Mable, seek shelter, or propose another plan. What do you want to do next?"
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate39",
+          "kind": "stop",
+          "text": "Hear each player. Their current resources, wounds, Mable’s burial, Varon’s actual decision, and promises to Nora remain part of the plan. Esbern’s commission is continuing, not a new expiry timer. Do not force a four-button vote or settle a divided group for them."
+        },
+        {
+          "id": "bleeding-finale-1209:gate55",
+          "kind": "choices",
+          "prompt": "The road they actually choose",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:gate-o42",
+              "label": "Markarth — The Siege of the Reach",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate40",
+                  "kind": "readAloud",
+                  "tag": "GM — confirm the practical objective",
+                  "paragraphs": [
+                    "Your next destination is Markarth. The appeal asks you to reach the gates, contact the watch officer, and help hold the city against the dead."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:gate41",
+                  "kind": "stop",
+                  "text": "Ask who prepares the route, what reply they send, and how they handle supplies, the casket and their companions. Record MARKARTH. End tonight on that real commitment; this gate does not contain the siege adventure or narrate an automatic safe arrival."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:gate-o45",
+              "label": "Winterhold — The Silent Academy",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate43",
+                  "kind": "readAloud",
+                  "tag": "GM — confirm the practical objective",
+                  "paragraphs": [
+                    "Your next destination is the College of Winterhold. The appeal asks you to reach the bridge, make contact, and investigate what is happening around the Eye of Magnus."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:gate44",
+                  "kind": "stop",
+                  "text": "Let them choose whom to contact, whether to use the Augur if available, and what evidence or preparations to bring. Nora may participate; neither her mastery nor accepting the appeal solves the crisis. Record WINTERHOLD, and any actual remote contact separately. No forced seizure of the Eye or revelation of the infiltrator."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:gate-o48",
+              "label": "Solitude — The Blood of a Prince",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate46",
+                  "kind": "readAloud",
+                  "tag": "GM — confirm the practical objective",
+                  "paragraphs": [
+                    "Your next destination is Solitude. The summons points to the Blue Palace. You decide whether you are answering it, investigating it, or approaching on your own terms."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:gate47",
+                  "kind": "stop",
+                  "text": "Ask Davinia’s current controller and Orion what they disclose and intend. Record SOLITUDE and their plan. Agreement to travel is not consent to enthrallment, marriage, surrender of a Crown, or a Vampire Lord transformation. Check the eighth of Sun’s Height against the actual calendar; invent no replacement ultimatum or instant punishment."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:gate-o51",
+              "label": "Bleak Falls — the continuing Dragonstone commission",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate49",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "Bring me the stone. Keep it whole."
+                },
+                {
+                  "id": "bleeding-finale-1209:gate50",
+                  "kind": "stop",
+                  "text": "Record BLEAK FALLS and the route toward Riverwood/barrow. Preserve Esbern’s actual escort or staying arrangement. There is no new automatic theft, expiry, despair/death, or main-quest cancellation for taking another road first. The new crises remain live; choosing the stone is not secretly choosing to lose it."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:gate-o54",
+              "label": "Rest, burial, replies, split plans, or another destination",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:gate52",
+                  "kind": "stop",
+                  "text": "Ask for the actual first destination and practical arrangements. Record the choice in their words. The appeals remain known. A pause to care for someone is not an automatic ignored-fire catastrophe; a split party is not teleported between cities. Prepare the actual journeys and any allies they contact."
+                },
+                {
+                  "id": "bleeding-finale-1209:gate53",
+                  "kind": "gmNote",
+                  "text": "If they ask whether Krusp can help: a real message/request can be sent. Do not grant instant acceptance or invent a new report about Danica’s condition. Their existing contact, location and injuries must be preserved. The GM’s offscreen assignment is separate from information the Lanterns receive."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate56",
+          "kind": "card",
+          "title": "GM ONLY — consequence handoff",
+          "items": [
+            "This is the next triage gate: party chooses; Krusp’s actual available team can take another; an unattended crisis can escalate. Record assignments before advancing them. Do not read the hidden matrix or promise the players every city survives until they get there.",
+            "Roadmap outcomes to prepare, not already-played news: unattended Markarth can fall and its silver mines be seized; the College infiltration can corrupt the Eye and advance the Unmaking; Valerius can consolidate control of Solitude. No casualty, enthrallment, injury or city fall is applied just for selecting a button.",
+            "Krusp’s roadmap intervention costs are source planning, not a completed event: Reach defense breaks his sword; College intervention blinds Celestine; the Solitude investigation reveals the vampire court and repels him. Reconcile his actual roster and prior attrition before using any cost. Never retroactively move the True Wardens out of an established job.",
+            "If Bleak Falls is chosen as the fourth road, do not pretend it extinguishes one of the three new fires. Record which new crisis receives available outside aid and which remain unattended, then prepare their escalation deliberately. Do not fabricate a fresh precise deadline tonight.",
+            "Real-world weeks do not advance fictional weeks. If the Tower ritual completed, time is uneven: use actual observed/report intervals and keep each faction’s goals distinct. A letter’s uncertainty invites verification, not a retroactive automatic loss."
+          ],
+          "open": false
+        },
+        {
+          "id": "bleeding-finale-1209:gate57",
+          "kind": "list",
+          "title": "SAVE BEFORE ENDING",
+          "items": [
+            "Chosen destination, first practical stop, route and who travels together. The decision earns no new AP or automatic rest.",
+            "Which reports were delivered; who holds each paper; whether Davinia opened/shared the private letter; actual replies sent and recipients.",
+            "Actual ritual outcome and persistent injuries/resources; Mable’s casket and Balthazar; the crystal cart’s actual recovery; Nora’s notes and Varon’s decision.",
+            "Unchosen threats remain preparation until their actual offscreen developments are resolved. Next session opens on the road/scene the players really chose."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:gate58",
+          "kind": "exit",
+          "description": "Reread a message / answer questions",
+          "targetSceneId": "bleeding-finale-1209:three-fires"
+        },
+        {
+          "id": "bleeding-finale-1209:gate59",
+          "kind": "exit",
+          "description": "End after the actual decision and saves. Prepare the chosen adventure; no forced departure cutscene."
         }
       ],
       "enemies": [],
