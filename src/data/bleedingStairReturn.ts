@@ -1,8 +1,8 @@
 /* Generated content only: build_final_three_rounds.ts. Prior editions remain in the campaign archive. */
 import type { CampaignModule } from "@/types/campaign";
 export const BLEEDING_STAIR_RETURN: CampaignModule = {
-  "id": "bleeding-return:finale-2026-12-09:ready",
-  "name": "The Bleeding Stair — TONIGHT · 9 December · Finale Ready",
+  "id": "bleeding-return:finale-2026-12-09:aftermath",
+  "name": "The Bleeding Stair — TONIGHT · 9 December · Finale & Aftermath",
   "badge": "9 DECEMBER · FINAL THREE ROUNDS",
   "navTitle": "ADDRESS → PICKUP → THREE ROUNDS → OUTCOME → CARE → ROAD",
   "description": "Post-November-30 continuation: Ismara next; shared array 175 remaining (GM recollection); Varon already cured, Nora contact already closed. Three full initiative cycles remain. New edition; prior saves untouched.",
@@ -12,7 +12,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
   "scenes": [
     {
       "id": "bleeding-finale-1209:address",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "00 — Before we start: table address",
       "subtitle": "Read these bullets first, outside the fiction. No clock is running.",
       "kind": "endings",
@@ -72,7 +72,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:pickup",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "01 — Where we actually stopped",
       "subtitle": "Ismara next. 175 shared HP. Three cycles remain. No companion-scene replay.",
       "kind": "opening",
@@ -140,7 +140,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:combat",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "02 — LIVE: three rounds",
       "subtitle": "Keep this open for initiative. Reference cards and both endings are one jump away.",
       "kind": "combat",
@@ -465,7 +465,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:jasper",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "03 — Jasper: assistant-player reference",
       "subtitle": "Current sheet controls remaining resources. Full costs, action economy and defenses.",
       "kind": "combat",
@@ -528,7 +528,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:needles",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "04 — Needle Swarm: give players these rules",
       "subtitle": "Approved four-needle volley and full control ladder. No redesign tonight.",
       "kind": "combat",
@@ -568,7 +568,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:rules",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "05 — Weather, keepers and actions",
       "subtitle": "Reference only: these pages never restart the encounter.",
       "kind": "combat",
@@ -646,7 +646,7 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:gaelen",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "06 — Gaelen: answer the person in front of him",
       "subtitle": "Short responses on real turns. His help is real; the ritual’s risk is real.",
       "kind": "conversation",
@@ -809,8 +809,266 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
       "schemaVersion": 2
     },
     {
+      "id": "bleeding-finale-1209:bjorn-turn",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "06A — Gaelen’s turn: Bjorn",
+      "subtitle": "Loss, Mila, and the people he is protecting now.",
+      "kind": "conversation",
+      "type": "social",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:b214",
+          "kind": "gmAlert",
+          "text": "One opportunity on Gaelen’s real turn, in the order that fits the table. Use each once, only while he and the addressed companion are present and able to respond. Pause for PCs. This is not an extra turn, a loyalty test, or a prerequisite to either ending. If the array ends early, follow the earned result instead of finishing the speeches."
+        },
+        {
+          "id": "bleeding-finale-1209:b215",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Gaelen turns toward Bjorn."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b216",
+          "kind": "gmNote",
+          "text": "Address Bjorn where he actually stands. Gaelen can see his care for Mila; he cannot know Bjorn’s undisclosed marriage or name Mable unless told of her. Delivery: an offer made to a grieving man, not a diagnosis of his entire life."
+        },
+        {
+          "id": "bleeding-finale-1209:b217",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "You’ve lost people. I can see how carefully you watch her. I want a world where you don’t have to lose anyone else."
+        },
+        {
+          "id": "bleeding-finale-1209:b218",
+          "kind": "spoken",
+          "speaker": "BJORN",
+          "line": "What happens to her? When your world comes?"
+        },
+        {
+          "id": "bleeding-finale-1209:b219",
+          "kind": "stop",
+          "text": "Let a player answer or interrupt. Bjorn means Mila’s own self and memories. If that question remains unanswered, continue below; do not require the players to ask the exact question again."
+        },
+        {
+          "id": "bleeding-finale-1209:b220",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "I don’t know what she will remember. I can’t promise she will remain as she is."
+        },
+        {
+          "id": "bleeding-finale-1209:b221",
+          "kind": "spoken",
+          "speaker": "BJORN",
+          "line": "Then I can’t let you make that choice for her."
+        },
+        {
+          "id": "bleeding-finale-1209:b222",
+          "kind": "stop",
+          "text": "Give the players the next words or actions. Bjorn remains with the Lanterns. Gaelen hears the objection; his uncertainty is real. If asked why he continues: “I see what people endure here. I believe we can make something better.” He cannot promise continuity to win the argument."
+        },
+        {
+          "id": "bleeding-finale-1209:b223",
+          "kind": "exit",
+          "description": "Return to the current turn and clock",
+          "targetSceneId": "bleeding-finale-1209:combat"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:mila-turn",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "06B — Gaelen’s turn: Mila",
+      "subtitle": "Her questions concern the people she loves.",
+      "kind": "conversation",
+      "type": "social",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:b224",
+          "kind": "gmAlert",
+          "text": "One opportunity on Gaelen’s real turn, in the order that fits the table. Use each once, only while he and the addressed companion are present and able to respond. Pause for PCs. This is not an extra turn, a loyalty test, or a prerequisite to either ending. If the array ends early, follow the earned result instead of finishing the speeches."
+        },
+        {
+          "id": "bleeding-finale-1209:b225",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Mila looks from Gaelen to the person beside her."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b226",
+          "kind": "gmNote",
+          "text": "Mila asks a trusted person actually beside her first. Mable’s death and her own aging are known; her mother’s private history is not material for Gaelen to reveal. If Bjorn’s exchange already answered memory, start with her care question rather than replaying the same uncertainty."
+        },
+        {
+          "id": "bleeding-finale-1209:b227",
+          "kind": "spoken",
+          "speaker": "MILA",
+          "line": "Does Mable come with us?"
+        },
+        {
+          "id": "bleeding-finale-1209:b228",
+          "kind": "stop",
+          "text": "Let the person she addresses answer. If Gaelen is asked, he says: “I don’t know what remains of us afterward.” No fabricated reunion, guarantee that Mable returns, or parental rescue."
+        },
+        {
+          "id": "bleeding-finale-1209:b229",
+          "kind": "spoken",
+          "speaker": "MILA",
+          "line": "Do we remember? Who takes care of us?"
+        },
+        {
+          "id": "bleeding-finale-1209:b230",
+          "kind": "stop",
+          "text": "Let the players answer. If they turn the question to Gaelen, or leave it with him, use his answer below. They can address her fear without solving the metaphysics."
+        },
+        {
+          "id": "bleeding-finale-1209:b231",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "I want everyone to be free of pain. I don’t know what caring for one another will look like afterward."
+        },
+        {
+          "id": "bleeding-finale-1209:b232",
+          "kind": "spoken",
+          "speaker": "MILA",
+          "line": "I want to remember them."
+        },
+        {
+          "id": "bleeding-finale-1209:b233",
+          "kind": "stop",
+          "text": "Give the room back to the players. Mila remains with the Lanterns. She is asking for people and memories, not conducting a philosophy debate. If a previous answer changes her next question, follow that answer rather than reading through it."
+        },
+        {
+          "id": "bleeding-finale-1209:b234",
+          "kind": "exit",
+          "description": "Return to the current turn and clock",
+          "targetSceneId": "bleeding-finale-1209:combat"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:ylva-turn",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "06C — Gaelen’s turn: Ylva",
+      "subtitle": "The hunt, judgment, and Alfonso’s acceptance.",
+      "kind": "conversation",
+      "type": "social",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:b235",
+          "kind": "gmAlert",
+          "text": "One opportunity on Gaelen’s real turn, in the order that fits the table. Use each once, only while he and the addressed companion are present and able to respond. Pause for PCs. This is not an extra turn, a loyalty test, or a prerequisite to either ending. If the array ends early, follow the earned result instead of finishing the speeches."
+        },
+        {
+          "id": "bleeding-finale-1209:b236",
+          "kind": "gmNote",
+          "text": "Check her actual form. She was fighting as a werewolf. Spoken lines require established speech or her own legal return to a speaking form. Do not grant wolf speech, shift her for a speech, or delay the ritual. The nonverbal branch below works if she stays transformed."
+        },
+        {
+          "id": "bleeding-finale-1209:b237",
+          "kind": "spoken",
+          "speaker": "GAELEN",
+          "line": "Rules are the bars, hunter. I am unbending them."
+        },
+        {
+          "id": "bleeding-finale-1209:b247",
+          "kind": "choices",
+          "prompt": "Ylva’s actual ability to answer",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:o243",
+              "label": "She can speak in her present form",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b238",
+                  "kind": "spoken",
+                  "speaker": "YLVA",
+                  "line": "The rules are what make the hunt HOLY. Prey runs, hunter chases, the fastest wins—that is the whole church. You are not freeing anything. You are pissing on the game."
+                },
+                {
+                  "id": "bleeding-finale-1209:b239",
+                  "kind": "stop",
+                  "text": "Let Alfonso and the others answer. Her objection belongs to her existing faith; it is not a new bargain with Hircine."
+                },
+                {
+                  "id": "bleeding-finale-1209:b240",
+                  "kind": "gmNote",
+                  "text": "If judgment or her expulsion is actually raised, use the personal answer; otherwise do not tack on a second argument."
+                },
+                {
+                  "id": "bleeding-finale-1209:b241",
+                  "kind": "spoken",
+                  "speaker": "YLVA",
+                  "line": "Alfonso knows what I am. He stays. You’re looking at the whole world and deciding it isn’t good enough."
+                },
+                {
+                  "id": "bleeding-finale-1209:b242",
+                  "kind": "stop",
+                  "text": "Give Alfonso the next words if he wants them. Ylva’s acceptance of herself and the party’s acceptance of her remain settled."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:o246",
+              "label": "She remains a werewolf without established speech",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b244",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Ylva turns her head toward Alfonso, then faces Gaelen again. Her lips lift from her teeth."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:b245",
+                  "kind": "stop",
+                  "text": "Give Alfonso or another present player the floor. Use her actual controller’s next legal action; the gesture grants no movement, attack or new power. If nobody answers, let her refusal stand and continue the turn. Save the spoken argument for a real speaking opportunity, if one occurs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b248",
+          "kind": "gmNote",
+          "text": "Gaelen’s answer if needed: “I want to end the suffering. I know there are things here you love.” He does not belittle her faith or demand that Alfonso reject her. This moment does not resolve her later Hircine reckoning."
+        },
+        {
+          "id": "bleeding-finale-1209:b249",
+          "kind": "exit",
+          "description": "Return to the current turn and clock",
+          "targetSceneId": "bleeding-finale-1209:combat"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
       "id": "bleeding-finale-1209:shutdown",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "07A — Shared zero: the working stops",
       "subtitle": "Immediate, including on the final action of the third round.",
       "kind": "endings",
@@ -929,6 +1187,12 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           ]
         },
         {
+          "id": "bleeding-finale-1209:after264",
+          "kind": "exit",
+          "description": "At the bronze doors, when they actually leave",
+          "targetSceneId": "bleeding-finale-1209:esbern-reunion"
+        },
+        {
           "id": "bleeding-finale-1209:b79",
           "kind": "exit",
           "description": "Conditional aftermath once the danger is resolved",
@@ -946,18 +1210,49 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
     },
     {
       "id": "bleeding-finale-1209:completion",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "07B — Third pulse: the ritual completes",
       "subtitle": "Run only at the third full-cycle boundary with shared HP above zero.",
       "kind": "endings",
       "type": "set-piece",
       "blocks": [
         {
-          "id": "bleeding-finale-1209:b80",
-          "kind": "readAloud",
-          "paragraphs": [
-            "The sap reaches the tops of the three keystones. The shards ring together, one note, held.",
-            "The red light in the floor goes white. The root splits along every black crack at once. Dust rises from the channels, falls, and rises along the same path again."
+          "id": "bleeding-finale-1209:after257",
+          "kind": "choices",
+          "prompt": "Read from the party’s actual location at the final pulse",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o253",
+              "label": "They can still see the array",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b80",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "The sap reaches the tops of the three keystones. The shards ring together, one note, held.",
+                    "The red light in the floor goes white. The root splits along every black crack at once. Dust rises from the channels, falls, and rises along the same path again."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o256",
+              "label": "They withdrew and are outside the undercroft",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after254",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "The note from below climbs and holds. Dust rises from the stair, falls, and rises along the same path again."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after255",
+                  "kind": "gmNote",
+                  "text": "The Tower is corrupted just as on the inside branch. Do not show unseen events at the root or give Gaelen a protected departure across a room the party has already left. His actual fate still stands."
+                }
+              ]
+            }
           ]
         },
         {
@@ -1041,10 +1336,34 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           ]
         },
         {
-          "id": "bleeding-finale-1209:b89",
-          "kind": "readAloud",
-          "paragraphs": [
-            "The white light runs up the split root and out of sight. Along the open channels, the black stain spreads beyond the grooves into the surrounding stone."
+          "id": "bleeding-finale-1209:after261",
+          "kind": "choices",
+          "prompt": "If the root remains in sight",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o258",
+              "label": "They are still in the chamber",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b89",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "The white light runs up the split root and out of sight. Along the open channels, the black stain spreads beyond the grooves into the surrounding stone."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o260",
+              "label": "They are elsewhere",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after259",
+                  "kind": "gmNote",
+                  "text": "Omit the unseen root detail. Use the repeated dust and their real surroundings. Proceed with the same completed outcome and actual extraction."
+                }
+              ]
+            }
           ]
         },
         {
@@ -1068,6 +1387,12 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "id": "bleeding-finale-1209:b92",
           "kind": "gmNote",
           "text": "Extraction remains the known stair to the bronze doors. Use actual movement, carried wounded and opponents’ choices. No new falling ceiling or locked door is authored here. If the party chooses to inspect the upper monastery, play that investigation later; this room gives no omniscient death report."
+        },
+        {
+          "id": "bleeding-finale-1209:after265",
+          "kind": "exit",
+          "description": "At the bronze doors, when they actually leave",
+          "targetSceneId": "bleeding-finale-1209:esbern-reunion"
         },
         {
           "id": "bleeding-finale-1209:b93",
@@ -1104,1160 +1429,8 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
       "schemaVersion": 2
     },
     {
-      "id": "bleeding-finale-1209:withdrawal",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "08 — Retreat, truce or party down",
-      "subtitle": "A real exit and real rescues. Neither a forced win nor a surprise TPK.",
-      "kind": "endings",
-      "type": "set-piece",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b95",
-          "kind": "readAloud",
-          "paragraphs": [
-            "The stairs behind you lead back toward the bronze doors."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b108",
-          "kind": "choices",
-          "prompt": "What is happening now?",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o98",
-              "label": "They leave while the array is still active",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b96",
-                  "kind": "gmNote",
-                  "text": "Use actual movement and transport of wounded along the known stair. Keep the three-cycle clock at its existing remainder; do not reset it because the camera moves. Jasper chooses actual pursuit; Gaelen does not chase. No free movement for either side. If an ally stays to attack the array, resolve that action before the relevant end pulse."
-                },
-                {
-                  "id": "bleeding-finale-1209:b97",
-                  "kind": "exit",
-                  "description": "At the third pulse with pool above zero",
-                  "targetSceneId": "bleeding-finale-1209:completion"
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o101",
-              "label": "They leave after completion or shutdown",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b99",
-                  "kind": "gmNote",
-                  "text": "The ritual outcome is already settled. Continue any real pursuit and outstanding harmful effect, then let them reach Esbern if they actually do. Stable travel does not require replaying every empty stair as combat. No automatic heal on arrival."
-                },
-                {
-                  "id": "bleeding-finale-1209:b100",
-                  "kind": "exit",
-                  "description": "Safe enough to speak and treat wounds",
-                  "targetSceneId": "bleeding-finale-1209:aftermath"
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o104",
-              "label": "Some are down and others can still act",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b102",
-                  "kind": "gmNote",
-                  "text": "Name the actual downed characters and surviving rescuers. Ask for actions: healing they actually possess, potion at reach, carrying or dragging, real surrender terms. Do not erase an ally’s opportunity for a speech. The active clock still uses scheduled turn opportunities, including incapacitated slots."
-                },
-                {
-                  "id": "bleeding-finale-1209:b103",
-                  "kind": "exit",
-                  "description": "Use the live ledger",
-                  "targetSceneId": "bleeding-finale-1209:combat"
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o107",
-              "label": "Nobody on the party side can act",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b105",
-                  "kind": "gmNote",
-                  "text": "Check surviving companions and actual established rescue powers first; do not forget NPCs. Jasper’s player chooses whether to stop attacking. Gaelen offers freely given help if alive, physically present and capable; he has no invented mass resurrection. If all real rescue is impossible, honor actual deaths and end at that state. Do not label unconscious PCs dead or conjure a reset."
-                },
-                {
-                  "id": "bleeding-finale-1209:b106",
-                  "kind": "exit",
-                  "description": "Record the actual result",
-                  "targetSceneId": "bleeding-finale-1209:close"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b109",
-          "kind": "exit",
-          "description": "Live clock if still active",
-          "targetSceneId": "bleeding-finale-1209:combat"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:aftermath",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "09 — After danger: give them room",
-      "subtitle": "Use the outcome they earned. Then Varon, Nora, evidence and the road.",
-      "kind": "resolution",
-      "type": "set-piece",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b110",
-          "kind": "gmNote",
-          "text": "Read the appropriate opening below, never both. Do not imply the Lanterns won if the ritual completed. Companion interactions do not reverse the outcome."
-        },
-        {
-          "id": "bleeding-finale-1209:b115",
-          "kind": "choices",
-          "prompt": "Actual ritual result",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o112",
-              "label": "Array shut down",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b111",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "The channels hold a dull red trace between the broken fragments. The floor has stopped vibrating. Beyond the chamber, the bronze doors stand where you left them."
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o114",
-              "label": "Ritual completed / they withdrew",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b113",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Beyond the chamber, the bronze doors stand where you left them. Red light shows along the stair behind you."
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b308",
-          "kind": "list",
-          "title": "TELL THE PLAYERS THEIR AP AWARD",
-          "items": [
-            "The troll awards 1 AP per player in either outcome. Stopping the ritual awards 1 additional AP per player. Total: 1 AP on failure, 2 AP on success. Count each award once; if the troll AP is already recorded, add only the outstanding ritual AP."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b116",
-          "kind": "stop",
-          "text": "Name each survivor’s visible condition using their actual sheets. Ask: What does everyone do now? Let the party treat wounds, gather people, talk, leave or inspect. Do not begin an NPC-to-NPC cutscene while players wait."
-        },
-        {
-          "id": "bleeding-finale-1209:b117",
-          "kind": "card",
-          "title": "Care and logistics that cannot disappear",
-          "items": [
-            "Use real healing, potions and rest rules; no automatic full recovery. Varon can suffer new ordinary injuries despite the cure. Jasper’s corpse/captive/survivor is whatever play produced.",
-            "Nora has just cried through the contact. Ask Orion/Saijah/Alfonso whether they sit with her, look at the sheet or need space. Do not assign their feelings. Varon’s decision needs a present conversation, not a hidden affection check.",
-            "If Bjorn needs help, bring that need to a player: Mable’s preserved remains and Balthazar are still in the upper den, and burial in the marsh remains promised. Do not leave them behind when selecting the next road.",
-            "Mila and Ylva stay with the company under the established ruling. Do not manufacture defections to repeat the companion argument. Wounds and practical requests can still need attention.",
-            "The Augur’s recording has unlocked the False Dragonborn route regardless of ritual outcome. GEAR and the Augur need a little more data to synthesize a usable ritual, or the party can pursue the Mysterium Xarxes as another route. Do not require the former intact-scan/released-scan/sample checklist."
-          ],
-          "open": false
-        },
-        {
-          "id": "bleeding-finale-1209:b118",
-          "kind": "exit",
-          "description": "Varon — stay or go",
-          "targetSceneId": "bleeding-finale-1209:varon"
-        },
-        {
-          "id": "bleeding-finale-1209:b119",
-          "kind": "exit",
-          "description": "Nora — the living next step",
-          "targetSceneId": "bleeding-finale-1209:nora"
-        },
-        {
-          "id": "bleeding-finale-1209:b120",
-          "kind": "exit",
-          "description": "GEAR — evidence and earned route",
-          "targetSceneId": "bleeding-finale-1209:gear-reward"
-        },
-        {
-          "id": "bleeding-finale-1209:b121",
-          "kind": "exit",
-          "description": "Successful disruption only: Saijah’s altar",
-          "targetSceneId": "bleeding-finale-1209:altar"
-        },
-        {
-          "id": "bleeding-finale-1209:b122",
-          "kind": "exit",
-          "description": "Successful disruption only: Greybeards",
-          "targetSceneId": "bleeding-finale-1209:greybeards"
-        },
-        {
-          "id": "bleeding-finale-1209:b123",
-          "kind": "exit",
-          "description": "Return to Esbern and choose the road",
-          "targetSceneId": "bleeding-finale-1209:close"
-        },
-        {
-          "id": "bleeding-finale-1209:b212",
-          "kind": "exit",
-          "description": "Completed ritual only: obsidian reward and broken time",
-          "targetSceneId": "bleeding-finale-1209:fractured-time"
-        },
-        {
-          "id": "bleeding-finale-1209:b306",
-          "kind": "exit",
-          "description": "Completed ritual only: return to High Hrothgar",
-          "targetSceneId": "bleeding-finale-1209:greybeards-completion"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:varon",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "10 — Varon chooses what comes next",
-      "subtitle": "His cure is settled. His future still belongs to him.",
-      "kind": "conversation",
-      "type": "social",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b124",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Varon flexes his hand again. His thumb passes over the smooth skin behind his ear."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b125",
-          "kind": "spoken",
-          "speaker": "VARON",
-          "line": "It still doesn’t hurt."
-        },
-        {
-          "id": "bleeding-finale-1209:b126",
-          "kind": "stop",
-          "text": "Address Saijah or Alfonso, whichever is actually with him. Give them the floor. He can appreciate Gaelen and still oppose the ritual or stay with the Lanterns."
-        },
-        {
-          "id": "bleeding-finale-1209:b127",
-          "kind": "card",
-          "title": "Decide from actual treatment of him",
-          "items": [
-            "Permanent and unconditional cure; three TOTAL Minors per ordinary turn; no allegiance, racial package or refill. Free Form remains Stage 0. Their respect for his choice and concrete support determine whether he stays, not the GM’s demand that they praise Gaelen.",
-            "If they offer to travel, learn or help with his obligations, hear actual promises and scope. If he chooses to leave, give them an actual chance to answer before resolving departure. No single hidden loyalty TN, automatic Dawn recruitment or reversion to pain."
-          ],
-          "open": false
-        },
-        {
-          "id": "bleeding-finale-1209:b145",
-          "kind": "choices",
-          "prompt": "Run only his actual choice",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o132",
-              "label": "He stays",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b128",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "I want to stay with you."
-                },
-                {
-                  "id": "bleeding-finale-1209:b129",
-                  "kind": "stop",
-                  "text": "Hear the PC he addresses. If they ask him to deny the cure or condemn all Gaelen’s ideas, he can disagree without leaving automatically."
-                },
-                {
-                  "id": "bleeding-finale-1209:b130",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "He helped me. I’m going to remember that."
-                },
-                {
-                  "id": "bleeding-finale-1209:b131",
-                  "kind": "gmNote",
-                  "text": "Use the second line only if that subject is actually raised. Let future practical use of his new body carry his continuing interest. Do not turn him into a recurring philosophical lecture."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o142",
-              "label": "He chooses Valenwood",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b133",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "I’m going to Valenwood. I want to see where I come from."
-                },
-                {
-                  "id": "bleeding-finale-1209:b134",
-                  "kind": "stop",
-                  "text": "Let the addressed PC respond. Hear a concrete invitation before finalizing departure. Friendship and departure can coexist."
-                },
-                {
-                  "id": "bleeding-finale-1209:b135",
-                  "kind": "gmNote",
-                  "text": "When he can speak privately with Orion, deliver the following warning. This is the planned present development, not a retroactively discovered letter."
-                },
-                {
-                  "id": "bleeding-finale-1209:b136",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "Finish Hroki’s contract. The Brotherhood is discussing a contract on you. Grelod drew attention, and you’ve kept them waiting. You can still put this right. Be careful."
-                },
-                {
-                  "id": "bleeding-finale-1209:b137",
-                  "kind": "stop",
-                  "text": "Give Orion room to answer; invent no dispatched assassin, named informant or new deadline."
-                },
-                {
-                  "id": "bleeding-finale-1209:b138",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "Good luck."
-                },
-                {
-                  "id": "bleeding-finale-1209:b139",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Varon stops beside Saijah. His hand rises toward the scar behind his ear, then drops to his side."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b140",
-                  "kind": "spoken",
-                  "speaker": "VARON",
-                  "line": "Vena. I…"
-                },
-                {
-                  "id": "bleeding-finale-1209:b141",
-                  "kind": "stop",
-                  "text": "Saijah has the next words. Do not script a kiss, pursuit or rejection. After her response, resolve his real farewell and record when/how he leaves safely."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o144",
-              "label": "They need more time / practical safety first",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b143",
-                  "kind": "gmNote",
-                  "text": "Keep retention OPEN. Resolve wounds and extraction. He is not secretly defecting while the players rescue him; the cure persists. Return to this conversation at the first safe opportunity."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b146",
-          "kind": "card",
-          "title": "Free Form — complete present learning limits",
-          "items": [
-            "Scope: self only, physical living humanoid form. Flesh, nerves, bone and eyes change together. No altered soul, borrowed memories, languages, skills, spell ranks, racial powers, equipment, armor, or phylactery. No animal/dragon/Daedric forms, regeneration, extra limbs, damage bonus, natural weapon, immunity, automatic escape, or automatic deception. This body still suffers ordinary injury. Changing form cannot heal it. He can sustain a chosen form without concentration or an upkeep cost. Sleep/unconsciousness does not strip away the form or undo the cure. Breton is his resting self-image, not a compulsory reset or lifespan bill. Do not age him, shorten his remaining life, or assign racial vulnerabilities from appearance. These require separate design if ever relevant.",
-            "Stage 0 -- CURED / UNTRAINED Existing scars and nerve damage cease causing pain. Three total Minors are active immediately. A first small experiment is available, not a complete disguise. Stage 1 is learned through three successful practice sessions, each a Standard Magic roll against his OWN current Magic. One qualifying study session per in-fiction day; multiple combat turns cannot be farmed into days of training. Failed study spends that session without removing accumulated successes or bringing pain back. Natural 20 produces a temporary harmless cosmetic mismatch; it causes no injury.",
-            "Stage 1 -- LOCAL CONTROL Minor Action, 1 FP, no roll to repeat a learned alteration: change one feature such as eye color, hair, ear shape, nose or surface skin tone. No stat/racial change. A true new feature can be practised under the same learning rule. Three further successful daily study sessions unlock Stage 2. They may overlap ordinary travel/rest, not an active fight.",
-            "Stage 2 -- COMPLETE PRESENTATION Major Action, 3 FP, change the overall humanoid appearance within his existing height/build envelope. No size/reach/movement/strength change. Voice copying, exact impersonation, unfamiliar anatomy and broad changes of stature are NOT yet mastered. A learned appearance requires no roll; convincing someone he is another person uses ordinary opposed deception and evidence. Knowing a face supplies no private knowledge about it.",
-            "Future mastery: full humanoid stature/voice and precise impersonation are the long-term direction, not unlocked powers tonight. Build those limits when Stage 2 is earned. Mark the stage honestly; no vague at-will disguise is awarded at Stage 0. His movement reward never depends on study success."
-          ],
-          "open": false
-        },
-        {
-          "id": "bleeding-finale-1209:b147",
-          "kind": "exit",
-          "description": "Return to the company",
-          "targetSceneId": "bleeding-finale-1209:aftermath"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:nora",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "11 — Nora: keep the notes, stay with her",
-      "subtitle": "The contact is over. The working is in Saijah’s satchel. This is the next step, not a second reveal.",
-      "kind": "conversation",
-      "type": "social",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b148",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Nora touches one of the stones at her throat, then lowers her hand."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b149",
-          "kind": "spoken",
-          "speaker": "NORA",
-          "line": "Saijah, could we look at what he wrote?"
-        },
-        {
-          "id": "bleeding-finale-1209:b150",
-          "kind": "stop",
-          "text": "Saijah chooses whether to take out the sheet. Give Orion and Alfonso room to join. Do not take an item out of a PC’s satchel for them. Nora wants company and understanding, not another immediate parental response."
-        },
-        {
-          "id": "bleeding-finale-1209:b151",
-          "kind": "card",
-          "title": "Give this clue now, not behind the right question",
-          "items": [
-            "Once they look at the working, remind them aloud: You have contacted the Augur through a crystal. His mind remained in the College’s stone when the crystal was removed.",
-            "The Augur is a concrete research partner. The crystal contacts him; it does not hold his entire soul. His continued existence is not proof that Nora’s consumed parents can be restored. Let the players form the comparison before he explains its limit."
-          ],
-          "open": false
-        },
-        {
-          "id": "bleeding-finale-1209:b152",
-          "kind": "readAloud",
-          "tag": "GM REMINDER — when they inspect the sheet",
-          "paragraphs": [
-            "You have contacted the Augur through a crystal. His mind remained in the College’s stone when the crystal was removed. You still have that possible source of help."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b153",
-          "kind": "spoken",
-          "speaker": "NORA",
-          "line": "Could we ask him about this?"
-        },
-        {
-          "id": "bleeding-finale-1209:b166",
-          "kind": "choices",
-          "prompt": "What help they actually offer",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o159",
-              "label": "They contact the Augur and the crystal is available",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b154",
-                  "kind": "gmNote",
-                  "text": "Use the crystal’s actual availability. Do not restore a spent use. Where unknown, agree the state openly before spending it."
-                },
-                {
-                  "id": "bleeding-finale-1209:b155",
-                  "kind": "spoken",
-                  "speaker": "AUGUR",
-                  "line": "Let me see the working. Tell me what happened when she spoke to them."
-                },
-                {
-                  "id": "bleeding-finale-1209:b156",
-                  "kind": "stop",
-                  "text": "Let players describe the observed contact. Their evidence is the starting point, not a fresh narrated replay."
-                },
-                {
-                  "id": "bleeding-finale-1209:b157",
-                  "kind": "spoken",
-                  "speaker": "NORA",
-                  "line": "They kept trying to hold my hand."
-                },
-                {
-                  "id": "bleeding-finale-1209:b158",
-                  "kind": "stop",
-                  "text": "Let the players respond. Proceed to the research card; no test consumes the parents just to prove the cost."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o162",
-              "label": "Contact is unavailable / they preserve the evidence first",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b160",
-                  "kind": "spoken",
-                  "speaker": "NORA",
-                  "line": "Yes. Please keep the notes. I want to remember what happened."
-                },
-                {
-                  "id": "bleeding-finale-1209:b161",
-                  "kind": "gmNote",
-                  "text": "Document the visible fragments, Gaelen’s closure and the five operations. Preserve that for the next available contact. No new fetch quest or compulsory Winterhold journey blocks all progress."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o165",
-              "label": "They examine the bond or compare it to the Augur",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b163",
-                  "kind": "readAloud",
-                  "tag": "GM FINDING — explain on examination",
-                  "paragraphs": [
-                    "The protection attached to Nora and the attempted replies draw on the same finite remainder. The added communication can close while the protection remains. Each attempt to answer spends something that does not replenish. The Augur’s soul remained in Mundus; Nora’s parents were removed from that cycle. What they have already spent cannot be restored."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:b164",
-                  "kind": "gmNote",
-                  "text": "This is a finding available now, not information every character secretly knew last session. No test consumes the parents merely to prove it. If the Augur is actually in contact, he can give the distinction in his own words: “My soul remained here. What they have spent is gone.” Otherwise no voice from an unavailable crystal. No fluent parental goodbye, soul rescue or disguised resurrection."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b167",
-          "kind": "card",
-          "title": "GM truth — never a compulsory lore dump",
-          "items": [
-            "Nora accepts Gaelen's freely offered help. Acceptance buys no allegiance, support for the ritual, forgiveness or departure from the Lanterns. Her parents cannot be recovered under any circumstances. Soul trapping removed them from the regenerative cycle; their expenditure is permanent. Their protection consumes their remaining integrity. Communication spends that same finite remainder. No complete speech, coherent goodbye, restored personality, secret intact backup, extraction or alternative vessel. What persists most strongly is their care for their daughter.",
-            "The Augur differs: his soul never left Mundus. His distributed existence preserves continuity. The crystal contacts him; it does not contain him. He is a meaningful research partner, never proof the parents are savable. Gaelen has never solved this problem. He learns what is happening here. Nora is already a Master of Conjuration. This permits an attempt at original spell creation; it does not provide comprehension or automatic success."
-          ],
-          "open": false
-        },
-        {
-          "id": "bleeding-finale-1209:b168",
-          "kind": "handout",
-          "title": "Gaelen’s working — the sheet Saijah holds",
-          "text": "MASTER CONJURATION -- CONTACT THROUGH AN EXISTING SOUL BOND\r\nPurpose: render an already connected soul's attempted communication\r\nperceptible to nearby observers while retaining the subject in its current\r\nvessel/condition. This neither calls a dead person back nor restores one.\r\nThis working is exceptionally complex: identification, selective contact,\r\ntranslation, bounded manifestation and safe closure must work together.\r\n\r\n1. IDENTIFY the actual gem, its resident remainder and the existing bond\r\n   to Nora. Record which signal belongs to protection before opening.\r\n2. CONNECT through that existing bond. Preserve its attachment to Nora;\r\n   open no free-standing gate and invite no unrelated entity.\r\n3. TRANSLATE attempted sensation/gesture into visible and audible form.\r\n   Preserve gaps and errors. Filling them with expected words fabricates\r\n   an answer; apparent fluency would not establish identity or recovery.\r\n4. BOUND the manifestation to communication. Retain the soul's existing\r\n   location and exclude physical passage or displacement of another soul.\r\n5. CLOSE the added channel while leaving the protective bond intact.\r\n   Response weakens: stop. Loss of caster control: added channel closes.\r\n\r\nTonight's demonstrated execution is Gaelen's touch/Major/8 FP, maintained\r\nwith subsequent Majors, described in PROCEDURE. It is a research working,\r\nnot an automatic addition to Nora's castable spells. Master Conjuration\r\nis the prerequisite to attempt creation; Nora meets it now. She still\r\nmust understand and construct the operation. Somatic modifications are\r\ndistinct from original spell creation. No invented AP price, study-day\r\nquota, crafting TN, or automatic learn-on-a-roll is charged tonight.\r\nActual original-spell creation rules are not yet designed. If she wants\r\nto begin now, let her document and explain these five operations and\r\nidentify the translation/closure problem to investigate. That produces\r\nusable research, not an uncosted repeat cast or a false rescue unlock.\r\nRepeat contact would still consume her parents even after she masters it."
-        },
-        {
-          "id": "bleeding-finale-1209:b169",
-          "kind": "card",
-          "title": "Concrete research tonight",
-          "items": [
-            "Master Conjuration is required to attempt creation; Nora already has it. That is not an automatically learned spell. Spell-creation rules are not yet a published subsystem; do not invent a single-roll unlock, AP price or quota to make this scene seem finished.",
-            "Tonight’s useful work: identify which gem/bond is being addressed, compare the five linked operations, mark where the translation preserved errors, and write a safe-closure condition. Ask the participating player what they inspect or contribute. Their actual school mastery and learned expertise determine what they can attempt; no requirement that every helper be a Master simply to keep notes.",
-            "The Augur can help analyze continuity, identification and closure. He cannot replenish parental integrity, supply missing words, craft the entire spell for them or guarantee a rescue. Reopening the channel spends the parents; disclose that cost before any voluntary test.",
-            "If they examine protection: it and the attempted replies draw on the same finite remainder. The protection still operates when the added communication closes. No new revival counter is assigned, and unknown remaining uses stay unknown. Give the observable causal finding, not an invented battery percentage.",
-            "Her grief arc continues through the living. Nora may value Gaelen while working with the party. No demand that she renounce him as the price of care. End the scene on the help the players actually offer."
-          ],
-          "open": false
-        },
-        {
-          "id": "bleeding-finale-1209:b170",
-          "kind": "exit",
-          "description": "Return to the company",
-          "targetSceneId": "bleeding-finale-1209:aftermath"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:hircine",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "12 — Only if Saijah reaches zero",
-      "subtitle": "The later 0HP offer from the existing runsheet. Private voice; no automatic transformation.",
-      "kind": "scene",
-      "type": "set-piece",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b171",
-          "kind": "gmAlert",
-          "text": "Give the ENTIRE price and all offered effects BEFORE asking for consent. Do not hide terms in a closed acceptance button. Read both acceptance notes aloud in plain language before she decides."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b63",
-          "kind": "gmNote",
-          "text": "The doorway offer was already refused. This later trigger comes from the September28 runsheet’s cm-hircine section. Read privately to Saijah’s player only at0HP. Normal rescue opportunities remain; talking does not consume an ally’s chance to heal her."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b64",
-          "kind": "readAloud",
-          "paragraphs": [
-            "The noise in your skull stops. A voice you know speaks in your head."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b65",
-          "kind": "spoken",
-          "speaker": "HIRCINE",
-          "line": "Little sentinel. See how quiet it gets? I can make it stay like this."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b66",
-          "kind": "gmNote",
-          "text": "Price: the Hawk Talon. Let her ask, refuse, or accept. No forced yes or automatic Ylva conversion. If she asks the terms, give the actual offer below before resolving consent. No promise of resurrecting Mable."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b74",
-          "kind": "choices",
-          "prompt": "Saijah’s actual choice",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b72",
-              "label": "Refuses",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b67",
-                  "kind": "gmNote",
-                  "text": "He withdraws. She remains at0 under the normal rules; allies may still heal her. Kynareth’s altar remains available. No extra damage for refusal."
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b68",
-                  "kind": "exit",
-                  "description": "Continue live initiative",
-                  "targetSceneId": "bleeding-finale-1209:combat"
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b73",
-              "label": "Accepts the Talon trade",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b69",
-                  "kind": "gmNote",
-                  "text": "Record consent. Migraine silenced, including the Kynareth channel. Skooma no longer worsens addiction. Permanent+2 Might and razor beast claws. Talon becomes a hunting trophy: once/encounter Mark Quarry grants her and allies+2 damage against the marked target. Later Ylva blood-awakening is NOT played now. Kynareth altar branch closes."
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b70",
-                  "kind": "gmNote",
-                  "text": "Tonight’s explicit completion of previously unfilled numbers: rises at1HP; claws base4 slashing before legal bonuses; marking uses Minor,60ft line of sight. These are new preparation, not recovered canon. No full heal or automatic Alpha form."
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b71",
-                  "kind": "exit",
-                  "description": "Resume with her actual new state",
-                  "targetSceneId": "bleeding-finale-1209:combat"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "return-session"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:altar",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "13 — After shutdown: the root altar",
-      "subtitle": "The later locked Fire B relic choice, after disruption and only if the Talon trade was refused.",
-      "kind": "scene",
-      "type": "set-piece",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b172",
-          "kind": "gmAlert",
-          "text": "SUCCESS ONLY: array neutralized, fighting over, Talon not traded to Hircine. If ritual completed, skip this scene. The images below are offers, not PC actions."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b135",
-          "kind": "gmNote",
-          "text": "Uses later locked FireB preparation§4 and September28 endingA; the older June postponement remains historical. Kynareth communicates through sensation and environment. Wait until the fight ends; do not pause Jasper mid-swing for a cutscene."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b136",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Air moves across the exposed root. It carries the smell of rain through the sulfur. Moisture gathers on the stone beneath your hand. The hawk talon and feather warm against you."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b137",
-          "kind": "readAloud",
-          "paragraphs": [
-            "You see stones arranged at the foot of the root. The feather rests on them. Then the image changes, and the talon lies there in its place."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b138",
-          "kind": "gmNote",
-          "text": "That is the offered image, not an action Saijah performed. Let her choose whether and which relic to dedicate. Do not explain the goddess through another NPC."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b147",
-          "kind": "choices",
-          "prompt": "Her dedication",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b144",
-              "label": "Talon — The Raptor’s Stoop",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b139",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "The talon settles between the stones. An updraft lifts dust from the floor and runs beneath your arms."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b140",
-                  "kind": "gmNote",
-                  "text": "Spirit of the Hawk bonus movement becomes an attack when it ends on an enemy. Normal Major/Minor remain. Tonight’s explicit completion: own Agility attack, base6 physical before legal bonuses/DR, once per own turn using that movement; no extra FP beyond its usual cost. This is NOT a bonus to the next bowshot or another Bonus action. Record the ability and offered relic."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b145",
-              "label": "Feather — Kyne’s Vantage",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b141",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "The feather turns in the rising air. Dust lifts from the altar and trails toward the upper stonework."
-                  ]
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b142",
-                  "kind": "gmNote",
-                  "text": "Spirit of the Hawk reposition to high ground grants Advantage on the next attack. Advantage does not add more dice when already granted. Record the dedication; do not also grant Talon power."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b146",
-              "label": "She declines or keeps both",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b143",
-                  "kind": "gmNote",
-                  "text": "Respect it. Relics remain hers and blank. The breeze continues. She can reconsider while the site remains accessible."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b148",
-          "kind": "gmNote",
-          "text": "Stopping this working does not heal Eldergleam. The Throat component of the pain can subside; the root-network source continues. Let Saijah make her own Tower connection later."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b149",
-          "kind": "exit",
-          "description": "Return to aftermath; choose the earned outcome",
-          "targetSceneId": "bleeding-finale-1209:aftermath"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "return-session"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:gear-reward",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "14 — GEAR: the earned Razor route",
-      "subtitle": "The Augur’s recording unlocks the route on either outcome. Further synthesis and materials remain.",
-      "kind": "resolution",
-      "type": "set-piece",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b173",
-          "kind": "gmAlert",
-          "text": "UNLOCKED REGARDLESS OF THE RITUAL OUTCOME. The Augur recorded and scanned the working. The party has the foundational data; do not gate the route behind separate intact/released scans or a fragment."
-        },
-        {
-          "id": "bleeding-finale-1209:b174",
-          "kind": "readAloud",
-          "paragraphs": [
-            "GEAR turns toward you. His lenses shift as he speaks."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b175",
-          "kind": "gmNote",
-          "text": "GEAR and the Augur need a little more data and collaborative synthesis to turn the recorded work into a ritual that will work. The precise additional data and synthesis procedure have not yet been specified: do not invent a mandatory checklist, duration, cost or completed ritual. The Mysterium Xarxes is an alternative way to obtain the ritual. Neither route grants the materials automatically."
-        },
-        {
-          "id": "bleeding-finale-1209:b176",
-          "kind": "spoken",
-          "speaker": "GEAR",
-          "line": "The Augur recorded the working. We have the data. With more study, the Augur and I can use it to make a ritual for the soul."
-        },
-        {
-          "id": "bleeding-finale-1209:b177",
-          "kind": "stop",
-          "text": "Let the players ask questions and decide whether to pursue the work. They may instead seek the Mysterium Xarxes. This is an available path, not a transformation already performed."
-        },
-        {
-          "id": "bleeding-finale-1209:b178",
-          "kind": "handout",
-          "title": "The False Dragonborn — established requirements and costs",
-          "text": "The ritual requires Mehrunes’ Razor, a Lorkhan-touched site and a defining aspect of self named aloud and renounced. The Augur and GEAR must synthesize their method using a little more data; the Mysterium Xarxes is another way to obtain the ritual.\n\nA completed forgery can absorb dragon souls and learn Shouts. The established costs are −2 maximum HP, −2 maximum FP, −2 Persuasion TN, +2 Intimidation TN, and Restoration healing deals 1 irreducible damage instead of healing. The named sacrifice is lost. Each Shout uses a Major, costs 0 FP and is followed by a roll on the Soul Dissonance table. Explain the terms before anyone commits."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b164",
-          "kind": "card",
-          "title": "Soul Dissonance — full d20, only if a future forged soul uses a Shout",
-          "items": [
-            "1. Perfect Harmony (The One-in-Twenty Miracle) Effect: The Shout is an automatic Critical Success in its effect (max damage/duration, affects an additional target, etc.). The perfect channeling invigorates you; you gain a temporary +2 bonus to one of your Stat Scores of your choice for the next round. This is the fleeting moment the forgery feels real.",
-            "2. Resonant Power (High-Risk, High-Reward) Effect: The Shout works perfectly. The raw power resonates within you, sharpening your senses. You gain Advantage on your next roll. However, the power lingers, hungry for more. The next time you use a Shout in this combat, you must roll on this table twice and take the worse result.",
-            "3. Controlled Force (The Best Normal Outcome) Effect: The Shout works exactly as intended with no negative side effects. You successfully wrestled the power into submission. (This is now a rare and lucky outcome).",
-            "4. Overchannel (Power at a Price) Effect: The Shout's damage or effect is increased by 50%. However, the immense effort leaves you physically drained. You suffer a level of Exhaustion, giving you a -2 penalty to your Might Target Number until you complete a Short Rest.",
-            "5. All or Nothing (A Brutal Trade-Off) Effect: The Shout works perfectly. However, the sheer focus required leaves you completely exposed. The next attack made against you before your next turn is an automatic hit.",
-            "6. Physical Toll (Minor, but Accumulates) Effect: The Shout works as intended, but the physical strain is significant. Your muscles tear, and you bleed from the effort. You take 2 damage (this can be reduced by armor).",
-            "7. Spiritual Bleed (The Core Cost) Effect: The Shout works as intended, but the effort carves a new hairline fracture in your soul. You take 1 irreducible damage as your own life force is vented in the effort.",
-            "8. Destructive Echo (Collateral Damage) Effect: The Shout works, but the untamed energy explodes from you. All creatures within 10 feet of you (including allies, but excluding yourself) are knocked prone and take 1 irreducible damage from the concussive force.",
-            "9. Draining Echo (A Taste of Mortality) Effect: The Shout works as intended. However, the backlash siphons your mortal energy. You cannot benefit from any HP or FP regeneration (from perks, spells, or abilities) until the end of your next turn.",
-            "10. Unsettling Feedback (Mental Strain) Effect: The Shout works, but the Daedric taint whispers in your mind. You are shaken and unnerved, suffering Disadvantage on all Guile rolls until the end of your next turn.",
-            "11. Unstable Power (A Lingering Weakness) Effect: The Shout works, but your control is slipping. Until the end of the combat, each time you take damage from an enemy, you take an additional 1 damage as the unstable power in your soul amplifies the injury.",
-            "12. Arcane Backlash (Scrambled Connection) Effect: The Shout works as intended. However, the raw force scrambles your connection to conventional magic. You cannot cast spells on your next turn.",
-            "13. Warped Shout (Unpredictable Results) Effect: The Shout's energy is warped. It still hits your intended target, but its effect is twisted. A Fire Breath shout might deal shock damage and drain FP; an Unrelenting Force shout might trap the target in a temporary cage of force. The GM determines the specific warped effect, which may be better or worse than the original.",
-            "14. Diminished Power (A Costly Whiff) Effect: You stumble over the words of power. The Shout is released, but it is a pale imitation of its true potential. Its damage, duration, or effect is halved. The action is largely wasted.",
-            "15. Agonizing Recoil (Significant Self-Harm) Effect: The Shout works, but the recoil is immense. You are thrown backwards 10 feet, knocked prone, and suffer 3 irreducible damage.",
-            "16. Errant Shout (Betrayal of Intent) Effect: The Shout fails to hit your primary target. Instead, it veers off and hits the nearest ally for its full effect. If no allies are in range, it hits you instead.",
-            "17. Power Siphon (Empowering the Enemy) Effect: The Shout fails completely. The energy you gathered is instead absorbed by your intended target. They heal for 4 HP and gain Advantage on their next attack roll.",
-            "18. Agonizing Feedback (A Lost Turn) Effect: The Shout fails completely. The power turns inward, wracking your body with pain. You take 2 irreducible damage and are Staggered, losing your next Major Action.",
-            "19. Temporary Fracture (A Gaping Wound) Effect: The Shout fails. The effort creates a significant fracture in your soul's forgery. You become Vulnerable, meaning you take double damage from all sources until the end of your next turn.",
-            "20. Soul Shatter (Catastrophic Failure) Effect: The forgery cracks catastrophically. The Shout fails, and a wave of pure despair erupts from you. You take 3 irreducible damage, and are Paralyzed, losing your next turn completely as you struggle to hold your very essence together."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b179",
-          "kind": "exit",
-          "description": "Return to aftermath; choose the earned outcome",
-          "targetSceneId": "bleeding-finale-1209:aftermath"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "return-session"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:greybeards",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "15 — After shutdown: the Greybeards",
-      "subtitle": "Run only after successful disruption. The inner stair preserves the vault secret.",
-      "kind": "resolution",
-      "type": "set-piece",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b180",
-          "kind": "gmAlert",
-          "text": "SUCCESS ONLY: actual shutdown. After completion use15B instead. The Greybeards stay at High Hrothgar in either outcome; use only the reward earned."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b167",
-          "kind": "readAloud",
-          "paragraphs": [
-            "The masters come down the inner stair when the shaking stops. They hold the wall as they descend. Arngeir stands beside the wounded root, where the black lines have withered to scars in the stone."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b168",
-          "kind": "spoken",
-          "speaker": "ARNGEIR",
-          "line": "Staunched. A cut finger, bound. The body of the thing that attacked this mountain is still out there, and still working."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b169",
-          "kind": "readAloud",
-          "paragraphs": [
-            "He bows to the company."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b170",
-          "kind": "spoken",
-          "speaker": "ARNGEIR",
-          "line": "The Way of the Voice is open to you. It is a small thing to offer the people who held up the sky. It is what we have."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b181",
-          "kind": "choices",
-          "prompt": "Their response",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b177",
-              "label": "Accept / ask what that means",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b171",
-                  "kind": "gmNote",
-                  "text": "High Hrothgar offers sanctuary and scholarship. The masters can identify known Word Wall locations; they do not instantly grant Shouts, power, Dragonborn recognition, or special sight. No roll gates the offer."
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b172",
-                  "kind": "spoken",
-                  "speaker": "ARNGEIR",
-                  "line": "You may rest here. Bring us the words you find. We will study them with you."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b178",
-              "label": "Challenge their earlier refusal to help",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b173",
-                  "kind": "gmNote",
-                  "text": "Let the PC speak. Arngeir can hear anger without erasing the earlier doctrine or becoming a travelling warrior."
-                },
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b174",
-                  "kind": "spoken",
-                  "speaker": "ARNGEIR",
-                  "line": "I heard what you asked of us. I will hear it again."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b179",
-              "label": "Tell them about the vault",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b175",
-                  "kind": "gmNote",
-                  "text": "This is the party’s disclosure. The masters used the INNER STAIR, not the secret vault. Its location remains secret unless players reveal it. Esbern’s notes contain only what he actually recorded."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:legacy:bleeding-return:b180",
-              "label": "They decline and leave",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:legacy:bleeding-return:b176",
-                  "kind": "gmNote",
-                  "text": "The offer stands. Let them collect companions, remains, cart, evidence, and choose a destination. No insult penalty or compulsory lecture."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b182",
-          "kind": "card",
-          "title": "What they actually leave with",
-          "items": [
-            "Two AP each total: 1 for the defeated troll and 1 for stopping the ritual. Count each award once; subtract any AP already recorded. Sanctuary and scholarship offered. Actual collected inert shards/samples. No automatic Grimoire, graft-ring,1400gold, Razor, or ancestral armor.",
-            "The Augur’s recording unlocks the False Dragonborn route either way; further data and synthesis remain; relic power only if dedicated; Hircine trade only if chosen; Jasper death only if it occurred. Preserve actual defectors, captives, and survivors.",
-            "Mable’s burial remains owed. Bjorn’s old armor is at home in Windstad/Morthal, not this vault. Decide with the party how they keep the promise.",
-            "The Throat is staunched; Eldergleam continues. Do not undo all temporal aging or declare the province healed. Varon’s actual cure and chosen future are recorded in V1/V2; do not reset his pain after treatment. Valerius’s Ring hears what Orion hears; record actual disclosures, not private events outside earshot."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b183",
-          "kind": "exit",
-          "description": "Close tonight on their next choice",
-          "targetSceneId": "bleeding-finale-1209:close"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "return-session"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:close",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "16 — Esbern, the promises and the road",
-      "subtitle": "Close on actual results and player intentions. Do not force the next adventure.",
-      "kind": "resolution",
-      "type": "set-piece",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b181",
-          "kind": "gmNote",
-          "text": "Stage this when they actually reach Esbern at the bronze doors. If he has moved through play, use that position. Success and failure both reach this conversation if survivors get out."
-        },
-        {
-          "id": "bleeding-finale-1209:b182",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Esbern stands beside his notes at the bronze doors. He looks toward the undercroft, then counts the people coming back."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b284",
-          "kind": "choices",
-          "prompt": "At this first actual reunion with Esbern",
-          "options": [
-            {
-              "id": "bleeding-finale-1209:o281",
-              "label": "The ritual completed",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b276",
-                  "kind": "spoken",
-                  "speaker": "ESBERN",
-                  "line": "How long were you in there?"
-                },
-                {
-                  "id": "bleeding-finale-1209:b277",
-                  "kind": "stop",
-                  "text": "Let the party answer before giving his interval. This occurs once, at the first reunion; skip it if already played from this page."
-                },
-                {
-                  "id": "bleeding-finale-1209:b278",
-                  "kind": "spoken",
-                  "speaker": "ESBERN",
-                  "line": "An hour passed here after that last note. I counted the pages. I thought you were coming up the stairs."
-                },
-                {
-                  "id": "bleeding-finale-1209:b279",
-                  "kind": "gmNote",
-                  "text": "NEW PREP: one hour elapsed for Esbern after the completion pulse, against the party’s actual shorter extraction if that is what happened. It adds to, rather than replaces, his prior wait. If they deliberately spent an hour or more before returning, do not assert a discrepancy this evidence cannot establish; his hour is simply his report. The other prepared manifestations can show broken time. The pages are his ongoing notes, not a new cipher or hidden lead. No HP/FP, aging or cooldown reset is granted by his elapsed hour."
-                },
-                {
-                  "id": "bleeding-finale-1209:b280",
-                  "kind": "stop",
-                  "text": "Let them compare accounts, inspect the notes, check the stairs or ask him to accompany them. He knows what he heard and counted; he cannot already report a surveyed continent-wide chronology."
-                }
-              ]
-            },
-            {
-              "id": "bleeding-finale-1209:o283",
-              "label": "The array was shut down",
-              "blocks": [
-                {
-                  "id": "bleeding-finale-1209:b282",
-                  "kind": "gmNote",
-                  "text": "Use his ordinary report below. No new post-completion discrepancy is added to the successful branch."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b183",
-          "kind": "spoken",
-          "speaker": "ESBERN",
-          "line": "What happened in there?"
-        },
-        {
-          "id": "bleeding-finale-1209:b184",
-          "kind": "stop",
-          "text": "Let the players report it. If a PC died, give their player room. Do not interrupt a farewell to deliver a hook."
-        },
-        {
-          "id": "bleeding-finale-1209:b185",
-          "kind": "spoken",
-          "speaker": "ESBERN",
-          "line": "I still need the Dragonstone. Without that map, I’m guessing at graves."
-        },
-        {
-          "id": "bleeding-finale-1209:b186",
-          "kind": "gmNote",
-          "text": "Bleak Falls remains a continuing story objective, not a newly expiring emergency. His request does not move the party. Burial, rest, companion research and other urgent obligations remain real choices."
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b190",
-          "kind": "card",
-          "title": "GM consequences carried forward — not player omniscience",
-          "items": [
-            "FireA: Krusp and Danica handle Windhelm. Plague attrition scars her lungs; the later dragon maiming is a separate event. Deliver actual reports later, not as Esbern’s instant news.",
-            "FireC: Dragonstone remains unrecovered; Antoine rebuilds unobserved; Strain2.0 pressure continues. A month between real sessions does not itself advance fictional weeks.",
-            "If Gaelen escaped, Eldergleam remains his work and the Lanterns interest him. If actually killed, record that instead; do not reuse a dead NPC. No automatic revenge attack.",
-            "Outstanding: Dirge reckoning, the Ring’s information, Mable’s burial, companion choices. GEAR’s study does not complete the Arkngthamz or Resonator quests."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:legacy:bleeding-return:b208",
-          "kind": "card",
-          "title": "The larger story — carry the established seeds, do not cash them early",
-          "items": [
-            "TONIGHT CLOSES THIS RITUAL: the Throat’s working is disrupted or its completion has consequences. This is not the end of the Dagon threat or the campaign. Saving the mountain is a real local victory even if Gaelen escapes.",
-            "SAIJAH / ELDERGLEAM: preserve the evidence she encountered: gildergreen corruption, the Throat, the repeated word TOWER and pain from separate sources. The planned connection belongs to her player on the road out, days later. If she makes it now, hear her; never require a predetermined realization or deliver it through an NPC.",
-            "DANICA / THE HEART: the real Eldergleam’s location belongs to the chosen sisters. Reconciliation with Danica is the established Kynareth cure route; one sister is in Whiterun, another visiting Solitude. These are GM knowledge until learned. No named map pin or automatic disclosure from Esbern.",
-            "OPEN INTERVENTIONS: gildergreen nodes remain saveable. The Solitude node is the planned strong first opportunity; prepare the actual road encounter when the party chooses its road. Hircine’s Alpha/cull alternative remains later, including Ylva’s long-fuse part. Tonight’s Talon choice does not play that reckoning early.",
-            "THE CAMPAIGN FORK: The Augur’s recording unlocks the False Dragonborn route in either outcome; GEAR and the Augur still need a little more data and synthesis, or the party can pursue the Mysterium Xarxes; Razor, site, sacrifice and costs remain. Bjorn’s unexplained changes continue to support the other path without confirming him here. Neither route is selected tonight by prep.",
-            "STRATEGIC THREAD: Esbern still needs the Dragonstone. Bleak Falls leads back toward Alduin’s Wall / Sky Haven and the campaign’s dragon investigation. Burial, rest, companion care and other obligations are real competing priorities; his request does not pick the next adventure.",
-            "REWARD PRIORITY: the broad gate outline mentions a Word of Power. The detailed module Scene23 and current runsheet specify sanctuary, scholarship and Word Wall locations instead of an instant Shout. Use that specific reward here; do not invent a new Word or a Dragonborn recognition ceremony."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b187",
-          "kind": "list",
-          "title": "SAVE THE ACTUAL ENDING",
-          "items": [
-            "Ritual: disrupted / completed / still active at voluntary stop; final shared HP and elapsed full cycles. No claim that the combat ended merely because a transcript ended.",
-            "Gaelen and Jasper: alive/dead/escaped/captured; actual keeper survivors; actual deaths and rescues. No automatic return of a dead NPC.",
-            "Each sheet: current HP/FP, needles, paralysis and other conditions, spent powers/absorptions/potions, active substances, actual aging. Use the existing save/export; do not press Reset encounter.",
-            "Varon: permanent cure, 3 total Minors, Stage 0/practice earned, stay/leave/open and how the company treated him. Nora: working holder, Augur contact, observed findings, next research promise; no invented parent rescue.",
-            "False Dragonborn route unlocked by the Augur’s recording in either outcome; record remaining data and synthesis work, or the Mysterium Xarxes route. Saijah: altar dedication/trade only if actually chosen. AP total per player: 1 on failure (troll), 2 on success (troll + stopped ritual). Count each award once and subtract AP already recorded; collected loot only.",
-            "Mable/Balthazar/Mila and all companions accounted for. Burial promise, rest location, player-chosen next intention. New prep is not entered as played canon."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b188",
-          "kind": "stop",
-          "text": "Ask each player for a final action or next-session intention. End once those actions and the actual saves are recorded. The campaign continues beyond this ritual."
-        },
-        {
-          "id": "bleeding-finale-1209:b189",
-          "kind": "exit",
-          "description": "End tonight. Preserve the outcome and prepare the destination they actually chose."
-        },
-        {
-          "id": "bleeding-finale-1209:b213",
-          "kind": "exit",
-          "description": "Completed ritual only: obsidian reward and broken time",
-          "targetSceneId": "bleeding-finale-1209:fractured-time"
-        },
-        {
-          "id": "bleeding-finale-1209:b307",
-          "kind": "exit",
-          "description": "Completed ritual only: return to High Hrothgar",
-          "targetSceneId": "bleeding-finale-1209:greybeards-completion"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
       "id": "bleeding-finale-1209:fractured-time",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "07C — Completion: the shards and broken time",
       "subtitle": "Use only after the ritual completes. The reward and the global consequence both endure.",
       "kind": "resolution",
@@ -2366,10 +1539,10 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
               "label": "They reach Esbern at the bronze doors",
               "blocks": [
                 {
-                  "id": "bleeding-finale-1209:b275",
+                  "id": "bleeding-finale-1209:after262",
                   "kind": "exit",
-                  "description": "At their actual reunion: Esbern’s report and time discrepancy",
-                  "targetSceneId": "bleeding-finale-1209:close"
+                  "description": "First reunion at the bronze doors",
+                  "targetSceneId": "bleeding-finale-1209:esbern-reunion"
                 }
               ]
             },
@@ -2378,9 +1551,10 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
               "label": "They reach the den and Mable’s remains",
               "blocks": [
                 {
-                  "id": "bleeding-finale-1209:b201",
-                  "kind": "gmNote",
-                  "text": "Mable and Balthazar remain where events placed them. Let the players check the preserved remains and animal and decide how to honor their burial promise. Do not add a surprise aging roll or decide their condition without established play."
+                  "id": "bleeding-finale-1209:after263",
+                  "kind": "exit",
+                  "description": "Mable and Balthazar in the upper den",
+                  "targetSceneId": "bleeding-finale-1209:den-return"
                 }
               ]
             },
@@ -2444,251 +1618,99 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
       "schemaVersion": 2
     },
     {
-      "id": "bleeding-finale-1209:bjorn-turn",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "06A — Gaelen’s turn: Bjorn",
-      "subtitle": "Loss, Mila, and the people he is protecting now.",
-      "kind": "conversation",
-      "type": "social",
+      "id": "bleeding-finale-1209:withdrawal",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "08 — Retreat, truce or party down",
+      "subtitle": "A real exit and real rescues. Neither a forced win nor a surprise TPK.",
+      "kind": "endings",
+      "type": "set-piece",
       "blocks": [
         {
-          "id": "bleeding-finale-1209:b214",
-          "kind": "gmAlert",
-          "text": "One opportunity on Gaelen’s real turn, in the order that fits the table. Use each once, only while he and the addressed companion are present and able to respond. Pause for PCs. This is not an extra turn, a loyalty test, or a prerequisite to either ending. If the array ends early, follow the earned result instead of finishing the speeches."
-        },
-        {
-          "id": "bleeding-finale-1209:b215",
+          "id": "bleeding-finale-1209:b95",
           "kind": "readAloud",
           "paragraphs": [
-            "Gaelen turns toward Bjorn."
+            "The stairs behind you lead back toward the bronze doors."
           ]
         },
         {
-          "id": "bleeding-finale-1209:b216",
-          "kind": "gmNote",
-          "text": "Address Bjorn where he actually stands. Gaelen can see his care for Mila; he cannot know Bjorn’s undisclosed marriage or name Mable unless told of her. Delivery: an offer made to a grieving man, not a diagnosis of his entire life."
-        },
-        {
-          "id": "bleeding-finale-1209:b217",
-          "kind": "spoken",
-          "speaker": "GAELEN",
-          "line": "You’ve lost people. I can see how carefully you watch her. I want a world where you don’t have to lose anyone else."
-        },
-        {
-          "id": "bleeding-finale-1209:b218",
-          "kind": "spoken",
-          "speaker": "BJORN",
-          "line": "What happens to her? When your world comes?"
-        },
-        {
-          "id": "bleeding-finale-1209:b219",
-          "kind": "stop",
-          "text": "Let a player answer or interrupt. Bjorn means Mila’s own self and memories. If that question remains unanswered, continue below; do not require the players to ask the exact question again."
-        },
-        {
-          "id": "bleeding-finale-1209:b220",
-          "kind": "spoken",
-          "speaker": "GAELEN",
-          "line": "I don’t know what she will remember. I can’t promise she will remain as she is."
-        },
-        {
-          "id": "bleeding-finale-1209:b221",
-          "kind": "spoken",
-          "speaker": "BJORN",
-          "line": "Then I can’t let you make that choice for her."
-        },
-        {
-          "id": "bleeding-finale-1209:b222",
-          "kind": "stop",
-          "text": "Give the players the next words or actions. Bjorn remains with the Lanterns. Gaelen hears the objection; his uncertainty is real. If asked why he continues: “I see what people endure here. I believe we can make something better.” He cannot promise continuity to win the argument."
-        },
-        {
-          "id": "bleeding-finale-1209:b223",
-          "kind": "exit",
-          "description": "Return to the current turn and clock",
-          "targetSceneId": "bleeding-finale-1209:combat"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:mila-turn",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "06B — Gaelen’s turn: Mila",
-      "subtitle": "Her questions concern the people she loves.",
-      "kind": "conversation",
-      "type": "social",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b224",
-          "kind": "gmAlert",
-          "text": "One opportunity on Gaelen’s real turn, in the order that fits the table. Use each once, only while he and the addressed companion are present and able to respond. Pause for PCs. This is not an extra turn, a loyalty test, or a prerequisite to either ending. If the array ends early, follow the earned result instead of finishing the speeches."
-        },
-        {
-          "id": "bleeding-finale-1209:b225",
-          "kind": "readAloud",
-          "paragraphs": [
-            "Mila looks from Gaelen to the person beside her."
-          ]
-        },
-        {
-          "id": "bleeding-finale-1209:b226",
-          "kind": "gmNote",
-          "text": "Mila asks a trusted person actually beside her first. Mable’s death and her own aging are known; her mother’s private history is not material for Gaelen to reveal. If Bjorn’s exchange already answered memory, start with her care question rather than replaying the same uncertainty."
-        },
-        {
-          "id": "bleeding-finale-1209:b227",
-          "kind": "spoken",
-          "speaker": "MILA",
-          "line": "Does Mable come with us?"
-        },
-        {
-          "id": "bleeding-finale-1209:b228",
-          "kind": "stop",
-          "text": "Let the person she addresses answer. If Gaelen is asked, he says: “I don’t know what remains of us afterward.” No fabricated reunion, guarantee that Mable returns, or parental rescue."
-        },
-        {
-          "id": "bleeding-finale-1209:b229",
-          "kind": "spoken",
-          "speaker": "MILA",
-          "line": "Do we remember? Who takes care of us?"
-        },
-        {
-          "id": "bleeding-finale-1209:b230",
-          "kind": "stop",
-          "text": "Let the players answer. If they turn the question to Gaelen, or leave it with him, use his answer below. They can address her fear without solving the metaphysics."
-        },
-        {
-          "id": "bleeding-finale-1209:b231",
-          "kind": "spoken",
-          "speaker": "GAELEN",
-          "line": "I want everyone to be free of pain. I don’t know what caring for one another will look like afterward."
-        },
-        {
-          "id": "bleeding-finale-1209:b232",
-          "kind": "spoken",
-          "speaker": "MILA",
-          "line": "I want to remember them."
-        },
-        {
-          "id": "bleeding-finale-1209:b233",
-          "kind": "stop",
-          "text": "Give the room back to the players. Mila remains with the Lanterns. She is asking for people and memories, not conducting a philosophy debate. If a previous answer changes her next question, follow that answer rather than reading through it."
-        },
-        {
-          "id": "bleeding-finale-1209:b234",
-          "kind": "exit",
-          "description": "Return to the current turn and clock",
-          "targetSceneId": "bleeding-finale-1209:combat"
-        }
-      ],
-      "enemies": [],
-      "exits": [],
-      "tags": [
-        "Fire B",
-        "9 December",
-        "final three rounds"
-      ],
-      "schemaVersion": 2
-    },
-    {
-      "id": "bleeding-finale-1209:ylva-turn",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
-      "title": "06C — Gaelen’s turn: Ylva",
-      "subtitle": "The hunt, judgment, and Alfonso’s acceptance.",
-      "kind": "conversation",
-      "type": "social",
-      "blocks": [
-        {
-          "id": "bleeding-finale-1209:b235",
-          "kind": "gmAlert",
-          "text": "One opportunity on Gaelen’s real turn, in the order that fits the table. Use each once, only while he and the addressed companion are present and able to respond. Pause for PCs. This is not an extra turn, a loyalty test, or a prerequisite to either ending. If the array ends early, follow the earned result instead of finishing the speeches."
-        },
-        {
-          "id": "bleeding-finale-1209:b236",
-          "kind": "gmNote",
-          "text": "Check her actual form. She was fighting as a werewolf. Spoken lines require established speech or her own legal return to a speaking form. Do not grant wolf speech, shift her for a speech, or delay the ritual. The nonverbal branch below works if she stays transformed."
-        },
-        {
-          "id": "bleeding-finale-1209:b237",
-          "kind": "spoken",
-          "speaker": "GAELEN",
-          "line": "Rules are the bars, hunter. I am unbending them."
-        },
-        {
-          "id": "bleeding-finale-1209:b247",
+          "id": "bleeding-finale-1209:b108",
           "kind": "choices",
-          "prompt": "Ylva’s actual ability to answer",
+          "prompt": "What is happening now?",
           "options": [
             {
-              "id": "bleeding-finale-1209:o243",
-              "label": "She can speak in her present form",
+              "id": "bleeding-finale-1209:o98",
+              "label": "They leave while the array is still active",
               "blocks": [
                 {
-                  "id": "bleeding-finale-1209:b238",
-                  "kind": "spoken",
-                  "speaker": "YLVA",
-                  "line": "The rules are what make the hunt HOLY. Prey runs, hunter chases, the fastest wins—that is the whole church. You are not freeing anything. You are pissing on the game."
-                },
-                {
-                  "id": "bleeding-finale-1209:b239",
-                  "kind": "stop",
-                  "text": "Let Alfonso and the others answer. Her objection belongs to her existing faith; it is not a new bargain with Hircine."
-                },
-                {
-                  "id": "bleeding-finale-1209:b240",
+                  "id": "bleeding-finale-1209:b96",
                   "kind": "gmNote",
-                  "text": "If judgment or her expulsion is actually raised, use the personal answer; otherwise do not tack on a second argument."
+                  "text": "Use actual movement and transport of wounded along the known stair. Keep the three-cycle clock at its existing remainder; do not reset it because the camera moves. Jasper chooses actual pursuit; Gaelen does not chase. No free movement for either side. If an ally stays to attack the array, resolve that action before the relevant end pulse."
                 },
                 {
-                  "id": "bleeding-finale-1209:b241",
-                  "kind": "spoken",
-                  "speaker": "YLVA",
-                  "line": "Alfonso knows what I am. He stays. You’re looking at the whole world and deciding it isn’t good enough."
-                },
-                {
-                  "id": "bleeding-finale-1209:b242",
-                  "kind": "stop",
-                  "text": "Give Alfonso the next words if he wants them. Ylva’s acceptance of herself and the party’s acceptance of her remain settled."
+                  "id": "bleeding-finale-1209:b97",
+                  "kind": "exit",
+                  "description": "At the third pulse with pool above zero",
+                  "targetSceneId": "bleeding-finale-1209:completion"
                 }
               ]
             },
             {
-              "id": "bleeding-finale-1209:o246",
-              "label": "She remains a werewolf without established speech",
+              "id": "bleeding-finale-1209:o101",
+              "label": "They leave after completion or shutdown",
               "blocks": [
                 {
-                  "id": "bleeding-finale-1209:b244",
-                  "kind": "readAloud",
-                  "paragraphs": [
-                    "Ylva turns her head toward Alfonso, then faces Gaelen again. Her lips lift from her teeth."
-                  ]
+                  "id": "bleeding-finale-1209:b99",
+                  "kind": "gmNote",
+                  "text": "The ritual outcome is already settled. Continue any real pursuit and outstanding harmful effect, then let them reach Esbern if they actually do. Stable travel does not require replaying every empty stair as combat. No automatic heal on arrival."
                 },
                 {
-                  "id": "bleeding-finale-1209:b245",
-                  "kind": "stop",
-                  "text": "Give Alfonso or another present player the floor. Use her actual controller’s next legal action; the gesture grants no movement, attack or new power. If nobody answers, let her refusal stand and continue the turn. Save the spoken argument for a real speaking opportunity, if one occurs."
+                  "id": "bleeding-finale-1209:b100",
+                  "kind": "exit",
+                  "description": "Safe enough to speak and treat wounds",
+                  "targetSceneId": "bleeding-finale-1209:aftermath"
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:o104",
+              "label": "Some are down and others can still act",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b102",
+                  "kind": "gmNote",
+                  "text": "Name the actual downed characters and surviving rescuers. Ask for actions: healing they actually possess, potion at reach, carrying or dragging, real surrender terms. Do not erase an ally’s opportunity for a speech. The active clock still uses scheduled turn opportunities, including incapacitated slots."
+                },
+                {
+                  "id": "bleeding-finale-1209:b103",
+                  "kind": "exit",
+                  "description": "Use the live ledger",
+                  "targetSceneId": "bleeding-finale-1209:combat"
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:o107",
+              "label": "Nobody on the party side can act",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b105",
+                  "kind": "gmNote",
+                  "text": "Check surviving companions and actual established rescue powers first; do not forget NPCs. Jasper’s player chooses whether to stop attacking. Gaelen offers freely given help if alive, physically present and capable; he has no invented mass resurrection. If all real rescue is impossible, honor actual deaths and end at that state. Do not label unconscious PCs dead or conjure a reset."
+                },
+                {
+                  "id": "bleeding-finale-1209:b106",
+                  "kind": "exit",
+                  "description": "Record the actual result",
+                  "targetSceneId": "bleeding-finale-1209:close"
                 }
               ]
             }
           ]
         },
         {
-          "id": "bleeding-finale-1209:b248",
-          "kind": "gmNote",
-          "text": "Gaelen’s answer if needed: “I want to end the suffering. I know there are things here you love.” He does not belittle her faith or demand that Alfonso reject her. This moment does not resolve her later Hircine reckoning."
-        },
-        {
-          "id": "bleeding-finale-1209:b249",
+          "id": "bleeding-finale-1209:b109",
           "kind": "exit",
-          "description": "Return to the current turn and clock",
+          "description": "Live clock if still active",
           "targetSceneId": "bleeding-finale-1209:combat"
         }
       ],
@@ -2702,8 +1724,1879 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
       "schemaVersion": 2
     },
     {
+      "id": "bleeding-finale-1209:aftermath",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "09 — After danger: give them room",
+      "subtitle": "The danger has actually ended. Give the result room, then let players choose their next action.",
+      "kind": "resolution",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:after1",
+          "kind": "gmAlert",
+          "text": "Use only after hostilities and immediate rescue are settled. Gaelen/Jasper are gone only if play put them there. If the array is still active, its remaining pulses still resolve. Never mark a fight finished because the villains left while the working continues."
+        },
+        {
+          "id": "bleeding-finale-1209:after2",
+          "kind": "gmNote",
+          "text": "Default route when players ask what comes next: immediate care and the relevant root reward here; Esbern at the bronze doors on the way out; through the vault to Mable and Balthazar in the den; the monastery if they choose it; departure arrangements before descending. Varon/Nora/GEAR use whichever safe pause the players choose. This is a route through the actual spaces, not a compulsory NPC conversation circuit."
+        },
+        {
+          "id": "bleeding-finale-1209:after9",
+          "kind": "choices",
+          "prompt": "READ THE ACTUAL RESULT — one opening",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o5",
+              "label": "The array was stopped",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after3",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "The note beneath the floor has fallen away. Broken obsidian lies across the channels. The sap has drawn back into the root, leaving black lines in the stone.",
+                    "Footsteps and breathing carry across the chamber. The stair to the bronze doors is clear."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after4",
+                  "kind": "gmNote",
+                  "text": "Use the final sentence only once the exit really is clear. Retain any actual obstruction or combatant; do not create a new one. Temporal combat weather from this array has ended. Aging, injuries, skooma and existing unrelated conditions remain."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o8",
+              "label": "The ritual completed",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after6",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Red light runs through the split root. Dust rises from a channel, falls, and follows the same trail upward again. Five black fragments catch the light along the array.",
+                    "The stair leads back toward the bronze doors."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after7",
+                  "kind": "gmNote",
+                  "text": "Time is corrupted across Tamriel. The repeated dust is the local evidence now; the characters do not receive an omniscient report of every province. No new blast, unavoidable injury, aging roll or collapse accompanies this scene. The known exit remains usable unless actual play changed it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after10",
+          "kind": "stop",
+          "text": "Hold the silence long enough for a player to speak. Then ask aloud: “What does everyone do?” Name visible wounds from the actual sheets. Let them gather people, treat someone, inspect the root, talk or leave. Do not start the companion conversations on top of their first reaction."
+        },
+        {
+          "id": "bleeding-finale-1209:after11",
+          "kind": "list",
+          "title": "TELL THE PLAYERS THEIR AP AWARD",
+          "items": [
+            "The troll awards 1 AP per player in either outcome. Stopping the ritual awards 1 additional AP per player. Total: 1 AP on failure, 2 AP on success. Count each award once; if the troll AP is already recorded, add only the outstanding ritual AP."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after26",
+          "kind": "choices",
+          "prompt": "A playable opening if they need one — use only the present need",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o15",
+              "label": "They are quiet and someone needs help",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after12",
+                  "kind": "gmNote",
+                  "text": "Choose the living companion who actually needs aid and is able to speak. Acknowledge the wounds already established; invent none to manufacture this opening."
+                },
+                {
+                  "id": "bleeding-finale-1209:after13",
+                  "kind": "spoken",
+                  "speaker": "WOUNDED COMPANION",
+                  "line": "Can someone help me to the stairs?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after14",
+                  "kind": "stop",
+                  "text": "Ask who responds and how. A willing lift or escort is not a persuasion check. Preserve actual movement or carrying limits if danger remains. Use only the healing/potions the party actually has; no authored cure, automatic rest or refill is granted here."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o19",
+              "label": "They are ready to move, but have not accounted for Mable",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after16",
+                  "kind": "spoken",
+                  "speaker": "BJORN",
+                  "line": "We need to go back for Mable. Balthazar’s still up there."
+                },
+                {
+                  "id": "bleeding-finale-1209:after17",
+                  "kind": "stop",
+                  "text": "Address a player with Bjorn. Let them agree, ask about the route or make another plan. This is a reminder of an existing obligation, not a new test of whether Bjorn stays."
+                },
+                {
+                  "id": "bleeding-finale-1209:after18",
+                  "kind": "exit",
+                  "description": "On the way back: Esbern at the bronze doors",
+                  "targetSceneId": "bleeding-finale-1209:esbern-reunion"
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o25",
+              "label": "Alfonso seeks Ylva after the danger",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after20",
+                  "kind": "gmNote",
+                  "text": "If she is still a werewolf without established speech, use the physical greeting only. Any transformation or action remains hers under the actual rules."
+                },
+                {
+                  "id": "bleeding-finale-1209:after21",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Ylva comes alongside Alfonso. She rests her forearm against his."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after22",
+                  "kind": "stop",
+                  "text": "Alfonso has the next words or gesture. Her acceptance of herself and allegiance are settled."
+                },
+                {
+                  "id": "bleeding-finale-1209:after23",
+                  "kind": "spoken",
+                  "speaker": "YLVA — only in a speaking form",
+                  "line": "Come with me? I want to see that hall again."
+                },
+                {
+                  "id": "bleeding-finale-1209:after24",
+                  "kind": "gmNote",
+                  "text": "She means the vault of the first Companions they already explored. If they stop there, let Alfonso choose what to revisit. No new treasure, theological conversion, Hircine reckoning or duplicate reward is added."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b117",
+          "kind": "card",
+          "title": "Care and logistics that cannot disappear",
+          "items": [
+            "Use real healing, potions and rest rules; no automatic full recovery. Varon can suffer new ordinary injuries despite the cure. Jasper’s corpse/captive/survivor is whatever play produced.",
+            "Nora has just cried through the contact. Ask Orion/Saijah/Alfonso whether they sit with her, look at the sheet or need space. Do not assign their feelings. Varon’s decision needs a present conversation, not a hidden affection check.",
+            "If Bjorn needs help, bring that need to a player: Mable’s preserved remains and Balthazar are still in the upper den, and burial in the marsh remains promised. Do not leave them behind when selecting the next road.",
+            "Mila and Ylva stay with the company under the established ruling. Do not manufacture defections to repeat the companion argument. Wounds and practical requests can still need attention.",
+            "The Augur’s recording has unlocked the False Dragonborn route regardless of ritual outcome. GEAR and the Augur need a little more data to synthesize a usable ritual, or the party can pursue the Mysterium Xarxes as another route. Do not require the former intact-scan/released-scan/sample checklist."
+          ],
+          "open": false
+        },
+        {
+          "id": "bleeding-finale-1209:after27",
+          "kind": "gmNote",
+          "text": "Pacing: choose conversations from what the players do. If they head out immediately, Esbern is at the bronze doors before the upper den. Varon and Nora can speak at the first safe pause; do not teleport anyone or charge an emotional scene a combat round after initiative has ended."
+        },
+        {
+          "id": "bleeding-finale-1209:after28",
+          "kind": "exit",
+          "description": "Varon: relief, first practice, and his own future",
+          "targetSceneId": "bleeding-finale-1209:varon"
+        },
+        {
+          "id": "bleeding-finale-1209:after29",
+          "kind": "exit",
+          "description": "Nora: company and the first useful research",
+          "targetSceneId": "bleeding-finale-1209:nora"
+        },
+        {
+          "id": "bleeding-finale-1209:after30",
+          "kind": "exit",
+          "description": "GEAR: the recording and the False Dragonborn route",
+          "targetSceneId": "bleeding-finale-1209:gear-reward"
+        },
+        {
+          "id": "bleeding-finale-1209:after31",
+          "kind": "exit",
+          "description": "Shutdown only: Saijah’s offered dedication",
+          "targetSceneId": "bleeding-finale-1209:altar"
+        },
+        {
+          "id": "bleeding-finale-1209:after32",
+          "kind": "exit",
+          "description": "Completion only: recover and explain the Tempo shards",
+          "targetSceneId": "bleeding-finale-1209:fractured-time"
+        },
+        {
+          "id": "bleeding-finale-1209:after33",
+          "kind": "exit",
+          "description": "At the bronze doors: the first reunion with Esbern",
+          "targetSceneId": "bleeding-finale-1209:esbern-reunion"
+        },
+        {
+          "id": "bleeding-finale-1209:after34",
+          "kind": "exit",
+          "description": "Shutdown only: the masters arrive by the inner stair",
+          "targetSceneId": "bleeding-finale-1209:greybeards"
+        },
+        {
+          "id": "bleeding-finale-1209:after35",
+          "kind": "exit",
+          "description": "Completion only, if they visit: High Hrothgar’s resistance",
+          "targetSceneId": "bleeding-finale-1209:greybeards-completion"
+        },
+        {
+          "id": "bleeding-finale-1209:after36",
+          "kind": "exit",
+          "description": "At the upper den: Mable and Balthazar",
+          "targetSceneId": "bleeding-finale-1209:den-return"
+        },
+        {
+          "id": "bleeding-finale-1209:after37",
+          "kind": "exit",
+          "description": "Everyone accounted for: prepare to descend",
+          "targetSceneId": "bleeding-finale-1209:close"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:varon",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "10 — Varon chooses what comes next",
+      "subtitle": "The permanent cure is already real. Let a player share the relief and his next choice.",
+      "kind": "conversation",
+      "type": "social",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:after38",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Varon opens his hand and turns it over. His thumb moves behind his ear, then follows the line of his jaw. He repeats the movement."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after39",
+          "kind": "spoken",
+          "speaker": "VARON",
+          "line": "It still doesn’t hurt."
+        },
+        {
+          "id": "bleeding-finale-1209:after40",
+          "kind": "stop",
+          "text": "Address Saijah or Alfonso, whichever is actually beside him. Let their response set the scene. If he has ordinary new battle wounds, distinguish them openly: the old nerve pain is gone; those injuries still need treatment."
+        },
+        {
+          "id": "bleeding-finale-1209:after52",
+          "kind": "choices",
+          "prompt": "How he takes their response",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o44",
+              "label": "They are glad for him / ask how it feels",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after41",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Varon bends his wrist farther, watching the skin move over it."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after42",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "I keep waiting for it to start again."
+                },
+                {
+                  "id": "bleeding-finale-1209:after43",
+                  "kind": "stop",
+                  "text": "Let the player answer. An offered touch or examination is their action; do not place their hand on him for them. Let this remain relief rather than using it as the opening of a lecture."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o48",
+              "label": "They still want to examine whether the cure is dangerous",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after45",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "You can look. Ask me before you change anything."
+                },
+                {
+                  "id": "bleeding-finale-1209:after46",
+                  "kind": "gmNote",
+                  "text": "A physical examination finds coherent living tissue where the old scarred seams were. No illusion hides the same damage underneath. No curse, allegiance, secret debt or Gaelen-dependent upkeep is present. Give that finding on the examination; a roll does not decide whether the cure was genuine."
+                },
+                {
+                  "id": "bleeding-finale-1209:after47",
+                  "kind": "stop",
+                  "text": "Let the player state what they actually inspect. An invasive test or spell still needs his consent and its normal procedure. Do not reopen the parental channel as a comparison."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o51",
+              "label": "They condemn him for accepting / demand he reject Gaelen",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after49",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "I was hurting. He offered help. I wanted it."
+                },
+                {
+                  "id": "bleeding-finale-1209:after50",
+                  "kind": "stop",
+                  "text": "Let the addressed player answer. Respect for his bodily choice matters. Disagreement about the ritual does not itself drive him away; coercion and treating his relief as betrayal can. No hidden loyalty roll decides the conversation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after72",
+          "kind": "choices",
+          "prompt": "First practice — only with time, safety, and his participation",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o68",
+              "label": "He has a safe pause and chooses to try",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after53",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "He said I could learn to change it. Will you stay while I try?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after54",
+                  "kind": "stop",
+                  "text": "Give the player a response. Use one Standard Magic roll against Varon’s current own Magic. This is the day’s one qualifying practice session, not a Minor-action disguise. Do not charge a new FP price or let repeated rolls farm progress."
+                },
+                {
+                  "id": "bleeding-finale-1209:after67",
+                  "kind": "choices",
+                  "prompt": "The actual practice result",
+                  "options": [
+                    {
+                      "id": "bleeding-finale-1209:after-o58",
+                      "label": "Success",
+                      "blocks": [
+                        {
+                          "id": "bleeding-finale-1209:after55",
+                          "kind": "readAloud",
+                          "paragraphs": [
+                            "One ear tip lengthens beneath Varon’s fingers. He follows its edge, draws a breath, and guides it back."
+                          ]
+                        },
+                        {
+                          "id": "bleeding-finale-1209:after56",
+                          "kind": "spoken",
+                          "speaker": "VARON",
+                          "line": "Did you see that?"
+                        },
+                        {
+                          "id": "bleeding-finale-1209:after57",
+                          "kind": "stop",
+                          "text": "Let the player respond. Record one study success. Stage1 requires three successful daily sessions; this is a first glimpse, not mastered local control or a full disguise."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "bleeding-finale-1209:after-o62",
+                      "label": "Failure, other than natural20",
+                      "blocks": [
+                        {
+                          "id": "bleeding-finale-1209:after59",
+                          "kind": "readAloud",
+                          "paragraphs": [
+                            "Varon presses two fingers to his ear, then lowers his hand."
+                          ]
+                        },
+                        {
+                          "id": "bleeding-finale-1209:after60",
+                          "kind": "spoken",
+                          "speaker": "VARON",
+                          "line": "I’ll try again tomorrow."
+                        },
+                        {
+                          "id": "bleeding-finale-1209:after61",
+                          "kind": "gmNote",
+                          "text": "The practice session is spent. Retain prior successes and the permanent cure. The next qualifying session is another in-fiction day, not another immediate roll."
+                        }
+                      ]
+                    },
+                    {
+                      "id": "bleeding-finale-1209:after-o66",
+                      "label": "Natural20 — harmless cosmetic mismatch",
+                      "blocks": [
+                        {
+                          "id": "bleeding-finale-1209:after63",
+                          "kind": "readAloud",
+                          "paragraphs": [
+                            "Both ear tips sharpen to different lengths. Varon feels one, then the other."
+                          ]
+                        },
+                        {
+                          "id": "bleeding-finale-1209:after64",
+                          "kind": "spoken",
+                          "speaker": "VARON",
+                          "line": "I meant to change one."
+                        },
+                        {
+                          "id": "bleeding-finale-1209:after65",
+                          "kind": "gmNote",
+                          "text": "Temporary harmless mismatch only. No damage, pain relapse, racial package, disguise mastery or permanence. Record the failed day’s session; let the harmless change settle without another roll tax."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o71",
+              "label": "Unsafe, rushed, or he wants to wait",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after69",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "Later. I want somewhere I can sit."
+                },
+                {
+                  "id": "bleeding-finale-1209:after70",
+                  "kind": "gmNote",
+                  "text": "Keep the practice available for the first real safe pause. Three total Minor Actions already apply and never depend on this roll succeeding."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b146",
+          "kind": "card",
+          "title": "Free Form — complete present learning limits",
+          "items": [
+            "Scope: self only, physical living humanoid form. Flesh, nerves, bone and eyes change together. No altered soul, borrowed memories, languages, skills, spell ranks, racial powers, equipment, armor, or phylactery. No animal/dragon/Daedric forms, regeneration, extra limbs, damage bonus, natural weapon, immunity, automatic escape, or automatic deception. This body still suffers ordinary injury. Changing form cannot heal it. He can sustain a chosen form without concentration or an upkeep cost. Sleep/unconsciousness does not strip away the form or undo the cure. Breton is his resting self-image, not a compulsory reset or lifespan bill. Do not age him, shorten his remaining life, or assign racial vulnerabilities from appearance. These require separate design if ever relevant.",
+            "Stage 0 -- CURED / UNTRAINED Existing scars and nerve damage cease causing pain. Three total Minors are active immediately. A first small experiment is available, not a complete disguise. Stage 1 is learned through three successful practice sessions, each a Standard Magic roll against his OWN current Magic. One qualifying study session per in-fiction day; multiple combat turns cannot be farmed into days of training. Failed study spends that session without removing accumulated successes or bringing pain back. Natural 20 produces a temporary harmless cosmetic mismatch; it causes no injury.",
+            "Stage 1 -- LOCAL CONTROL Minor Action, 1 FP, no roll to repeat a learned alteration: change one feature such as eye color, hair, ear shape, nose or surface skin tone. No stat/racial change. A true new feature can be practised under the same learning rule. Three further successful daily study sessions unlock Stage 2. They may overlap ordinary travel/rest, not an active fight.",
+            "Stage 2 -- COMPLETE PRESENTATION Major Action, 3 FP, change the overall humanoid appearance within his existing height/build envelope. No size/reach/movement/strength change. Voice copying, exact impersonation, unfamiliar anatomy and broad changes of stature are NOT yet mastered. A learned appearance requires no roll; convincing someone he is another person uses ordinary opposed deception and evidence. Knowing a face supplies no private knowledge about it.",
+            "Future mastery: full humanoid stature/voice and precise impersonation are the long-term direction, not unlocked powers tonight. Build those limits when Stage 2 is earned. Mark the stage honestly; no vague at-will disguise is awarded at Stage 0. His movement reward never depends on study success."
+          ],
+          "open": false
+        },
+        {
+          "id": "bleeding-finale-1209:after82",
+          "kind": "choices",
+          "prompt": "His future — decide from the actual conversation, not a mandatory departure",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o77",
+              "label": "He stays with the company",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after73",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "I want to stay with you."
+                },
+                {
+                  "id": "bleeding-finale-1209:after74",
+                  "kind": "stop",
+                  "text": "Give the addressed PC time to answer. Ask what practical support they actually offer: time to learn, treatment of new wounds, company or help with obligations."
+                },
+                {
+                  "id": "bleeding-finale-1209:after75",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "Help me learn what I can do with this."
+                },
+                {
+                  "id": "bleeding-finale-1209:after76",
+                  "kind": "gmNote",
+                  "text": "Record the offered help and his decision. If asked to condemn Gaelen, he can answer: “He helped me. I’m going to remember that.” He can remain an ally with a different view; no renunciation buys retention."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o78",
+              "label": "He chooses Valenwood",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:b133",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "I’m going to Valenwood. I want to see where I come from."
+                },
+                {
+                  "id": "bleeding-finale-1209:b134",
+                  "kind": "stop",
+                  "text": "Let the addressed PC respond. Hear a concrete invitation before finalizing departure. Friendship and departure can coexist."
+                },
+                {
+                  "id": "bleeding-finale-1209:b135",
+                  "kind": "gmNote",
+                  "text": "When he can speak privately with Orion, deliver the following warning. This is the planned present development, not a retroactively discovered letter."
+                },
+                {
+                  "id": "bleeding-finale-1209:b136",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "Finish Hroki’s contract. The Brotherhood is discussing a contract on you. Grelod drew attention, and you’ve kept them waiting. You can still put this right. Be careful."
+                },
+                {
+                  "id": "bleeding-finale-1209:b137",
+                  "kind": "stop",
+                  "text": "Give Orion room to answer; invent no dispatched assassin, named informant or new deadline."
+                },
+                {
+                  "id": "bleeding-finale-1209:b138",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "Good luck."
+                },
+                {
+                  "id": "bleeding-finale-1209:b139",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Varon stops beside Saijah. His hand rises toward the scar behind his ear, then drops to his side."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:b140",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "Vena. I…"
+                },
+                {
+                  "id": "bleeding-finale-1209:b141",
+                  "kind": "stop",
+                  "text": "Saijah has the next words. Do not script a kiss, pursuit or rejection. After her response, resolve his real farewell and record when/how he leaves safely."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o81",
+              "label": "He has not decided / rescue takes priority",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after79",
+                  "kind": "spoken",
+                  "speaker": "VARON",
+                  "line": "Let’s get everyone out first."
+                },
+                {
+                  "id": "bleeding-finale-1209:after80",
+                  "kind": "gmNote",
+                  "text": "Record OPEN. No unseen defection while the party carries wounded. Return to his decision during an actual pause; do not withhold the cure or movement benefit until he answers."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after83",
+          "kind": "exit",
+          "description": "Return to the company",
+          "targetSceneId": "bleeding-finale-1209:aftermath"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:nora",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "11 — Nora: keep the notes, stay with her",
+      "subtitle": "The contact is over. The working is in Saijah’s satchel. This is the next step, not a second reveal.",
+      "kind": "conversation",
+      "type": "social",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:after84",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Nora holds one of the stones at her throat between her finger and thumb. She lets it rest against her chest and turns toward Saijah."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after85",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "Could we look at what he wrote?"
+        },
+        {
+          "id": "bleeding-finale-1209:after86",
+          "kind": "stop",
+          "text": "Saijah chooses whether to take out the sheet she actually holds. If she is elsewhere or unable to respond, Nora asks the present player to help her reach Saijah; do not transfer the sheet offscreen. Orion and Alfonso may join if present."
+        },
+        {
+          "id": "bleeding-finale-1209:after97",
+          "kind": "choices",
+          "prompt": "What she needs from the player now",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o90",
+              "label": "They sit with her / ask how she is",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after87",
+                  "kind": "spoken",
+                  "speaker": "NORA",
+                  "line": "They kept trying to hold my hand."
+                },
+                {
+                  "id": "bleeding-finale-1209:after88",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "She opens her palm above the stone."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after89",
+                  "kind": "stop",
+                  "text": "Let the player speak, stay quiet, or offer contact. Nora does not produce an elegant conclusion about grief or demand a reply from her parents. If they ask whether she wants to try again: “I want to understand what happened first.”"
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o93",
+              "label": "They need to move or cannot study yet",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after91",
+                  "kind": "spoken",
+                  "speaker": "NORA",
+                  "line": "Please keep it safe. Will you look at it with me when we stop?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after92",
+                  "kind": "stop",
+                  "text": "Hear the actual promise and record it. Do not turn an urgent evacuation into abandonment, force a new contact, or require a trip to Winterhold before notes can be kept."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o96",
+              "label": "They tell her to forget it or stop caring about Gaelen’s help",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after94",
+                  "kind": "spoken",
+                  "speaker": "NORA",
+                  "line": "I’m keeping what he gave me. I want to understand it."
+                },
+                {
+                  "id": "bleeding-finale-1209:after95",
+                  "kind": "stop",
+                  "text": "Give the player the floor. Nora can accept help from both Gaelen and her friends without joining him or agreeing to his ritual. Do not resolve her whole grief arc in this reply."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after98",
+          "kind": "readAloud",
+          "tag": "GM REMINDER — give when the working enters the conversation",
+          "paragraphs": [
+            "You have contacted the Augur through a crystal. His mind remained in the College’s stone when the crystal was removed. You still have that possible source of help."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after99",
+          "kind": "spoken",
+          "speaker": "NORA",
+          "line": "Could we ask him about this?"
+        },
+        {
+          "id": "bleeding-finale-1209:after111",
+          "kind": "choices",
+          "prompt": "The useful next step",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o107",
+              "label": "They contact the Augur with an available crystal",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after100",
+                  "kind": "gmNote",
+                  "text": "Use the actual crystal and remaining availability. Do not restore a spent use or treat the crystal as his soul-vessel. Settle an unknown resource openly before expenditure."
+                },
+                {
+                  "id": "bleeding-finale-1209:after101",
+                  "kind": "spoken",
+                  "speaker": "AUGUR",
+                  "line": "Let me see the working. Tell me what happened when she spoke to them."
+                },
+                {
+                  "id": "bleeding-finale-1209:after102",
+                  "kind": "stop",
+                  "text": "The players give their account: attempted handclasp, repeated sound, deterioration and closure. Do not replay an image above Nora’s hands to illustrate their description."
+                },
+                {
+                  "id": "bleeding-finale-1209:after103",
+                  "kind": "spoken",
+                  "speaker": "AUGUR",
+                  "line": "Show me where he closed the connection."
+                },
+                {
+                  "id": "bleeding-finale-1209:after104",
+                  "kind": "stop",
+                  "text": "Let a player identify or ask about the fifth operation. The complete working below gives them the actual material to discuss. If nobody can parse the mark, he can point to the closure figure on the sheet; there is no correct-question gate."
+                },
+                {
+                  "id": "bleeding-finale-1209:after105",
+                  "kind": "spoken",
+                  "speaker": "AUGUR",
+                  "line": "That is the part to keep separate from her protection. Study it before you open anything again."
+                },
+                {
+                  "id": "bleeding-finale-1209:after106",
+                  "kind": "gmNote",
+                  "text": "This supplies a concrete analysis task, not a castable new spell. His assistance does not replace Nora’s work or require the parents to answer again."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o110",
+              "label": "The crystal is unavailable / they begin with their own notes",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after108",
+                  "kind": "spoken",
+                  "speaker": "NORA",
+                  "line": "Tell me what you saw. I want to write it beside his drawings."
+                },
+                {
+                  "id": "bleeding-finale-1209:after109",
+                  "kind": "stop",
+                  "text": "Let each participating player contribute an observed detail or a question. Record what they actually say. Use the five-operation card below as the worksheet; this is real evidence preservation, not an invented daily progress currency."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b168",
+          "kind": "handout",
+          "title": "Gaelen’s working — the sheet Saijah holds",
+          "text": "MASTER CONJURATION -- CONTACT THROUGH AN EXISTING SOUL BOND\r\nPurpose: render an already connected soul's attempted communication\r\nperceptible to nearby observers while retaining the subject in its current\r\nvessel/condition. This neither calls a dead person back nor restores one.\r\nThis working is exceptionally complex: identification, selective contact,\r\ntranslation, bounded manifestation and safe closure must work together.\r\n\r\n1. IDENTIFY the actual gem, its resident remainder and the existing bond\r\n   to Nora. Record which signal belongs to protection before opening.\r\n2. CONNECT through that existing bond. Preserve its attachment to Nora;\r\n   open no free-standing gate and invite no unrelated entity.\r\n3. TRANSLATE attempted sensation/gesture into visible and audible form.\r\n   Preserve gaps and errors. Filling them with expected words fabricates\r\n   an answer; apparent fluency would not establish identity or recovery.\r\n4. BOUND the manifestation to communication. Retain the soul's existing\r\n   location and exclude physical passage or displacement of another soul.\r\n5. CLOSE the added channel while leaving the protective bond intact.\r\n   Response weakens: stop. Loss of caster control: added channel closes.\r\n\r\nTonight's demonstrated execution is Gaelen's touch/Major/8 FP, maintained\r\nwith subsequent Majors, described in PROCEDURE. It is a research working,\r\nnot an automatic addition to Nora's castable spells. Master Conjuration\r\nis the prerequisite to attempt creation; Nora meets it now. She still\r\nmust understand and construct the operation. Somatic modifications are\r\ndistinct from original spell creation. No invented AP price, study-day\r\nquota, crafting TN, or automatic learn-on-a-roll is charged tonight.\r\nActual original-spell creation rules are not yet designed. If she wants\r\nto begin now, let her document and explain these five operations and\r\nidentify the translation/closure problem to investigate. That produces\r\nusable research, not an uncosted repeat cast or a false rescue unlock.\r\nRepeat contact would still consume her parents even after she masters it."
+        },
+        {
+          "id": "bleeding-finale-1209:after112",
+          "kind": "handout",
+          "title": "Notes beside the working — begin without reopening it",
+          "text": "IDENTITY: record which two stones were used and their existing attachment to Nora.\n\nOBSERVATION: describe the attempted gestures and sounds as seen. Keep gaps and repetitions; do not fill them with guessed words.\n\nTRANSLATION: mark where a gesture became a visible outline, where it appeared out of place, and where parts faded. These are errors to preserve in the record.\n\nCLOSURE: identify the added communication channel and the existing protection separately. The design must close the added channel when the response weakens or caster control is lost.\n\nNEXT QUESTION FOR THE AUGUR: how can the translated manifestation be bounded and closed without disturbing the existing bond? This asks for understanding and safer control; it does not assume that spent souls can be restored."
+        },
+        {
+          "id": "bleeding-finale-1209:after121",
+          "kind": "choices",
+          "prompt": "If they examine the bond / ask the Augur about his own survival",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o115",
+              "label": "An available examination establishes the relationship",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after113",
+                  "kind": "readAloud",
+                  "tag": "GM FINDING — disclose on examination, no roll or extra contact required",
+                  "paragraphs": [
+                    "The protection attached to Nora and the attempted replies draw on the same finite remainder. Closing the added communication leaves the protection intact. Each attempted answer spends a remainder that does not replenish. What has already been spent cannot be restored."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after114",
+                  "kind": "gmNote",
+                  "text": "This is a present finding, not something every PC secretly knew before the reveal. No invented battery percentage, remaining revival count or diagnostic test that consumes her parents."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o120",
+              "label": "They ask the contacted Augur why he is different",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after116",
+                  "kind": "spoken",
+                  "speaker": "AUGUR",
+                  "line": "My soul remained here. What they have spent is gone."
+                },
+                {
+                  "id": "bleeding-finale-1209:after117",
+                  "kind": "stop",
+                  "text": "Let the players and Nora respond. He can explain that his mind continues through the College’s stone and the crystal lets them speak to him. Her parents left that cycle. No soul rescue, hidden backup, transfer to a new vessel or complete parental goodbye is possible."
+                },
+                {
+                  "id": "bleeding-finale-1209:after118",
+                  "kind": "spoken",
+                  "speaker": "NORA",
+                  "line": "Then help me understand what’s left."
+                },
+                {
+                  "id": "bleeding-finale-1209:after119",
+                  "kind": "gmNote",
+                  "text": "A request for help now, not final acceptance or a completed conjuration arc. Her next research can happen with the living."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b169",
+          "kind": "card",
+          "title": "Concrete research tonight",
+          "items": [
+            "Master Conjuration is required to attempt creation; Nora already has it. That is not an automatically learned spell. Spell-creation rules are not yet a published subsystem; do not invent a single-roll unlock, AP price or quota to make this scene seem finished.",
+            "Tonight’s useful work: identify which gem/bond is being addressed, compare the five linked operations, mark where the translation preserved errors, and write a safe-closure condition. Ask the participating player what they inspect or contribute. Their actual school mastery and learned expertise determine what they can attempt; no requirement that every helper be a Master simply to keep notes.",
+            "The Augur can help analyze continuity, identification and closure. He cannot replenish parental integrity, supply missing words, craft the entire spell for them or guarantee a rescue. Reopening the channel spends the parents; disclose that cost before any voluntary test.",
+            "If they examine protection: it and the attempted replies draw on the same finite remainder. The protection still operates when the added communication closes. No new revival counter is assigned, and unknown remaining uses stay unknown. Give the observable causal finding, not an invented battery percentage.",
+            "Her grief arc continues through the living. Nora may value Gaelen while working with the party. No demand that she renounce him as the price of care. End the scene on the help the players actually offer."
+          ],
+          "open": false
+        },
+        {
+          "id": "bleeding-finale-1209:b167",
+          "kind": "card",
+          "title": "GM truth — never a compulsory lore dump",
+          "items": [
+            "Nora accepts Gaelen's freely offered help. Acceptance buys no allegiance, support for the ritual, forgiveness or departure from the Lanterns. Her parents cannot be recovered under any circumstances. Soul trapping removed them from the regenerative cycle; their expenditure is permanent. Their protection consumes their remaining integrity. Communication spends that same finite remainder. No complete speech, coherent goodbye, restored personality, secret intact backup, extraction or alternative vessel. What persists most strongly is their care for their daughter.",
+            "The Augur differs: his soul never left Mundus. His distributed existence preserves continuity. The crystal contacts him; it does not contain him. He is a meaningful research partner, never proof the parents are savable. Gaelen has never solved this problem. He learns what is happening here. Nora is already a Master of Conjuration. This permits an attempt at original spell creation; it does not provide comprehension or automatic success."
+          ],
+          "open": false
+        },
+        {
+          "id": "bleeding-finale-1209:after122",
+          "kind": "stop",
+          "text": "End on the actual offer of company or next work. Record who keeps the sheet, what they observed, the question they chose, and whether the Augur was contacted. No mastery, original-spell unlock, healing refill or parental response occurs merely by finishing this page."
+        },
+        {
+          "id": "bleeding-finale-1209:after123",
+          "kind": "exit",
+          "description": "Return to the company",
+          "targetSceneId": "bleeding-finale-1209:aftermath"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:hircine",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "12 — Only if Saijah reaches zero",
+      "subtitle": "The later 0HP offer from the existing runsheet. Private voice; no automatic transformation.",
+      "kind": "scene",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:b171",
+          "kind": "gmAlert",
+          "text": "Give the ENTIRE price and all offered effects BEFORE asking for consent. Do not hide terms in a closed acceptance button. Read both acceptance notes aloud in plain language before she decides."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b63",
+          "kind": "gmNote",
+          "text": "The doorway offer was already refused. This later trigger comes from the September28 runsheet’s cm-hircine section. Read privately to Saijah’s player only at0HP. Normal rescue opportunities remain; talking does not consume an ally’s chance to heal her."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b64",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The noise in your skull stops. A voice you know speaks in your head."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b65",
+          "kind": "spoken",
+          "speaker": "HIRCINE",
+          "line": "Little sentinel. See how quiet it gets? I can make it stay like this."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b66",
+          "kind": "gmNote",
+          "text": "Price: the Hawk Talon. Let her ask, refuse, or accept. No forced yes or automatic Ylva conversion. If she asks the terms, give the actual offer below before resolving consent. No promise of resurrecting Mable."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b74",
+          "kind": "choices",
+          "prompt": "Saijah’s actual choice",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b72",
+              "label": "Refuses",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b67",
+                  "kind": "gmNote",
+                  "text": "He withdraws. She remains at0 under the normal rules; allies may still heal her. Kynareth’s altar remains available. No extra damage for refusal."
+                },
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b68",
+                  "kind": "exit",
+                  "description": "Continue live initiative",
+                  "targetSceneId": "bleeding-finale-1209:combat"
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b73",
+              "label": "Accepts the Talon trade",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b69",
+                  "kind": "gmNote",
+                  "text": "Record consent. Migraine silenced, including the Kynareth channel. Skooma no longer worsens addiction. Permanent+2 Might and razor beast claws. Talon becomes a hunting trophy: once/encounter Mark Quarry grants her and allies+2 damage against the marked target. Later Ylva blood-awakening is NOT played now. Kynareth altar branch closes."
+                },
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b70",
+                  "kind": "gmNote",
+                  "text": "Tonight’s explicit completion of previously unfilled numbers: rises at1HP; claws base4 slashing before legal bonuses; marking uses Minor,60ft line of sight. These are new preparation, not recovered canon. No full heal or automatic Alpha form."
+                },
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b71",
+                  "kind": "exit",
+                  "description": "Resume with her actual new state",
+                  "targetSceneId": "bleeding-finale-1209:combat"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "return-session"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:altar",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "13 — After shutdown: the root altar",
+      "subtitle": "The later locked Fire B relic choice, after disruption and only if the Talon trade was refused.",
+      "kind": "scene",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:b172",
+          "kind": "gmAlert",
+          "text": "SUCCESS ONLY: array neutralized, fighting over, Talon not traded to Hircine. If ritual completed, skip this scene. The images below are offers, not PC actions."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b135",
+          "kind": "gmNote",
+          "text": "Uses later locked FireB preparation§4 and September28 endingA; the older June postponement remains historical. Kynareth communicates through sensation and environment. Wait until the fight ends; do not pause Jasper mid-swing for a cutscene."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b136",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Air moves across the exposed root. It carries the smell of rain through the sulfur. Moisture gathers on the stone beneath your hand. The hawk talon and feather warm against you."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b137",
+          "kind": "readAloud",
+          "paragraphs": [
+            "You see stones arranged at the foot of the root. The feather rests on them. Then the image changes, and the talon lies there in its place."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b138",
+          "kind": "gmNote",
+          "text": "That is the offered image, not an action Saijah performed. Let her choose whether and which relic to dedicate. Do not explain the goddess through another NPC."
+        },
+        {
+          "id": "bleeding-finale-1209:after138",
+          "kind": "list",
+          "title": "EXPLAIN THE TWO OFFERED EFFECTS BEFORE SAIJAH CHOOSES",
+          "items": [
+            "Talon — The Raptor’s Stoop: Spirit of the Hawk’s bonus movement can end on an enemy as an attack, once per own turn. Roll your own Agility; base6 physical damage before applicable bonuses and DR. Your normal Major and Minor remain. No FP beyond that movement’s usual cost. This is not a bonus to the next bowshot.",
+            "Feather — Kyne’s Vantage: use Spirit of the Hawk to reposition to high ground; your next attack has Advantage. Existing Advantage does not add more dice.",
+            "Dedicate one relic for one effect. You may decline and retain both blank relics. This offer requires actual shutdown, an ended fight, and no Talon trade to Hircine."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b147",
+          "kind": "choices",
+          "prompt": "Her dedication",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b144",
+              "label": "Talon — The Raptor’s Stoop",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b139",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "The talon settles between the stones. An updraft lifts dust from the floor and runs beneath your arms."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b140",
+                  "kind": "gmNote",
+                  "text": "Spirit of the Hawk bonus movement becomes an attack when it ends on an enemy. Normal Major/Minor remain. Tonight’s explicit completion: own Agility attack, base6 physical before legal bonuses/DR, once per own turn using that movement; no extra FP beyond its usual cost. This is NOT a bonus to the next bowshot or another Bonus action. Record the ability and offered relic."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b145",
+              "label": "Feather — Kyne’s Vantage",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b141",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "The feather turns in the rising air. Dust lifts from the altar and trails toward the upper stonework."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b142",
+                  "kind": "gmNote",
+                  "text": "Spirit of the Hawk reposition to high ground grants Advantage on the next attack. Advantage does not add more dice when already granted. Record the dedication; do not also grant Talon power."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b146",
+              "label": "She declines or keeps both",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b143",
+                  "kind": "gmNote",
+                  "text": "Respect it. Relics remain hers and blank. The breeze continues. She can reconsider while the site remains accessible."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b148",
+          "kind": "gmNote",
+          "text": "Stopping this working does not heal Eldergleam. The Throat component of the pain can subside; the root-network source continues. Let Saijah make her own Tower connection later."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b149",
+          "kind": "exit",
+          "description": "Return to aftermath; choose the earned outcome",
+          "targetSceneId": "bleeding-finale-1209:aftermath"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "return-session"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:gear-reward",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "14 — GEAR: the earned Razor route",
+      "subtitle": "The Augur’s recording unlocks the route on either outcome. Further synthesis and materials remain.",
+      "kind": "resolution",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:after124",
+          "kind": "gmAlert",
+          "text": "BOTH OUTCOMES: the Augur recorded and scanned the working. GEAR’s loyalty is already settled. No two-scan/sample gate, retroactive FP charge or new recruitment roll."
+        },
+        {
+          "id": "bleeding-finale-1209:after125",
+          "kind": "readAloud",
+          "paragraphs": [
+            "GEAR turns his lenses toward the company."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after126",
+          "kind": "spoken",
+          "speaker": "GEAR",
+          "line": "The Augur recorded the working. We have the data. With more study, the Augur and I can use it to make a ritual for the soul."
+        },
+        {
+          "id": "bleeding-finale-1209:after127",
+          "kind": "readAloud",
+          "tag": "GM — give the practical meaning now",
+          "paragraphs": [
+            "The False Dragonborn route is now open. GEAR and the Augur have the foundational recording. They need a little more data and synthesis to make a working procedure; Mehrunes’ Razor and the other requirements are still needed. The Mysterium Xarxes offers another route to obtaining the ritual."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after128",
+          "kind": "stop",
+          "text": "Let the players respond. Neither path is chosen for them. Studying a recorded procedure does not require leaving the active array intact, and no failure outcome deletes the recording."
+        },
+        {
+          "id": "bleeding-finale-1209:after136",
+          "kind": "choices",
+          "prompt": "Their next practical question",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o131",
+              "label": "Can we do it now? / what do we still need?",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after129",
+                  "kind": "spoken",
+                  "speaker": "GEAR",
+                  "line": "The recording is a beginning. We still have to make the procedure work."
+                },
+                {
+                  "id": "bleeding-finale-1209:after130",
+                  "kind": "gmNote",
+                  "text": "Give the full requirements and costs from the handout below now. The particular extra data/synthesis sequence remains future design, not an invented fetch list. They may commit to research tonight; they cannot perform an unspecified, uncosted transformation tonight."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o133",
+              "label": "They want to pursue it with him",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after132",
+                  "kind": "stop",
+                  "text": "Ask which actual evidence or material they entrust to him and who will join the next study with the Augur. Record that decision. He does not demand another loyalty payment, permanent ownership of the Razor, or an extra offscreen artifact."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o135",
+              "label": "They decline or postpone the transformation",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after134",
+                  "kind": "gmNote",
+                  "text": "The route remains open and the records remain. GEAR’s agreement with Davinia was already made; declining to transform is not abandoning the promise to help investigate his makers. Keep those distinct."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b178",
+          "kind": "handout",
+          "title": "The False Dragonborn — established requirements and costs",
+          "text": "The ritual requires Mehrunes’ Razor, a Lorkhan-touched site and a defining aspect of self named aloud and renounced. The Augur and GEAR must synthesize their method using a little more data; the Mysterium Xarxes is another way to obtain the ritual.\n\nA completed forgery can absorb dragon souls and learn Shouts. The established costs are −2 maximum HP, −2 maximum FP, −2 Persuasion TN, +2 Intimidation TN, and Restoration healing deals 1 irreducible damage instead of healing. The named sacrifice is lost. Each Shout uses a Major, costs 0 FP and is followed by a roll on the Soul Dissonance table. Explain the terms before anyone commits."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b164",
+          "kind": "card",
+          "title": "Soul Dissonance — full d20, only if a future forged soul uses a Shout",
+          "items": [
+            "1. Perfect Harmony (The One-in-Twenty Miracle) Effect: The Shout is an automatic Critical Success in its effect (max damage/duration, affects an additional target, etc.). The perfect channeling invigorates you; you gain a temporary +2 bonus to one of your Stat Scores of your choice for the next round. This is the fleeting moment the forgery feels real.",
+            "2. Resonant Power (High-Risk, High-Reward) Effect: The Shout works perfectly. The raw power resonates within you, sharpening your senses. You gain Advantage on your next roll. However, the power lingers, hungry for more. The next time you use a Shout in this combat, you must roll on this table twice and take the worse result.",
+            "3. Controlled Force (The Best Normal Outcome) Effect: The Shout works exactly as intended with no negative side effects. You successfully wrestled the power into submission. (This is now a rare and lucky outcome).",
+            "4. Overchannel (Power at a Price) Effect: The Shout's damage or effect is increased by 50%. However, the immense effort leaves you physically drained. You suffer a level of Exhaustion, giving you a -2 penalty to your Might Target Number until you complete a Short Rest.",
+            "5. All or Nothing (A Brutal Trade-Off) Effect: The Shout works perfectly. However, the sheer focus required leaves you completely exposed. The next attack made against you before your next turn is an automatic hit.",
+            "6. Physical Toll (Minor, but Accumulates) Effect: The Shout works as intended, but the physical strain is significant. Your muscles tear, and you bleed from the effort. You take 2 damage (this can be reduced by armor).",
+            "7. Spiritual Bleed (The Core Cost) Effect: The Shout works as intended, but the effort carves a new hairline fracture in your soul. You take 1 irreducible damage as your own life force is vented in the effort.",
+            "8. Destructive Echo (Collateral Damage) Effect: The Shout works, but the untamed energy explodes from you. All creatures within 10 feet of you (including allies, but excluding yourself) are knocked prone and take 1 irreducible damage from the concussive force.",
+            "9. Draining Echo (A Taste of Mortality) Effect: The Shout works as intended. However, the backlash siphons your mortal energy. You cannot benefit from any HP or FP regeneration (from perks, spells, or abilities) until the end of your next turn.",
+            "10. Unsettling Feedback (Mental Strain) Effect: The Shout works, but the Daedric taint whispers in your mind. You are shaken and unnerved, suffering Disadvantage on all Guile rolls until the end of your next turn.",
+            "11. Unstable Power (A Lingering Weakness) Effect: The Shout works, but your control is slipping. Until the end of the combat, each time you take damage from an enemy, you take an additional 1 damage as the unstable power in your soul amplifies the injury.",
+            "12. Arcane Backlash (Scrambled Connection) Effect: The Shout works as intended. However, the raw force scrambles your connection to conventional magic. You cannot cast spells on your next turn.",
+            "13. Warped Shout (Unpredictable Results) Effect: The Shout's energy is warped. It still hits your intended target, but its effect is twisted. A Fire Breath shout might deal shock damage and drain FP; an Unrelenting Force shout might trap the target in a temporary cage of force. The GM determines the specific warped effect, which may be better or worse than the original.",
+            "14. Diminished Power (A Costly Whiff) Effect: You stumble over the words of power. The Shout is released, but it is a pale imitation of its true potential. Its damage, duration, or effect is halved. The action is largely wasted.",
+            "15. Agonizing Recoil (Significant Self-Harm) Effect: The Shout works, but the recoil is immense. You are thrown backwards 10 feet, knocked prone, and suffer 3 irreducible damage.",
+            "16. Errant Shout (Betrayal of Intent) Effect: The Shout fails to hit your primary target. Instead, it veers off and hits the nearest ally for its full effect. If no allies are in range, it hits you instead.",
+            "17. Power Siphon (Empowering the Enemy) Effect: The Shout fails completely. The energy you gathered is instead absorbed by your intended target. They heal for 4 HP and gain Advantage on their next attack roll.",
+            "18. Agonizing Feedback (A Lost Turn) Effect: The Shout fails completely. The power turns inward, wracking your body with pain. You take 2 irreducible damage and are Staggered, losing your next Major Action.",
+            "19. Temporary Fracture (A Gaping Wound) Effect: The Shout fails. The effort creates a significant fracture in your soul's forgery. You become Vulnerable, meaning you take double damage from all sources until the end of your next turn.",
+            "20. Soul Shatter (Catastrophic Failure) Effect: The forgery cracks catastrophically. The Shout fails, and a wave of pure despair erupts from you. You take 3 irreducible damage, and are Paralyzed, losing your next turn completely as you struggle to hold your very essence together."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after137",
+          "kind": "exit",
+          "description": "Return to aftermath; choose the earned outcome",
+          "targetSceneId": "bleeding-finale-1209:aftermath"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "return-session"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:esbern-reunion",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "09B — At the bronze doors: Esbern",
+      "subtitle": "First physical reunion on the way out; hear the report before planning the road.",
+      "kind": "conversation",
+      "type": "social",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:after162",
+          "kind": "gmNote",
+          "text": "Use once when the party actually reaches him at the bronze doors, before returning through the vault to the den. If play moved him, stage this at his real position. He did not witness the fight. Skip already-played questions instead of repeating them at departure."
+        },
+        {
+          "id": "bleeding-finale-1209:after163",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Esbern straightens beside the bronze doors. His notes are open in one hand. He looks past the first person through, counting the others."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after164",
+          "kind": "spoken",
+          "speaker": "ESBERN",
+          "line": "Who needs help?"
+        },
+        {
+          "id": "bleeding-finale-1209:after165",
+          "kind": "stop",
+          "text": "Name actual missing, wounded or carried people. Let the players answer and use their available help. He can offer an arm or help carry notes and ordinary gear; he has no newly granted healing power or supply stock."
+        },
+        {
+          "id": "bleeding-finale-1209:after183",
+          "kind": "choices",
+          "prompt": "The ritual result he actually encounters",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o170",
+              "label": "They reached him before the active ritual finished",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after166",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "The note’s still going. Is anyone down there?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after167",
+                  "kind": "stop",
+                  "text": "Let them account for anyone left behind. Keep the existing remaining pulses, real turns, pursuit and rescues. Reaching the doors does not stop the working or grant a rest. If an ally is still attacking the array, resolve their actual last action before the pulse."
+                },
+                {
+                  "id": "bleeding-finale-1209:after168",
+                  "kind": "gmNote",
+                  "text": "When the final pulse comes, use the outside-the-undercroft completion description. Do not delay this first reunion until after completion or give Esbern his prepared post-pulse hour before the pulse has happened."
+                },
+                {
+                  "id": "bleeding-finale-1209:after169",
+                  "kind": "exit",
+                  "description": "Keep the live clock at its actual remainder",
+                  "targetSceneId": "bleeding-finale-1209:combat"
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o175",
+              "label": "The array was stopped",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after171",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "The note stopped. Was that you?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after172",
+                  "kind": "stop",
+                  "text": "Let them tell him what they did and what happened to Gaelen and Jasper. Do not have him congratulate a death or capture he has not heard about."
+                },
+                {
+                  "id": "bleeding-finale-1209:after173",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "Tell me while we get them up the stairs."
+                },
+                {
+                  "id": "bleeding-finale-1209:after174",
+                  "kind": "gmNote",
+                  "text": "Use his last line only if the party is moving. If they choose to sit, he stays with the report. Conversation does not move a PC or grant a completed rescue."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o182",
+              "label": "The ritual completed",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after176",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "How long were you in there?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after177",
+                  "kind": "stop",
+                  "text": "Let the party answer before his interval. Compare their actual experience with his; do not tell a player their account is false."
+                },
+                {
+                  "id": "bleeding-finale-1209:after178",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "An hour passed here after that last note. I thought I heard you on the stairs."
+                },
+                {
+                  "id": "bleeding-finale-1209:after179",
+                  "kind": "gmNote",
+                  "text": "One hour is the prepared interval AFTER the final pulse, in addition to his earlier wait. If the party actually spent that long, do not force this into a discrepancy. Nobody passed the doors before this reunion; he reports an uncertain sound, not proof of duplicates or a new enemy. His experienced time grants no party rest, healing, aging roll or resource reset."
+                },
+                {
+                  "id": "bleeding-finale-1209:after180",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "What happened below?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after181",
+                  "kind": "stop",
+                  "text": "Give them room to report the loss, compare time, show a shard, disagree or remain quiet. He cannot already diagnose all Tamriel from his notes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after193",
+          "kind": "choices",
+          "prompt": "How he takes their account",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o186",
+              "label": "They describe Varon’s cure and Nora’s contact",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after184",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "Were you able to keep his notes?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after185",
+                  "kind": "stop",
+                  "text": "They choose what to show. Saijah holds Nora’s sheet unless play changed that; the Augur/GEAR recording is separate. Esbern is a scholar who can preserve an account, not a substitute Augur who solves the parents or invents spell creation."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o189",
+              "label": "They report the completed ritual and ask what it means",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after187",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "We need to compare what happened here with what people experienced below."
+                },
+                {
+                  "id": "bleeding-finale-1209:after188",
+                  "kind": "gmNote",
+                  "text": "A concrete investigation direction, not an offscreen survey or certainty about distant casualties. The later Ivarstead discrepancies can supply that comparison if encountered."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o192",
+              "label": "They cannot discuss it yet",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after190",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "All right. We can talk when you’re ready."
+                },
+                {
+                  "id": "bleeding-finale-1209:after191",
+                  "kind": "gmNote",
+                  "text": "No immediate mission lecture or compulsory debrief. Offer practical help and let grief, treatment or silence take priority."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after194",
+          "kind": "exit",
+          "description": "Through the vault and up to Mable and Balthazar",
+          "targetSceneId": "bleeding-finale-1209:den-return"
+        },
+        {
+          "id": "bleeding-finale-1209:after195",
+          "kind": "exit",
+          "description": "A safe pause with the company",
+          "targetSceneId": "bleeding-finale-1209:aftermath"
+        },
+        {
+          "id": "bleeding-finale-1209:after196",
+          "kind": "exit",
+          "description": "Their next destination, when ready",
+          "targetSceneId": "bleeding-finale-1209:close"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:den-return",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "09C — The upper den: Mable and Balthazar",
+      "subtitle": "Recover the people and belongings they promised to bring home.",
+      "kind": "conversation",
+      "type": "social",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:after197",
+          "kind": "gmNote",
+          "text": "Run on actual return to the den. The known route is the bronze doors, the vault stairs and the opened threshold beneath this den. Do not make the exit require a fresh password or forget a companion because they were elsewhere on a previous page. If a live danger remains, resolve that before this safe-pause version."
+        },
+        {
+          "id": "bleeding-finale-1209:after198",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Wind blows across the cave mouth. Balthazar lifts her head as you reach the den. Beside her is the ice casket. Mable’s name and the hoofprint are worked into its lid; the wool blanket shows beneath the ice."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after199",
+          "kind": "gmNote",
+          "text": "This is the established preserved casket, not a surprise rot or melting trap. If actual play changed its condition or location, describe that real state. No new elapsed-time roll destroys Mable’s remains offscreen."
+        },
+        {
+          "id": "bleeding-finale-1209:after200",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Bjorn goes to the casket and lays his palm against the lid."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after201",
+          "kind": "spoken",
+          "speaker": "BJORN",
+          "line": "Will it hold for the way down?"
+        },
+        {
+          "id": "bleeding-finale-1209:after202",
+          "kind": "stop",
+          "text": "Address Ismara’s player if she is present; otherwise the player actually checking the preservation. Give them the established condition and let them decide what to do. No new retroactive maintenance FP or invented duration is charged for the casket. Any chosen fresh spell uses its actual rule."
+        },
+        {
+          "id": "bleeding-finale-1209:after218",
+          "kind": "choices",
+          "prompt": "What the company offers",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o207",
+              "label": "They check, secure or help carry the casket",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after203",
+                  "kind": "spoken",
+                  "speaker": "BJORN",
+                  "line": "Thank you. Take that side, if you can."
+                },
+                {
+                  "id": "bleeding-finale-1209:after204",
+                  "kind": "stop",
+                  "text": "The players choose who takes the weight and how they secure it with the existing transport. Accessible, unopposed recovery is not a compulsory Might roll. If they propose an impossible load, explain the physical limit before calling a roll or spending resources."
+                },
+                {
+                  "id": "bleeding-finale-1209:after205",
+                  "kind": "spoken",
+                  "speaker": "MILA",
+                  "line": "I can take the rope."
+                },
+                {
+                  "id": "bleeding-finale-1209:after206",
+                  "kind": "gmNote",
+                  "text": "She means Balthazar’s lead, which she handled before. Accepting her help does not appoint her an unaccompanied scout or guard. Let a player choose how the party travels together."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o210",
+              "label": "They ask Bjorn where he wants to take her",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after208",
+                  "kind": "spoken",
+                  "speaker": "BJORN",
+                  "line": "Home. To the marsh. We said we’d take her home."
+                },
+                {
+                  "id": "bleeding-finale-1209:after209",
+                  "kind": "stop",
+                  "text": "Let the party work out how Morthal fits their real journey. He can accept a concrete safe plan and help; no new ultimatum or threat to abandon Mila is imposed. Do not complete the burial here unless they actually choose a new place with him."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o213",
+              "label": "They need to postpone the long journey to Morthal",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after211",
+                  "kind": "spoken",
+                  "speaker": "BJORN",
+                  "line": "Tell me where we’re taking her first."
+                },
+                {
+                  "id": "bleeding-finale-1209:after212",
+                  "kind": "stop",
+                  "text": "Hear a practical destination and preservation/transport plan. Keep the burial owed and the remains with the company unless they deliberately arrange something else. Another vague “eventually” is a reason to keep talking, not an automatic failed loyalty check."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o217",
+              "label": "They want to leave the remains behind",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after214",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Bjorn keeps his hand on the lid."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after215",
+                  "kind": "spoken",
+                  "speaker": "BJORN",
+                  "line": "I’m taking her with me."
+                },
+                {
+                  "id": "bleeding-finale-1209:after216",
+                  "kind": "stop",
+                  "text": "Resolve their actual practical choices. Do not erase the remains, teleport him to Morthal, or declare a forced split without hearing them. This restates the promise they already made."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after226",
+          "kind": "choices",
+          "prompt": "If Mila seeks a player while they prepare",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o221",
+              "label": "She asks Alfonso about staying together",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after219",
+                  "kind": "spoken",
+                  "speaker": "MILA",
+                  "line": "We’re all going down together?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after220",
+                  "kind": "stop",
+                  "text": "Alfonso’s player answers. She has a16-year-old body and the limited life experience already established; do not revert her to an unarmored infant or resolve her fear of skooma with a narration of instant forgiveness."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o225",
+              "label": "Saijah apologizes or tries to reconnect",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after222",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Mila looks at Saijah’s face, then at her satchel."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after223",
+                  "kind": "spoken",
+                  "speaker": "MILA",
+                  "line": "Are you going to drink it again?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after224",
+                  "kind": "stop",
+                  "text": "Let Saijah answer. Mila hears a concrete answer without being forced to trust it immediately. If Saijah offers space, Mila can accept it; if she offers company, ask what Mila agrees to. No hug or reconciliation is scripted for either character."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after227",
+          "kind": "stop",
+          "text": "Account for everyone physically present, the casket, Balthazar, the papers and any collected rewards. Ask who needs an escort and who is leading. Their actual arrangement carries into the descent."
+        },
+        {
+          "id": "bleeding-finale-1209:after228",
+          "kind": "exit",
+          "description": "Optional first safe pause: Varon’s practice",
+          "targetSceneId": "bleeding-finale-1209:varon"
+        },
+        {
+          "id": "bleeding-finale-1209:after229",
+          "kind": "exit",
+          "description": "Optional first safe pause: Nora’s notes",
+          "targetSceneId": "bleeding-finale-1209:nora"
+        },
+        {
+          "id": "bleeding-finale-1209:after230",
+          "kind": "exit",
+          "description": "Success: meet the masters if that has not happened",
+          "targetSceneId": "bleeding-finale-1209:greybeards"
+        },
+        {
+          "id": "bleeding-finale-1209:after231",
+          "kind": "exit",
+          "description": "Completion, if they choose the monastery: active resistance",
+          "targetSceneId": "bleeding-finale-1209:greybeards-completion"
+        },
+        {
+          "id": "bleeding-finale-1209:after232",
+          "kind": "exit",
+          "description": "Ready to leave the mountain’s upper approach",
+          "targetSceneId": "bleeding-finale-1209:close"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:greybeards",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "15 — After shutdown: the Greybeards",
+      "subtitle": "Run only after successful disruption. The inner stair preserves the vault secret.",
+      "kind": "resolution",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:b180",
+          "kind": "gmAlert",
+          "text": "SUCCESS ONLY: actual shutdown. After completion use15B instead. The Greybeards stay at High Hrothgar in either outcome; use only the reward earned."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b167",
+          "kind": "readAloud",
+          "paragraphs": [
+            "The masters come down the inner stair when the shaking stops. They hold the wall as they descend. Arngeir stands beside the wounded root, where the black lines have withered to scars in the stone."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b168",
+          "kind": "spoken",
+          "speaker": "ARNGEIR",
+          "line": "Staunched. A cut finger, bound. The body of the thing that attacked this mountain is still out there, and still working."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b169",
+          "kind": "readAloud",
+          "paragraphs": [
+            "He bows to the company."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b170",
+          "kind": "spoken",
+          "speaker": "ARNGEIR",
+          "line": "The Way of the Voice is open to you. It is a small thing to offer the people who held up the sky. It is what we have."
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b181",
+          "kind": "choices",
+          "prompt": "Their response",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b177",
+              "label": "Accept / ask what that means",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b171",
+                  "kind": "gmNote",
+                  "text": "High Hrothgar offers sanctuary and scholarship. The masters can identify known Word Wall locations; they do not instantly grant Shouts, power, Dragonborn recognition, or special sight. No roll gates the offer."
+                },
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b172",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "You may rest here. Bring us the words you find. We will study them with you."
+                },
+                {
+                  "id": "bleeding-finale-1209:after146",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "Bring the wounded up when you are ready."
+                },
+                {
+                  "id": "bleeding-finale-1209:after147",
+                  "kind": "gmNote",
+                  "text": "Sanctuary and scholarship remain ongoing access, not a free rest that already happened. Use actual rest rules only if they stay. Word Wall knowledge is a research resource, not instant Shouts, Dragonborn detection or the summit reveal."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b178",
+              "label": "Challenge their earlier refusal to help",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b173",
+                  "kind": "gmNote",
+                  "text": "Let the PC speak. Arngeir can hear anger without erasing the earlier doctrine or becoming a travelling warrior."
+                },
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b174",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "I heard what you asked of us. I will hear it again."
+                },
+                {
+                  "id": "bleeding-finale-1209:after143",
+                  "kind": "stop",
+                  "text": "Hear the particular accusation before answering. Do not treat their anger as an insult check or rescind earned access."
+                },
+                {
+                  "id": "bleeding-finale-1209:after144",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "Our Voices held the summit. We could not leave it."
+                },
+                {
+                  "id": "bleeding-finale-1209:after145",
+                  "kind": "gmNote",
+                  "text": "The original Gate3 design establishes their ongoing defense by Voice. He is explaining the division of effort, not claiming they secretly fought beside the party or appointing himself their judge. Keep his doctrine and their disagreement intact."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b179",
+              "label": "Tell them about the vault",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b175",
+                  "kind": "gmNote",
+                  "text": "This is the party’s disclosure. The masters used the INNER STAIR, not the secret vault. Its location remains secret unless players reveal it. Esbern’s notes contain only what he actually recorded."
+                },
+                {
+                  "id": "bleeding-finale-1209:after139",
+                  "kind": "readAloud",
+                  "paragraphs": [
+                    "Arngeir turns toward you."
+                  ]
+                },
+                {
+                  "id": "bleeding-finale-1209:after140",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "What did you find?"
+                },
+                {
+                  "id": "bleeding-finale-1209:after141",
+                  "kind": "stop",
+                  "text": "Let them choose the extent of disclosure. He learns only what they tell or show him. Their archaeological finds are not confiscated; his inner-stair arrival did not reveal the secret door."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:legacy:bleeding-return:b180",
+              "label": "They decline and leave",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after142",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "You may return."
+                },
+                {
+                  "id": "bleeding-finale-1209:legacy:bleeding-return:b176",
+                  "kind": "gmNote",
+                  "text": "The offer stands. Let them collect companions, remains, cart, evidence, and choose a destination. No insult penalty or compulsory lecture."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b182",
+          "kind": "card",
+          "title": "What they actually leave with",
+          "items": [
+            "Two AP each total: 1 for the defeated troll and 1 for stopping the ritual. Count each award once; subtract any AP already recorded. Sanctuary and scholarship offered. Actual collected inert shards/samples. No automatic Grimoire, graft-ring,1400gold, Razor, or ancestral armor.",
+            "The Augur’s recording unlocks the False Dragonborn route either way; further data and synthesis remain; relic power only if dedicated; Hircine trade only if chosen; Jasper death only if it occurred. Preserve actual defectors, captives, and survivors.",
+            "Mable’s burial remains owed. Bjorn’s old armor is at home in Windstad/Morthal, not this vault. Decide with the party how they keep the promise.",
+            "The Throat is staunched; Eldergleam continues. Do not undo all temporal aging or declare the province healed. Varon’s actual cure and chosen future are recorded in V1/V2; do not reset his pain after treatment. Valerius’s Ring hears what Orion hears; record actual disclosures, not private events outside earshot."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after148",
+          "kind": "exit",
+          "description": "If they have not yet met him on the way out: Esbern at the bronze doors",
+          "targetSceneId": "bleeding-finale-1209:esbern-reunion"
+        },
+        {
+          "id": "bleeding-finale-1209:after149",
+          "kind": "exit",
+          "description": "Collect the casket and mare before leaving",
+          "targetSceneId": "bleeding-finale-1209:den-return"
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b183",
+          "kind": "exit",
+          "description": "Close tonight on their next choice",
+          "targetSceneId": "bleeding-finale-1209:close"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "return-session"
+      ],
+      "schemaVersion": 2
+    },
+    {
       "id": "bleeding-finale-1209:greybeards-completion",
-      "moduleId": "bleeding-return:finale-2026-12-09:ready",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
       "title": "15B — Completion: High Hrothgar remains",
       "subtitle": "Only if the party actually returns to the monastery. No evacuation.",
       "kind": "conversation",
@@ -2808,6 +3701,76 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           ]
         },
         {
+          "id": "bleeding-finale-1209:after159",
+          "kind": "choices",
+          "prompt": "If they press the implication of the Voice",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o152",
+              "label": "Why can you resist this when others cannot?",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after150",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "The Voice shapes the world. We are holding it to its shape here."
+                },
+                {
+                  "id": "bleeding-finale-1209:after151",
+                  "kind": "stop",
+                  "text": "Let them observe the measured turns of speech and settling dust already described. This is reality manipulation, not a ward that merely keeps debris off the roof. Local resistance does not undo the global consequence."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o155",
+              "label": "Can you do the same for the rest of Tamriel?",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after153",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "We are holding this mountain. The disturbance reaches beyond us."
+                },
+                {
+                  "id": "bleeding-finale-1209:after154",
+                  "kind": "gmNote",
+                  "text": "No newly guaranteed cure, global dome or mobile protection is promised. They remain the people equipped to resist a Tower’s fall. The party can bring observations and ask for study without receiving an instant solution."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o158",
+              "label": "The party blames them or asks them to come down and fight",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after156",
+                  "kind": "spoken",
+                  "speaker": "ARNGEIR",
+                  "line": "If we go, our work here stops."
+                },
+                {
+                  "id": "bleeding-finale-1209:after157",
+                  "kind": "stop",
+                  "text": "Hear the player’s answer. No doctrinal scolding, punishment roll, forced apology or evacuation follows. He remains at High Hrothgar."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after160",
+          "kind": "exit",
+          "description": "Collect the casket and mare",
+          "targetSceneId": "bleeding-finale-1209:den-return"
+        },
+        {
+          "id": "bleeding-finale-1209:after161",
+          "kind": "exit",
+          "description": "Ready for the descent",
+          "targetSceneId": "bleeding-finale-1209:close"
+        },
+        {
           "id": "bleeding-finale-1209:b302",
           "kind": "exit",
           "description": "Return to companions and belongings",
@@ -2818,6 +3781,182 @@ export const BLEEDING_STAIR_RETURN: CampaignModule = {
           "kind": "exit",
           "description": "Esbern and the chosen road",
           "targetSceneId": "bleeding-finale-1209:close"
+        }
+      ],
+      "enemies": [],
+      "exits": [],
+      "tags": [
+        "Fire B",
+        "9 December",
+        "final three rounds"
+      ],
+      "schemaVersion": 2
+    },
+    {
+      "id": "bleeding-finale-1209:close",
+      "moduleId": "bleeding-return:finale-2026-12-09:aftermath",
+      "title": "16 — Before the descent: what they are carrying forward",
+      "subtitle": "Their next destination and present arrangements. The session does not end here automatically.",
+      "kind": "resolution",
+      "type": "set-piece",
+      "blocks": [
+        {
+          "id": "bleeding-finale-1209:after233",
+          "kind": "gmNote",
+          "text": "Run when the company actually prepares to leave the upper mountain, after their chosen care and collection. If they stay at High Hrothgar, hear that decision instead. Esbern’s first reunion belongs at the bronze doors (09B); do not replay its report or elapsed hour here."
+        },
+        {
+          "id": "bleeding-finale-1209:after234",
+          "kind": "readAloud",
+          "paragraphs": [
+            "Esbern gathers his notes and tightens the strap around them."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after235",
+          "kind": "spoken",
+          "speaker": "ESBERN",
+          "line": "Where are we going when we reach the foot of the mountain?"
+        },
+        {
+          "id": "bleeding-finale-1209:after236",
+          "kind": "stop",
+          "text": "The players answer. They can prioritize burial, rest, urgent obligations, research or the Dragonstone. This page establishes their intention; it does not walk them to Ivarstead or end the session."
+        },
+        {
+          "id": "bleeding-finale-1209:after237",
+          "kind": "spoken",
+          "speaker": "ESBERN",
+          "line": "I still need the Dragonstone. Without that map, I’m guessing at graves."
+        },
+        {
+          "id": "bleeding-finale-1209:after247",
+          "kind": "choices",
+          "prompt": "Their answer to the continuing objective",
+          "options": [
+            {
+              "id": "bleeding-finale-1209:after-o240",
+              "label": "They intend to go to Bleak Falls",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after238",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "Bring back the stone. I’ll work from that."
+                },
+                {
+                  "id": "bleeding-finale-1209:after239",
+                  "kind": "gmNote",
+                  "text": "Record their intention, not an adventure already completed. No invented deadline or loss of the Dragonstone is attached. Supplies, burial and care remain practical matters for their route."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o243",
+              "label": "They have another urgent destination first",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after241",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "All right. Keep the stone in mind."
+                },
+                {
+                  "id": "bleeding-finale-1209:after242",
+                  "kind": "stop",
+                  "text": "Let them name the urgency and make the plan. The Dragonstone remains a story objective. Do not introduce an unresearched new courier or force a second choice gate on this page."
+                }
+              ]
+            },
+            {
+              "id": "bleeding-finale-1209:after-o246",
+              "label": "They are not ready to decide",
+              "blocks": [
+                {
+                  "id": "bleeding-finale-1209:after244",
+                  "kind": "spoken",
+                  "speaker": "ESBERN",
+                  "line": "Then let’s get everyone somewhere they can rest."
+                },
+                {
+                  "id": "bleeding-finale-1209:after245",
+                  "kind": "gmNote",
+                  "text": "They choose where. This is an invitation to a practical next step, not an automatic long rest or compulsory inn stay."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b190",
+          "kind": "card",
+          "title": "GM consequences carried forward — not player omniscience",
+          "items": [
+            "FireA: Krusp and Danica handle Windhelm. Plague attrition scars her lungs; the later dragon maiming is a separate event. Deliver actual reports later, not as Esbern’s instant news.",
+            "FireC: Dragonstone remains unrecovered; Antoine rebuilds unobserved; Strain2.0 pressure continues. A month between real sessions does not itself advance fictional weeks.",
+            "If Gaelen escaped, Eldergleam remains his work and the Lanterns interest him. If actually killed, record that instead; do not reuse a dead NPC. No automatic revenge attack.",
+            "Outstanding: Dirge reckoning, the Ring’s information, Mable’s burial, companion choices. GEAR’s study does not complete the Arkngthamz or Resonator quests."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:legacy:bleeding-return:b208",
+          "kind": "card",
+          "title": "The larger story — carry the established seeds, do not cash them early",
+          "items": [
+            "TONIGHT CLOSES THIS RITUAL: the Throat’s working is disrupted or its completion has consequences. This is not the end of the Dagon threat or the campaign. Saving the mountain is a real local victory even if Gaelen escapes.",
+            "SAIJAH / ELDERGLEAM: preserve the evidence she encountered: gildergreen corruption, the Throat, the repeated word TOWER and pain from separate sources. The planned connection belongs to her player on the road out, days later. If she makes it now, hear her; never require a predetermined realization or deliver it through an NPC.",
+            "DANICA / THE HEART: the real Eldergleam’s location belongs to the chosen sisters. Reconciliation with Danica is the established Kynareth cure route; one sister is in Whiterun, another visiting Solitude. These are GM knowledge until learned. No named map pin or automatic disclosure from Esbern.",
+            "OPEN INTERVENTIONS: gildergreen nodes remain saveable. The Solitude node is the planned strong first opportunity; prepare the actual road encounter when the party chooses its road. Hircine’s Alpha/cull alternative remains later, including Ylva’s long-fuse part. Tonight’s Talon choice does not play that reckoning early.",
+            "THE CAMPAIGN FORK: The Augur’s recording unlocks the False Dragonborn route in either outcome; GEAR and the Augur still need a little more data and synthesis, or the party can pursue the Mysterium Xarxes; Razor, site, sacrifice and costs remain. Bjorn’s unexplained changes continue to support the other path without confirming him here. Neither route is selected tonight by prep.",
+            "STRATEGIC THREAD: Esbern still needs the Dragonstone. Bleak Falls leads back toward Alduin’s Wall / Sky Haven and the campaign’s dragon investigation. Burial, rest, companion care and other obligations are real competing priorities; his request does not pick the next adventure.",
+            "REWARD PRIORITY: the broad gate outline mentions a Word of Power. The detailed module Scene23 and current runsheet specify sanctuary, scholarship and Word Wall locations instead of an instant Shout. Use that specific reward here; do not invent a new Word or a Dragonborn recognition ceremony."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after248",
+          "kind": "list",
+          "title": "BEFORE THE DESCENT — ASK AND RECORD",
+          "items": [
+            "Who travels beside whom? Who leads Balthazar, carries or secures Mable’s casket, and helps anyone injured? Use their actual chosen arrangement.",
+            "Who holds Nora’s working and the observations? Who carries each collected Tempo shard on completion? Was Saijah’s dedication actually chosen on success?",
+            "Varon’s cure and3 total Minors persist. Record Stage0/practice and stay/leave/open. Keep an unresolved farewell for an actual safe pause; do not remove him invisibly.",
+            "Restore the exact resources and outstanding conditions as they are, with troll1 AP plus shutdown1 AP counted once. An end to initiative is not a rest."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:b187",
+          "kind": "list",
+          "title": "SAVE THE ACTUAL ENDING",
+          "items": [
+            "Ritual: disrupted / completed / still active at voluntary stop; final shared HP and elapsed full cycles. No claim that the combat ended merely because a transcript ended.",
+            "Gaelen and Jasper: alive/dead/escaped/captured; actual keeper survivors; actual deaths and rescues. No automatic return of a dead NPC.",
+            "Each sheet: current HP/FP, needles, paralysis and other conditions, spent powers/absorptions/potions, active substances, actual aging. Use the existing save/export; do not press Reset encounter.",
+            "Varon: permanent cure, 3 total Minors, Stage 0/practice earned, stay/leave/open and how the company treated him. Nora: working holder, Augur contact, observed findings, next research promise; no invented parent rescue.",
+            "False Dragonborn route unlocked by the Augur’s recording in either outcome; record remaining data and synthesis work, or the Mysterium Xarxes route. Saijah: altar dedication/trade only if actually chosen. AP total per player: 1 on failure (troll), 2 on success (troll + stopped ritual). Count each award once and subtract AP already recorded; collected loot only.",
+            "Mable/Balthazar/Mila and all companions accounted for. Burial promise, rest location, player-chosen next intention. New prep is not entered as played canon."
+          ]
+        },
+        {
+          "id": "bleeding-finale-1209:after249",
+          "kind": "gmAlert",
+          "text": "PREPARATION HANDOFF, NOT AN IN-FICTION ENDING: the descent and individual introspection moments are the next writing pass. The GM specifically permits narrated PC feelings for that descent sequence only. No character’s feelings, actions or conclusion are prescribed by this aftermath. Do not read this production note to the players."
+        },
+        {
+          "id": "bleeding-finale-1209:after250",
+          "kind": "exit",
+          "description": "Return to a companion or practical need",
+          "targetSceneId": "bleeding-finale-1209:aftermath"
+        },
+        {
+          "id": "bleeding-finale-1209:after251",
+          "kind": "exit",
+          "description": "Recover the casket and mare if still outstanding",
+          "targetSceneId": "bleeding-finale-1209:den-return"
+        },
+        {
+          "id": "bleeding-finale-1209:after252",
+          "kind": "exit",
+          "description": "Continue into the descent when its next prepared sequence is ready. If play stops here voluntarily, save the actual state without granting a rest."
         }
       ],
       "enemies": [],
