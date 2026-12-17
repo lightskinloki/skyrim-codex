@@ -12,12 +12,18 @@ import {
   buildUrlAnchorMap,
   computeAutoAlignmentOffset,
   findPairedHairBackUrl,
+  getArgonianHornOverlayUrl,
   getBodyBuildModifier,
   getEffectiveTintGroup,
   getHeadgearClearSlots,
+  getRaceHeadgearFarOverlayUrl,
   getRaceStatureRig,
+  isArgonianUnderCrestHeadgear,
+  isKhajiitFarWingHeadgear,
+  isPointedEarRace,
+  resolveRaceHeadgearAssetUrl,
 } from "@/lib/portraitCatalog";
-import { prepareProcessedLayerSources } from "@/lib/portraitPalette";
+import { LayerDepthSlice, prepareProcessedLayerSources } from "@/lib/portraitPalette";
 
 export const FPS_15_STEP_MS = 1000 / 15;
 const NECK_SPLIT_Y = 665;
@@ -111,6 +117,7 @@ export interface DrawTask {
   appliedTint?: PortraitTint;
   isBeastCrest?: boolean;
   isArgonianCrest?: boolean;
+  depthSlice?: LayerDepthSlice;
   blinkImage?: HTMLCanvasElement | null;
 }
 
@@ -138,7 +145,7 @@ export function buildDrawTasks(
   const gender: "female" | "male" = portrait.baseCharacterId.endsWith("_male") ? "male" : "female";
 
   const activeHgUrl = portrait.slots?.["16_headgear_horns.png"];
-  const activeHgClearSlots = getHeadgearClearSlots(catalog, activeHgUrl);
+  const activeHgClearSlots = getHeadgearClearSlots(catalog, activeHgUrl, targetChar?.raceId);
   const hidesEarsForHeadgear =
     activeHgClearSlots.includes("12_earring_ears.png") ||
     activeHgClearSlots.includes("15_hair_front.png");
@@ -262,7 +269,7 @@ export function buildDrawTasks(
       (slotKey === "15_hair_front.png" || slotKey === "02_hair_back.png") &&
       (sourceChar?.raceId === "argonian" || (!sourceChar && targetChar?.raceId === "argonian"));
 
-    rawTasks.push({
+    const baseTask: DrawTask = {
       slotKey,
       url: effectiveUrl,
       filter: buildFilterString(tint),
@@ -274,7 +281,100 @@ export function buildDrawTasks(
       appliedTint: tint,
       isBeastCrest,
       isArgonianCrest,
-    });
+    };
+
+    if (slotKey === "16_headgear_horns.png") {
+      const resolvedHgUrl = resolveRaceHeadgearAssetUrl(rawUrl, targetChar?.raceId);
+      const farHgUrl = getRaceHeadgearFarOverlayUrl(rawUrl, targetChar?.raceId);
+      if (farHgUrl) {
+        rawTasks.push(
+          {
+            ...baseTask,
+            url: farHgUrl,
+            zDepth: -0.5,
+            orderIdx,
+          },
+          {
+            ...baseTask,
+            url: resolvedHgUrl,
+            zDepth: 4,
+            orderIdx: orderIdx + 0.1,
+          }
+        );
+        return;
+      }
+
+      if (resolvedHgUrl !== rawUrl) {
+        rawTasks.push({
+          ...baseTask,
+          url: resolvedHgUrl,
+          zDepth: 4,
+        });
+        return;
+      }
+
+      if (
+        targetChar?.raceId === "argonian" &&
+        effectiveHairFrontUrl &&
+        !activeHgClearSlots.includes("15_hair_front.png") &&
+        isKhajiitFarWingHeadgear(rawUrl)
+      ) {
+        rawTasks.push(
+          {
+            ...baseTask,
+            zDepth: -0.5,
+            orderIdx,
+            depthSlice: "hg_far_wing",
+          },
+          {
+            ...baseTask,
+            zDepth: 4,
+            orderIdx: orderIdx + 0.1,
+            depthSlice: "hg_front_body",
+          }
+        );
+        return;
+      }
+
+      if (targetChar?.raceId === "khajiit" && !hidesEarsForHeadgear && isKhajiitFarWingHeadgear(rawUrl)) {
+        rawTasks.push(
+          {
+            ...baseTask,
+            zDepth: -0.5,
+            orderIdx,
+            depthSlice: "hg_far_wing",
+          },
+          {
+            ...baseTask,
+            zDepth: 4,
+            orderIdx: orderIdx + 0.1,
+            depthSlice: "hg_front_body",
+          }
+        );
+        return;
+      }
+    }
+
+    if (
+      slotKey === "15_hair_front.png" &&
+      isArgonianCrest &&
+      activeHgUrl &&
+      !activeHgClearSlots.includes("15_hair_front.png") &&
+      isArgonianUnderCrestHeadgear(activeHgUrl)
+    ) {
+      const hornOverlayUrl = getArgonianHornOverlayUrl(effectiveHairFrontUrl);
+      if (hornOverlayUrl) {
+        rawTasks.push(baseTask, {
+          ...baseTask,
+          url: hornOverlayUrl,
+          zDepth: 4.15,
+          orderIdx: orderIdx + 0.2,
+        });
+        return;
+      }
+    }
+
+    rawTasks.push(baseTask);
   });
 
   if (portrait.offhandWeaponUrl && !portrait.slots?.["01c_shield_back.png"]) {
@@ -293,17 +393,32 @@ export function buildDrawTasks(
   }
 
   if (targetChar?.earOverlayUrl && !hidesEarsForHeadgear) {
-    rawTasks.push({
+    const earTaskBase: Omit<DrawTask, "zDepth" | "orderIdx" | "depthSlice"> = {
       slotKey: "03b_ears.png",
       url: targetChar.earOverlayUrl,
       filter: buildFilterString(portrait.tints?.skin),
       dx: 0,
       dy: 0,
-      zDepth: earOrder === "over" ? 3.6 : 3.3,
-      orderIdx: 999,
       tintGroup: "skin",
       appliedTint: portrait.tints?.skin,
-    });
+    };
+    if (earOrder === "over" && targetChar.raceId === "khajiit") {
+      rawTasks.push(
+        { ...earTaskBase, zDepth: 3.3, orderIdx: 998, depthSlice: "ear_far" },
+        { ...earTaskBase, zDepth: 3.6, orderIdx: 999, depthSlice: "ear_near" }
+      );
+    } else if (earOrder === "over" && isPointedEarRace(targetChar.raceId)) {
+      rawTasks.push(
+        { ...earTaskBase, zDepth: 3.3, orderIdx: 998, depthSlice: "ear_root" },
+        { ...earTaskBase, zDepth: 3.6, orderIdx: 999, depthSlice: "ear_tip" }
+      );
+    } else {
+      rawTasks.push({
+        ...earTaskBase,
+        zDepth: earOrder === "over" ? 3.6 : 3.3,
+        orderIdx: 999,
+      });
+    }
   }
 
   // Sort along forward +Z camera stack while keeping catalog order for equal Z depths
@@ -395,13 +510,15 @@ export function prepareDrawTaskSources(
   tasks: DrawTask[],
   rawImages: Array<HTMLImageElement | null>,
   portrait: PortraitConfig,
-  targetChar: CatalogCharacter | undefined
+  targetChar: CatalogCharacter | undefined,
+  baseTuckedImg?: HTMLImageElement | null
 ): { preparedTasks: DrawTask[]; preparedImages: Array<HTMLImageElement | HTMLCanvasElement | null> } {
   const { preparedTasks, preparedImages } = prepareProcessedLayerSources(
     tasks,
     rawImages,
     portrait,
-    targetChar
+    targetChar,
+    baseTuckedImg
   );
   return {
     preparedTasks: preparedTasks as DrawTask[],
@@ -453,7 +570,7 @@ export function drawPortraitFrame(
 
     const effectiveZParallax = HEAD_PARALLAX_SLOTS.has(task.slotKey) ? 0 : task.zDepth;
     const parallaxX = animated ? Math.round(camSway * effectiveZParallax * 0.45) : 0;
-    const isRelief = RELIEF_SLICE_SLOTS.has(task.slotKey);
+    const isRelief = RELIEF_SLICE_SLOTS.has(task.slotKey) && task.depthSlice !== "hg_far_wing";
 
     if (task.slotKey === "01_background.png" || task.slotKey === "17_frame.png") {
       ctx.save();
@@ -595,8 +712,11 @@ export async function renderCleanPreRenderDataUrl(
   const urlAnchorMap = buildUrlAnchorMap(catalog);
   const targetChar = catalog.characters.find((c) => c.id === portrait.baseCharacterId);
   const drawTasks = buildDrawTasks(portrait, catalog, urlAnchorMap, targetChar, includeFrame);
-  const rawImages = await Promise.all(drawTasks.map((t) => loadImage(t.url)));
-  const { preparedTasks, preparedImages } = prepareDrawTaskSources(drawTasks, rawImages, portrait, targetChar);
+  const [rawImages, tuckedImg] = await Promise.all([
+    Promise.all(drawTasks.map((t) => loadImage(t.url))),
+    targetChar?.baseTuckedUrl ? loadImage(targetChar.baseTuckedUrl) : Promise.resolve(null),
+  ]);
+  const { preparedTasks, preparedImages } = prepareDrawTaskSources(drawTasks, rawImages, portrait, targetChar, tuckedImg);
   const { width, height } = catalog.canvas;
   const canvas = document.createElement("canvas");
   canvas.width = width;

@@ -70,7 +70,10 @@ export function CharacterPortraitCanvas({
     const raceRig = getRaceStatureRig(targetChar?.raceId || portrait.baseCharacterId);
     const buildMod = getBodyBuildModifier(resolvedBuild);
 
-    const paintAndAnimate = (rawImages: Array<HTMLImageElement | null>) => {
+    const paintAndAnimate = (
+      rawImages: Array<HTMLImageElement | null>,
+      tuckedImg: HTMLImageElement | null
+    ) => {
       if (cancelled || !canvasRef.current) return;
       const canvas = canvasRef.current;
       const ctx = canvas.getContext("2d");
@@ -86,7 +89,8 @@ export function CharacterPortraitCanvas({
         drawTasks,
         rawImages,
         portrait,
-        targetChar
+        targetChar,
+        tuckedImg
       );
 
       drawPortraitFrame(ctx, width, height, preparedTasks, preparedImages, raceRig, buildMod, targetChar, 0, animated);
@@ -122,11 +126,16 @@ export function CharacterPortraitCanvas({
       rafId = window.requestAnimationFrame(tick);
     };
 
+    const tuckedUrl = targetChar?.baseTuckedUrl ?? null;
     const syncImages = drawTasks.map((t) => getLoadedImageSync(t.url));
-    if (syncImages.every(Boolean)) {
-      paintAndAnimate(syncImages);
+    const syncTucked = tuckedUrl ? getLoadedImageSync(tuckedUrl) : null;
+    if (syncImages.every(Boolean) && (!tuckedUrl || syncTucked)) {
+      paintAndAnimate(syncImages, syncTucked);
     } else {
-      Promise.all(drawTasks.map((t) => loadImage(t.url))).then(paintAndAnimate);
+      Promise.all([
+        Promise.all(drawTasks.map((t) => loadImage(t.url))),
+        tuckedUrl ? loadImage(tuckedUrl) : Promise.resolve(null),
+      ]).then(([rawImages, tuckedImg]) => paintAndAnimate(rawImages, tuckedImg));
     }
 
     return () => {

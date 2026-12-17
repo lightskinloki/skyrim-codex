@@ -286,11 +286,15 @@ export function AppearanceStudio({
     // If equipping headgear that carries clearSlots (e.g. horned_helm), clear conflicting hair/beard/earrings;
     // conversely, equipping a conflicting hair/beard/earring slot unequips the full-enclosure headgear.
     if (slotKey === "16_headgear_horns.png" && url) {
-      for (const clearKey of getHeadgearClearSlots(catalog, url)) {
+      for (const clearKey of getHeadgearClearSlots(catalog, url, activeChar.raceId)) {
         nextSlots[clearKey] = null;
       }
     } else if (url && nextSlots["16_headgear_horns.png"]) {
-      const activeClearSlots = getHeadgearClearSlots(catalog, nextSlots["16_headgear_horns.png"]);
+      const activeClearSlots = getHeadgearClearSlots(
+        catalog,
+        nextSlots["16_headgear_horns.png"],
+        activeChar.raceId
+      );
       if (activeClearSlots.includes(slotKey)) {
         nextSlots["16_headgear_horns.png"] = null;
       }
@@ -849,7 +853,7 @@ export function AppearanceStudio({
                               updatePaletteOptions({
                                 matchHairToSkin: checked,
                                 seamBlend: checked
-                                  ? Math.max(activePaletteOpts.seamBlend ?? 0, activeChar.raceId === "argonian" ? 65 : 40)
+                                  ? Math.max(activePaletteOpts.seamBlend ?? 0, activeChar.raceId === "argonian" ? 30 : 40)
                                   : activePaletteOpts.seamBlend,
                               })
                             }
@@ -1287,7 +1291,7 @@ export function AppearanceStudio({
                         updatePaletteOptions({
                           matchHairToSkin: checked,
                           seamBlend: checked
-                            ? Math.max(activePaletteOpts.seamBlend ?? 0, activeChar.raceId === "argonian" ? 65 : 40)
+                            ? Math.max(activePaletteOpts.seamBlend ?? 0, activeChar.raceId === "argonian" ? 30 : 40)
                             : activePaletteOpts.seamBlend,
                         })
                       }

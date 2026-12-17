@@ -34952,8 +34952,8 @@
       "displayName": "Argonian (Female)",
       "compatibilityGroup": "argonian_female",
       "anchor": {
-        "eyeX": 476,
-        "eyeY": 427,
+        "eyeX": 480,
+        "eyeY": 430,
         "mouthX": 482,
         "mouthY": 552
       },
@@ -36662,8 +36662,8 @@
       "displayName": "Argonian (Male)",
       "compatibilityGroup": "argonian_male",
       "anchor": {
-        "eyeX": 476,
-        "eyeY": 425,
+        "eyeX": 480,
+        "eyeY": 430,
         "mouthX": 482,
         "mouthY": 552
       },

@@ -12,6 +12,14 @@ export interface SkinColorRamp {
   hex: string;
 }
 
+export type LayerDepthSlice =
+  | "ear_root"
+  | "ear_tip"
+  | "ear_far"
+  | "ear_near"
+  | "hg_far_wing"
+  | "hg_front_body";
+
 export interface PaletteLayerTask {
   slotKey: string;
   url: string;
@@ -25,6 +33,7 @@ export interface PaletteLayerTask {
   appliedTint?: PortraitTint;
   isBeastCrest?: boolean;
   isArgonianCrest?: boolean;
+  depthSlice?: LayerDepthSlice;
   blinkImage?: HTMLCanvasElement | null;
 }
 
@@ -319,6 +328,7 @@ export interface RemapPixelOptions {
   preserveAccents?: boolean;
   accentHex?: string;
   eyesMode?: boolean;
+  skipEyelidSkinMask?: boolean;
   hairMatchMode?: boolean;
   matchSkinRamp?: SkinColorRamp;
   rawSkinRamp?: SkinColorRamp;
@@ -518,34 +528,40 @@ export function remapPixelsToColor(
 
     // Eyes mode: protect sclera, dark pupil/lashes, and periorbital eyelid skin; remap only true iris pixels
     if (options.eyesMode) {
-      if (l < 0.19 || (s < 0.24 && l > 0.54)) {
-        continue;
-      }
-      const inEyeSlit = eyeSlitMask ? eyeSlitMask[p] === 1 : false;
-      const isWarmSkinTone =
-        rawSkin !== undefined &&
-        hueDistDeg(h, rawSkin.h) < 34 &&
-        Math.abs(s - rawSkin.s) < 0.28 &&
-        l >= 0.16 &&
-        l <= 0.86;
-      const isNeutralShadowLid = s < 0.18 && !(r - g > 20 && r - b > 20);
-      const isEyelidSkin = !inEyeSlit && (isWarmSkinTone || isNeutralShadowLid);
-      if (isEyelidSkin) {
-        if (skinOverrideHsl) {
-          const [sh, ss, sl] = skinOverrideHsl;
-          const nextS = clamp(ss * (0.65 + 0.45 * Math.min(1, s / 0.5)), 0.05, 0.94);
-          const nextL = clamp(l * 0.68 + sl * 0.32, 0.14, 0.90);
-          const [nr, ng, nb] = hslToRgb(sh, nextS, nextL);
-          out[i] = nr;
-          out[i + 1] = ng;
-          out[i + 2] = nb;
-        } else if (options.skinTint && !isDefaultTint(options.skinTint)) {
-          const [nr, ng, nb] = applyTintToRgb(r, g, b, options.skinTint);
-          out[i] = nr;
-          out[i + 1] = ng;
-          out[i + 2] = nb;
+      if (options.skipEyelidSkinMask) {
+        if (l < 0.19 || (l > 0.88 && s < 0.15)) {
+          continue;
         }
-        continue;
+      } else {
+        if (l < 0.19 || (s < 0.24 && l > 0.54)) {
+          continue;
+        }
+        const inEyeSlit = eyeSlitMask ? eyeSlitMask[p] === 1 : false;
+        const isWarmSkinTone =
+          rawSkin !== undefined &&
+          hueDistDeg(h, rawSkin.h) < 34 &&
+          Math.abs(s - rawSkin.s) < 0.28 &&
+          l >= 0.16 &&
+          l <= 0.86;
+        const isNeutralShadowLid = s < 0.18 && !(r - g > 20 && r - b > 20);
+        const isEyelidSkin = !inEyeSlit && (isWarmSkinTone || isNeutralShadowLid);
+        if (isEyelidSkin) {
+          if (skinOverrideHsl) {
+            const [sh, ss, sl] = skinOverrideHsl;
+            const nextS = clamp(ss * (0.65 + 0.45 * Math.min(1, s / 0.5)), 0.05, 0.94);
+            const nextL = clamp(l * 0.68 + sl * 0.32, 0.14, 0.90);
+            const [nr, ng, nb] = hslToRgb(sh, nextS, nextL);
+            out[i] = nr;
+            out[i + 1] = ng;
+            out[i + 2] = nb;
+          } else if (options.skinTint && !isDefaultTint(options.skinTint)) {
+            const [nr, ng, nb] = applyTintToRgb(r, g, b, options.skinTint);
+            out[i] = nr;
+            out[i + 1] = ng;
+            out[i + 2] = nb;
+          }
+          continue;
+        }
       }
       if (targetHsl) {
         const [tH, tS, tL] = targetHsl;
@@ -567,8 +583,14 @@ export function remapPixelsToColor(
     if (!targetHsl) continue;
     const [tH, tS, tL] = targetHsl;
 
-    // Detect warm brown/bone/gold horn & jewelry accents to preserve or route to accentHex
-    const isWarmAccent = options.preserveAccents && h >= 14 && h <= 58 && r - b > 14 && s > 0.12 && l > 0.16;
+    // Keep neutral silver/steel jewelry piercings untouched when preserving accents on crests
+    if (options.preserveAccents && Math.max(r, g, b) - Math.min(r, g, b) <= 14 && l > 0.34) {
+      continue;
+    }
+
+    // Detect ivory/bone/gold horn & jewelry accents to preserve or route to accentHex (excluding bright orange feathers)
+    const isWarmAccent =
+      options.preserveAccents && h >= 22 && h <= 56 && r - b > 10 && s > 0.10 && s < 0.62 && l > 0.22;
     if (isWarmAccent) {
       if (accentHsl) {
         const [ah, as, al] = accentHsl;
@@ -638,8 +660,8 @@ export function applyRootSeamBlend(
   if (sNorm <= 0.005) return new Uint8ClampedArray(layerData);
 
   const out = new Uint8ClampedArray(layerData);
-  const radius = options.radius ?? (options.isBeastCrest ? 16 : 10);
-  const weightScale = options.isBeastCrest ? 0.72 : 0.38;
+  const radius = options.radius ?? 10;
+  const weightScale = options.isBeastCrest ? 0.42 : 0.38;
   const maxD = radius + 2;
 
   // Tight bounding box of pixels where layer overlaps opaque baseHeadData
@@ -898,11 +920,259 @@ function shiftPixelsByOffset(
   return shifted;
 }
 
+/**
+ * Masks `layerData` against `maskData`'s alpha silhouette in portrait space so body markings
+ * drawn from a wider reference torso cannot spill outside narrower body silhouettes.
+ */
+export function clipPixelsToAlphaMask(
+  layerData: Uint8ClampedArray,
+  maskData: Uint8ClampedArray,
+  width: number,
+  height: number,
+  dx = 0,
+  dy = 0,
+  maskOffsetX = 0,
+  maskOffsetY = 0
+): Uint8ClampedArray {
+  return clipFaceMarkingsToEarlessMask(
+    layerData,
+    maskData,
+    null,
+    width,
+    height,
+    dx,
+    dy,
+    maskOffsetX,
+    maskOffsetY
+  );
+}
+
+/**
+ * Clips `layerData` against `faceMaskData`'s alpha silhouette while subtracting any opaque
+ * `earMaskData` pixels so facial warpaint cannot bleed onto pointed or feline ears.
+ */
+export function clipFaceMarkingsToEarlessMask(
+  layerData: Uint8ClampedArray,
+  faceMaskData: Uint8ClampedArray,
+  earMaskData: Uint8ClampedArray | null | undefined,
+  width: number,
+  height: number,
+  dx = 0,
+  dy = 0,
+  maskOffsetX = 0,
+  maskOffsetY = 0
+): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(layerData.length);
+  const shiftX = Math.round(dx - maskOffsetX);
+  const shiftY = Math.round(dy - maskOffsetY);
+  const hasEarMask = Boolean(earMaskData && earMaskData.length === layerData.length);
+
+  for (let y = 0; y < height; y++) {
+    const my = y + shiftY;
+    if (my < 0 || my >= height) continue;
+    for (let x = 0; x < width; x++) {
+      const idx = (y * width + x) * 4;
+      const a = layerData[idx + 3];
+      if (a === 0) continue;
+
+      const mx = x + shiftX;
+      if (mx < 0 || mx >= width) continue;
+
+      const maskIdx = (my * width + mx) * 4 + 3;
+      const maskA = faceMaskData[maskIdx];
+      if (maskA === 0) continue;
+      if (hasEarMask && earMaskData![maskIdx] > 15) continue;
+
+      out[idx] = layerData[idx];
+      out[idx + 1] = layerData[idx + 1];
+      out[idx + 2] = layerData[idx + 2];
+      out[idx + 3] = maskA >= 255 ? a : Math.round((a * maskA) / 255);
+    }
+  }
+  return out;
+}
+
+/**
+ * Partitions pointed Elf/Orc ears into an inner ear root (`dist <= radiusPx` from the earless
+ * skull contour, layered behind front hair) and an outer pointed ear tip (layered in front of hair).
+ */
+export function splitEarRootAndTipPixels(
+  earData: Uint8ClampedArray,
+  tuckedMaskData: Uint8ClampedArray | null | undefined,
+  width: number,
+  height: number,
+  part: "ear_root" | "ear_tip",
+  radiusPx = 12
+): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(earData.length);
+
+  if (!tuckedMaskData || tuckedMaskData.length !== earData.length) {
+    for (let y = 0; y < height; y++) {
+      const rowOff = y * width;
+      for (let x = 0; x < width; x++) {
+        const p = (rowOff + x) * 4;
+        if (earData[p + 3] === 0) continue;
+        const isRoot = x >= 242;
+        if ((part === "ear_root") === isRoot) {
+          out[p] = earData[p];
+          out[p + 1] = earData[p + 1];
+          out[p + 2] = earData[p + 2];
+          out[p + 3] = earData[p + 3];
+        }
+      }
+    }
+    return out;
+  }
+
+  let minX = width;
+  let minY = height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < height; y++) {
+    const rowOff = y * width;
+    for (let x = 0; x < width; x++) {
+      if (earData[(rowOff + x) * 4 + 3] > 0) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < minX || maxY < minY) return out;
+
+  const pad = radiusPx + 2;
+  const bx0 = Math.max(0, minX - pad);
+  const by0 = Math.max(0, minY - pad);
+  const bx1 = Math.min(width - 1, maxX + pad);
+  const by1 = Math.min(height - 1, maxY + pad);
+  const bw = bx1 - bx0 + 1;
+  const bh = by1 - by0 + 1;
+  const maxD = radiusPx + 2;
+
+  const dist = new Int16Array(bw * bh);
+  for (let ly = 0; ly < bh; ly++) {
+    const y = by0 + ly;
+    for (let lx = 0; lx < bw; lx++) {
+      const x = bx0 + lx;
+      dist[ly * bw + lx] = tuckedMaskData[(y * width + x) * 4 + 3] > 15 ? 0 : maxD;
+    }
+  }
+
+  for (let ly = 0; ly < bh; ly++) {
+    for (let lx = 0; lx < bw; lx++) {
+      const i = ly * bw + lx;
+      if (dist[i] === 0) continue;
+      let d = dist[i];
+      if (lx > 0) d = Math.min(d, dist[i - 1] + 1);
+      if (ly > 0) d = Math.min(d, dist[i - bw] + 1);
+      dist[i] = d;
+    }
+  }
+  for (let ly = bh - 1; ly >= 0; ly--) {
+    for (let lx = bw - 1; lx >= 0; lx--) {
+      const i = ly * bw + lx;
+      if (dist[i] === 0) continue;
+      let d = dist[i];
+      if (lx + 1 < bw) d = Math.min(d, dist[i + 1] + 1);
+      if (ly + 1 < bh) d = Math.min(d, dist[i + bw] + 1);
+      dist[i] = d;
+    }
+  }
+
+  for (let y = minY; y <= maxY; y++) {
+    const ly = y - by0;
+    for (let x = minX; x <= maxX; x++) {
+      const p = (y * width + x) * 4;
+      if (earData[p + 3] === 0) continue;
+      const isRoot = dist[ly * bw + (x - bx0)] <= radiusPx;
+      if ((part === "ear_root") === isRoot) {
+        out[p] = earData[p];
+        out[p + 1] = earData[p + 1];
+        out[p + 2] = earData[p + 2];
+        out[p + 3] = earData[p + 3];
+      }
+    }
+  }
+  return out;
+}
+
+/** Partitions Khajiit ears into near side (`x < splitX`) and far side (`x >= splitX`). */
+export function splitKhajiitEarPixels(
+  earData: Uint8ClampedArray,
+  width: number,
+  height: number,
+  part: "ear_far" | "ear_near",
+  splitX = 450
+): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(earData.length);
+  const wantNear = part === "ear_near";
+  for (let y = 0; y < height; y++) {
+    const rowOff = y * width;
+    for (let x = 0; x < width; x++) {
+      const p = (rowOff + x) * 4;
+      if (earData[p + 3] === 0) continue;
+      if ((x < splitX) === wantNear) {
+        out[p] = earData[p];
+        out[p + 1] = earData[p + 1];
+        out[p + 2] = earData[p + 2];
+        out[p + 3] = earData[p + 3];
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Partitions winged/horned headgear on 3/4-view Khajiit portraits so far-side upper wings, antlers,
+ * and laurel tips wrap behind the far ear and far skull instead of stabbing in front of the head.
+ */
+export function splitKhajiitFarHeadgearPixels(
+  hgData: Uint8ClampedArray,
+  width: number,
+  height: number,
+  url: string,
+  part: "hg_far_wing" | "hg_front_body"
+): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(hgData.length);
+  const basename = url.split("/").pop()?.toLowerCase() || "";
+  const farCutX = basename === "valkyrie_circlet.png" ? 482 : 493;
+  const farCutY = basename === "winged_circlet.png" ? 310 : basename === "antlers.png" ? 288 : 292;
+  const isWinged = basename === "winged_circlet.png";
+  const wantFarWing = part === "hg_far_wing";
+
+  for (let y = 0; y < height; y++) {
+    const rowOff = y * width;
+    for (let x = 0; x < width; x++) {
+      const p = (rowOff + x) * 4;
+      if (hgData[p + 3] === 0) continue;
+      const inFarWing = (x >= farCutX && y < farCutY) || (isWinged && x >= 540 && y < 326);
+      if (inFarWing === wantFarWing) {
+        out[p] = hgData[p];
+        out[p + 1] = hgData[p + 1];
+        out[p + 2] = hgData[p + 2];
+        out[p + 3] = hgData[p + 3];
+      }
+    }
+  }
+  return out;
+}
+
+const FULL_IRIS_RACES = new Set<string>([
+  "argonian",
+  "khajiit",
+  "highelf",
+  "woodelf",
+  "darkelf",
+  "orc",
+]);
+
 export function prepareProcessedLayerSources(
   tasks: PaletteLayerTask[],
   rawImages: Array<HTMLImageElement | null>,
   portrait: PortraitConfig,
-  targetChar: CatalogCharacter | undefined
+  targetChar: CatalogCharacter | undefined,
+  baseTuckedImg?: HTMLImageElement | null
 ): { preparedTasks: PaletteLayerTask[]; preparedImages: Array<HTMLImageElement | HTMLCanvasElement | null> } {
   if (typeof document === "undefined") {
     return { preparedTasks: tasks, preparedImages: rawImages };
@@ -919,6 +1189,11 @@ export function prepareProcessedLayerSources(
   if (!baseRawPixels) {
     return { preparedTasks: tasks, preparedImages: rawImages };
   }
+
+  const tuckedRawPixels = baseTuckedImg ? readImagePixels(baseTuckedImg) : null;
+  const earOverlayTaskIdx = tasks.findIndex((t) => t.slotKey === "03b_ears.png");
+  const earOverlayImg = earOverlayTaskIdx >= 0 ? rawImages[earOverlayTaskIdx] : null;
+  const earRawPixels = earOverlayImg ? readImagePixels(earOverlayImg) : null;
 
   const skinTint = portrait.tints?.skin;
   const skinTintActive = Boolean(skinTint && !isDefaultTint(skinTint));
@@ -953,7 +1228,10 @@ export function prepareProcessedLayerSources(
     idx === eyeTaskIdx && blinkCanvas ? { ...t, blinkImage: blinkCanvas } : { ...t }
   );
 
-  if (!isPaletteEngineActive(opts, targetChar)) {
+  const needsGeometryPass = preparedTasks.some(
+    (t) => t.slotKey === "04_body_markings.png" || t.slotKey === "10_face_markings.png" || Boolean(t.depthSlice)
+  );
+  if (!isPaletteEngineActive(opts, targetChar) && !needsGeometryPass) {
     return { preparedTasks, preparedImages: rawImages };
   }
 
@@ -1017,7 +1295,12 @@ export function prepareProcessedLayerSources(
       !directGroupHex &&
       syncedHairRamp !== null &&
       (task.slotKey === "09_eyebrows.png" || task.slotKey === "11_facial_hair.png");
-    const applyEyeSkinSync = task.slotKey === "08_eyes.png" && (Boolean(skinTargetHex) || skinTintActive);
+    const isFullIrisRace = Boolean(targetChar?.raceId && FULL_IRIS_RACES.has(targetChar.raceId));
+    const applyEyeSkinSync =
+      task.slotKey === "08_eyes.png" && !isFullIrisRace && (Boolean(skinTargetHex) || skinTintActive);
+    const applyBaseMaskClip =
+      task.slotKey === "04_body_markings.png" || task.slotKey === "10_face_markings.png";
+    const applyDepthSlice = Boolean(task.depthSlice);
     const applySeamHere = seamStrength > 0 && isSeamBlendSlot(task.slotKey);
     const applySmoothHere = smoothStrength > 0 && task.slotKey !== "08_eyes.png";
 
@@ -1027,7 +1310,9 @@ export function prepareProcessedLayerSources(
       !applyHairSyncHere &&
       !applySeamHere &&
       !applySmoothHere &&
-      !applyEyeSkinSync
+      !applyEyeSkinSync &&
+      !applyBaseMaskClip &&
+      !applyDepthSlice
     ) {
       return img;
     }
@@ -1044,10 +1329,15 @@ export function prepareProcessedLayerSources(
         ? `${task.appliedTint.hueRotate}:${task.appliedTint.saturate}:${task.appliedTint.brightness}`
         : "none";
 
-    // Include full base skin state, base offset, hair sync ramp, and crest classification in LRU key
+    // Include full base skin state, depth slice, mask URLs, hair sync ramp, and crest classification in LRU key
     const cacheKey = [
       task.url,
       task.slotKey,
+      task.depthSlice
+        ? `ds:${task.depthSlice}:${
+            task.depthSlice === "ear_root" || task.depthSlice === "ear_tip" ? targetChar?.baseTuckedUrl || "" : ""
+          }`
+        : "",
       task.isBeastCrest ? "b1" : "b0",
       preserveArgonianHornAccents ? "a1" : "a0",
       directGroupHex,
@@ -1056,7 +1346,14 @@ export function prepareProcessedLayerSources(
       applySeamHere
         ? `sb:${seamStrength.toFixed(2)}:${baseUrl}:${baseOffset.dx},${baseOffset.dy}:${skinTargetHex}:${skinTintKey}:${smoothStrength.toFixed(2)}:${harmonizeRgb.join(",")}:${task.dx},${task.dy}`
         : "",
-      task.slotKey === "08_eyes.png" ? `eye:${rawSkinRamp.hex}|${skinTargetHex}|${skinTintKey}` : "",
+      task.slotKey === "08_eyes.png"
+        ? `eye:${isFullIrisRace ? "full" : "slit"}:${rawSkinRamp.hex}|${skinTargetHex}|${skinTintKey}`
+        : "",
+      applyBaseMaskClip
+        ? `bm:${task.slotKey === "10_face_markings.png" ? targetChar?.baseTuckedUrl || baseUrl : baseUrl}:${
+            task.slotKey === "10_face_markings.png" ? targetChar?.earOverlayUrl || "" : ""
+          }:${baseOffset.dx},${baseOffset.dy}:${task.dx},${task.dy}`
+        : "",
       applySmoothHere ? `sm:${smoothStrength.toFixed(2)}:${harmonizeRgb.join(",")}` : "",
       tintKey,
     ].join("|");
@@ -1090,6 +1387,7 @@ export function prepareProcessedLayerSources(
       if (task.slotKey === "08_eyes.png") {
         work = remapPixelsToColor(work, directGroupHex, {
           eyesMode: true,
+          skipEyelidSkinMask: isFullIrisRace,
           rawSkinRamp,
           skinOverrideHex: skinTargetHex || undefined,
           skinTint: skinTargetHex ? undefined : skinTint,
@@ -1118,7 +1416,7 @@ export function prepareProcessedLayerSources(
           Boolean(task.isBeastCrest) ||
           (isBeastRace && (task.slotKey === "15_hair_front.png" || task.slotKey === "02_hair_back.png"));
         const blendedAligned = applyRootSeamBlend(alignedLayer, baseData, rawPx.width, rawPx.height, seamStrength, {
-          radius: isCrest ? 16 : 10,
+          radius: 10,
           isBeastCrest: isCrest,
         });
         work =
@@ -1130,6 +1428,55 @@ export function prepareProcessedLayerSources(
 
     if (applySmoothHere) {
       work = applyPaletteSmoothingToPixels(work, smoothStrength, harmonizeRgb);
+    }
+
+    if (applyBaseMaskClip && baseRawPixels.width === rawPx.width && baseRawPixels.height === rawPx.height) {
+      if (task.slotKey === "10_face_markings.png") {
+        const faceMaskData =
+          tuckedRawPixels && tuckedRawPixels.width === rawPx.width && tuckedRawPixels.height === rawPx.height
+            ? tuckedRawPixels.data
+            : baseRawPixels.data;
+        const earMaskData =
+          earRawPixels && earRawPixels.width === rawPx.width && earRawPixels.height === rawPx.height
+            ? earRawPixels.data
+            : null;
+        work = clipFaceMarkingsToEarlessMask(
+          work,
+          faceMaskData,
+          earMaskData,
+          rawPx.width,
+          rawPx.height,
+          task.dx,
+          task.dy,
+          baseOffset.dx,
+          baseOffset.dy
+        );
+      } else {
+        work = clipPixelsToAlphaMask(
+          work,
+          baseRawPixels.data,
+          rawPx.width,
+          rawPx.height,
+          task.dx,
+          task.dy,
+          baseOffset.dx,
+          baseOffset.dy
+        );
+      }
+    }
+
+    if (task.depthSlice) {
+      if (task.depthSlice === "ear_root" || task.depthSlice === "ear_tip") {
+        const tuckedData =
+          tuckedRawPixels && tuckedRawPixels.width === rawPx.width && tuckedRawPixels.height === rawPx.height
+            ? tuckedRawPixels.data
+            : null;
+        work = splitEarRootAndTipPixels(work, tuckedData, rawPx.width, rawPx.height, task.depthSlice, 12);
+      } else if (task.depthSlice === "ear_far" || task.depthSlice === "ear_near") {
+        work = splitKhajiitEarPixels(work, rawPx.width, rawPx.height, task.depthSlice, 450);
+      } else if (task.depthSlice === "hg_far_wing" || task.depthSlice === "hg_front_body") {
+        work = splitKhajiitFarHeadgearPixels(work, rawPx.width, rawPx.height, task.url, task.depthSlice);
+      }
     }
 
     const outCanvas = pixelsToCanvas(work, rawPx.width, rawPx.height);

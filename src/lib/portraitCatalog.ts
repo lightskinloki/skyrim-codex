@@ -54,9 +54,107 @@ export interface CatalogCharacter {
   variants: CatalogVariant[];
 }
 
+const ARGONIAN_UNDER_CREST_HEADGEAR = new Set<string>([
+  "antlers.png",
+  "bone_crown.png",
+  "ice_crown.png",
+  "laurel_wreath.png",
+  "royal_diadem.png",
+  "sapphire_circlet.png",
+  "shaman_bones.png",
+  "valkyrie_circlet.png",
+  "winged_circlet.png",
+]);
+
+const KHAJIIT_FAR_WING_HEADGEAR = new Set<string>([
+  "valkyrie_circlet.png",
+  "winged_circlet.png",
+  "antlers.png",
+  "laurel_wreath.png",
+]);
+
+const POINTED_EAR_RACES = new Set<string>(["highelf", "woodelf", "darkelf", "orc"]);
+
+const ARGONIAN_HORN_OVERLAY_FILES = new Map<string, string>([
+  ["argonian_male_crest_f.png", "argonian_male_crest_horns.png"],
+  ["argonian_male_ram_f.png", "argonian_male_ram_horns.png"],
+  ["argonian_male_fins_f.png", "argonian_male_fins_horns.png"],
+  ["argonian_male_feathers_f.png", "argonian_male_feathers_horns.png"],
+  ["argonian_male_antler_f.png", "argonian_male_antler_horns.png"],
+  ["argonian_female_crest_f.png", "argonian_female_crest_horns.png"],
+  ["argonian_female_fins_f.png", "argonian_female_fins_horns.png"],
+  ["argonian_female_feathers_f.png", "argonian_female_feathers_horns.png"],
+  ["argonian_female_horns_f.png", "argonian_female_horns_horns.png"],
+  ["argonian_female_beads_f.png", "argonian_female_beads_horns.png"],
+]);
+
+export const RACE_ADAPTED_EXTRA_ASSETS: string[] = [
+  "/character-layers/shared_parts/headgear/horned_helm_beast.png",
+  "/character-layers/shared_parts/headgear/horned_helm_beast_far.png",
+  "/character-layers/shared_parts/headgear/dawnguard_helm_argonian.png",
+  "/character-layers/shared_parts/headgear/ice_crown_argonian.png",
+  "/character-layers/shared_parts/headgear/bone_crown_argonian.png",
+  ...Array.from(ARGONIAN_HORN_OVERLAY_FILES.values()).map(
+    (name) => `/character-layers/shared_parts/beast/${name}`
+  ),
+];
+
+function headgearBasename(url?: string | null): string {
+  return url ? url.split("/").pop()?.toLowerCase() || "" : "";
+}
+
+export function isArgonianUnderCrestHeadgear(url?: string | null): boolean {
+  return ARGONIAN_UNDER_CREST_HEADGEAR.has(headgearBasename(url));
+}
+
+export function resolveRaceHeadgearAssetUrl(url: string, raceId?: string): string {
+  const base = headgearBasename(url);
+  if (base === "horned_helm.png" && (raceId === "argonian" || raceId === "khajiit")) {
+    return "/character-layers/shared_parts/headgear/horned_helm_beast.png";
+  }
+  if (raceId === "argonian") {
+    if (base === "dawnguard_helm.png") {
+      return "/character-layers/shared_parts/headgear/dawnguard_helm_argonian.png";
+    }
+    if (base === "ice_crown.png") {
+      return "/character-layers/shared_parts/headgear/ice_crown_argonian.png";
+    }
+    if (base === "bone_crown.png") {
+      return "/character-layers/shared_parts/headgear/bone_crown_argonian.png";
+    }
+  }
+  return url;
+}
+
+export function getRaceHeadgearFarOverlayUrl(url: string, raceId?: string): string | null {
+  const base = headgearBasename(url);
+  if (base === "horned_helm.png" && (raceId === "argonian" || raceId === "khajiit")) {
+    return "/character-layers/shared_parts/headgear/horned_helm_beast_far.png";
+  }
+  return null;
+}
+
+export function getArgonianHornOverlayUrl(hairFrontUrl?: string | null): string | null {
+  if (!hairFrontUrl) return null;
+  const base = headgearBasename(hairFrontUrl);
+  const overlayFile = ARGONIAN_HORN_OVERLAY_FILES.get(base);
+  if (!overlayFile) return null;
+  const slashIdx = hairFrontUrl.lastIndexOf("/");
+  return slashIdx >= 0 ? `${hairFrontUrl.slice(0, slashIdx + 1)}${overlayFile}` : overlayFile;
+}
+
+export function isKhajiitFarWingHeadgear(url?: string | null): boolean {
+  return KHAJIIT_FAR_WING_HEADGEAR.has(headgearBasename(url));
+}
+
+export function isPointedEarRace(raceId?: string): boolean {
+  return Boolean(raceId && POINTED_EAR_RACES.has(raceId));
+}
+
 export function getHeadgearClearSlots(
   catalog: PortraitCatalog | null | undefined,
-  headgearUrl: string | null | undefined
+  headgearUrl: string | null | undefined,
+  _raceId?: string
 ): string[] {
   if (!catalog || !headgearUrl) return [];
   for (const ch of catalog.characters) {
@@ -465,10 +563,10 @@ export function getDefaultPaletteOptionsForRace(raceOrCharId?: string): Portrait
   const slug = (raceOrCharId || "").replace(/_(female|male)$/, "").replace(/-/g, "").toLowerCase();
   if (slug === "argonian") {
     return {
-      matchHairToSkin: true,
+      matchHairToSkin: false,
       syncBrowsAndBeardToHair: false,
-      seamBlend: 65,
-      paletteSmoothing: 25,
+      seamBlend: 25,
+      paletteSmoothing: 20,
     };
   }
   if (slug === "khajiit") {

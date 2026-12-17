@@ -19,25 +19,41 @@ import {
 import {
   BACKDROP_OPTIONS,
   CHARACTER_PALETTES,
+  RACE_ADAPTED_EXTRA_ASSETS,
   RELIEF_SLICE_SLOTS,
+  SLOT_Z_DEPTH,
   TINT_PRESETS,
+  buildDefaultPortraitConfig,
+  buildUrlAnchorMap,
   cleanSlotDisplayLabel,
   findPairedHairBackUrl,
+  getArgonianHornOverlayUrl,
+  getBodyBuildModifier,
   getDefaultEarOrderForRace,
   getDefaultPaletteOptionsForRace,
+  getHeadgearClearSlots,
+  getRaceHeadgearFarOverlayUrl,
+  getRaceStatureRig,
   randomizePortraitConfig,
+  resolveRaceHeadgearAssetUrl,
   type PortraitCatalog,
 } from '@/lib/portraitCatalog';
+import { compileRenderPrompt } from '@/lib/renderSpecCompiler';
 import {
   applyPaletteSmoothingToPixels,
   applyRootSeamBlend,
   buildClosedEyelidPixels,
+  clipFaceMarkingsToEarlessMask,
+  clipPixelsToAlphaMask,
   hexToRgb,
   hslToRgb,
   remapPixelsToColor,
   rgbToHsl,
   sampleHairRampFromPixels,
   sampleSkinRampFromPixels,
+  splitEarRootAndTipPixels,
+  splitKhajiitEarPixels,
+  splitKhajiitFarHeadgearPixels,
 } from '@/lib/portraitPalette';
 import { buildDrawTasks } from '@/lib/portraitRenderer';
 import {
@@ -651,9 +667,15 @@ function check(label: string, condition: boolean, detail = '') {
 
   check('CHARACTER_PALETTES has >= 12 Tamriel palettes', CHARACTER_PALETTES.length >= 12, `${CHARACTER_PALETTES.length}`);
   check(
-    'getDefaultPaletteOptionsForRace enables matchHairToSkin automatically for Argonians',
-    getDefaultPaletteOptionsForRace('argonian_male').matchHairToSkin === true &&
-      getDefaultPaletteOptionsForRace('nord_female').matchHairToSkin === false,
+    'getDefaultPaletteOptionsForRace keeps natural crest colors for Argonian by default with gentle seam blend',
+    (() => {
+      const argDefaults = getDefaultPaletteOptionsForRace('argonian_male');
+      return (
+        argDefaults.matchHairToSkin === false &&
+        (argDefaults.seamBlend ?? 0) <= 30 &&
+        getDefaultPaletteOptionsForRace('nord_female').matchHairToSkin === false
+      );
+    })(),
   );
   const argChar = parsedCatalog.characters.find((c) => c.id === 'argonian_male');
   if (argChar) {
@@ -1009,6 +1031,593 @@ function check(label: string, condition: boolean, detail = '') {
       alphaPreserved && Math.abs(upperH - sH) < 12 && upperL > 0.30 && lashL < 0.16,
       `alpha=${alphaPreserved} upperH=${upperH.toFixed(1)} vs sH=${sH.toFixed(1)} upperL=${upperL.toFixed(2)} lashL=${lashL.toFixed(2)}`,
     );
+
+    const nordEntry = parsedCatalog.characters.find((c) => c.id === 'nord_female') || parsedCatalog.characters[0];
+    const basePromptCfg = buildDefaultPortraitConfig(nordEntry);
+    const swatchSpec = compileRenderPrompt({
+      portrait: {
+        ...basePromptCfg,
+        paletteOptions: {
+          ...basePromptCfg.paletteOptions,
+          groupColors: {
+            ...(basePromptCfg.paletteOptions?.groupColors || {}),
+            skin: '#6b422d',
+          },
+        },
+      },
+      catalog: parsedCatalog,
+    });
+    check(
+      'compileRenderPrompt reflects Color Studio Redguard Nickel (Deep) skin swatch (#6b422d)',
+      swatchSpec.prompt.includes('rich deep umber skin') &&
+        !swatchSpec.prompt.includes('fair pale ivory skin'),
+      swatchSpec.prompt.slice(0, 220),
+    );
+
+    const customHexSpec = compileRenderPrompt({
+      portrait: {
+        ...basePromptCfg,
+        paletteOptions: {
+          ...basePromptCfg.paletteOptions,
+          groupColors: {
+            ...(basePromptCfg.paletteOptions?.groupColors || {}),
+            skin: '#445566',
+          },
+        },
+      },
+      catalog: parsedCatalog,
+    });
+    check(
+      'compileRenderPrompt falls back to custom skin tone wording for arbitrary groupColors.skin hex',
+      customHexSpec.prompt.includes('custom skin tone matching reference'),
+      customHexSpec.prompt.slice(0, 220),
+    );
+
+    const auroraSpec = compileRenderPrompt({
+      portrait: {
+        ...basePromptCfg,
+        backdropStyle: 'aurora',
+      },
+      catalog: parsedCatalog,
+    });
+    check(
+      'compileRenderPrompt describes newer aurora backdropStyle cleanly',
+      auroraSpec.prompt.includes('Sovngarde aurora'),
+      auroraSpec.prompt.slice(0, 220),
+    );
+
+    const clipW = 4;
+    const clipH = 4;
+    const clipMask = new Uint8ClampedArray(clipW * clipH * 4);
+    const clipLayer = new Uint8ClampedArray(clipW * clipH * 4);
+    setPx(clipMask, 1 * clipW + 1, 180, 140, 120, 255);
+    setPx(clipLayer, 1 * clipW + 1, 20, 200, 220, 255);
+    setPx(clipLayer, 0 * clipW + 0, 20, 200, 220, 255); // outside base mask -> must clear
+    const clippedDirect = clipPixelsToAlphaMask(clipLayer, clipMask, clipW, clipH);
+    const clippedShifted = clipPixelsToAlphaMask(clipLayer, clipMask, clipW, clipH, 1, 1, 0, 0); // (0,0)+1=(1,1) inside mask
+    check(
+      'clipPixelsToAlphaMask preserves inside-body markings, zeros outside pixels, and honors alignment shifts',
+      clippedDirect[(1 * clipW + 1) * 4 + 3] === 255 &&
+        clippedDirect[3] === 0 &&
+        clippedShifted[3] === 255 &&
+        clippedShifted[(1 * clipW + 1) * 4 + 3] === 0,
+      `in=${clippedDirect[(1 * clipW + 1) * 4 + 3]} out=${clippedDirect[3]} shiftIn=${clippedShifted[3]} shiftOut=${clippedShifted[(1 * clipW + 1) * 4 + 3]}`,
+    );
+
+    const updatedArgMale = parsedCatalog.characters.find((c) => c.id === 'argonian_male');
+    const updatedArgFem = parsedCatalog.characters.find((c) => c.id === 'argonian_female');
+    check(
+      'argonian_male & argonian_female eye anchors align at (480, 430) for zero-drift shared headgear & warpaint',
+      updatedArgMale?.anchor.eyeX === 480 &&
+        updatedArgMale?.anchor.eyeY === 430 &&
+        updatedArgFem?.anchor.eyeX === 480 &&
+        updatedArgFem?.anchor.eyeY === 430,
+      `M=(${updatedArgMale?.anchor.eyeX},${updatedArgMale?.anchor.eyeY}) F=(${updatedArgFem?.anchor.eyeX},${updatedArgFem?.anchor.eyeY})`,
+    );
+
+    check(
+      'SLOT_Z_DEPTH renders Orc tusks (07_tusks_whiskers.png) above facial hair (11_facial_hair.png)',
+      SLOT_Z_DEPTH['07_tusks_whiskers.png'] > SLOT_Z_DEPTH['11_facial_hair.png'],
+      `tusks=${SLOT_Z_DEPTH['07_tusks_whiskers.png']} beard=${SLOT_Z_DEPTH['11_facial_hair.png']}`,
+    );
+
+    for (const hgName of ['antlers.png', 'valkyrie_circlet.png', 'ice_crown.png', 'royal_diadem.png', 'eyepatch.png']) {
+      const argClear = getHeadgearClearSlots(
+        parsedCatalog,
+        `/character-layers/shared_parts/headgear/${hgName}`,
+        'argonian',
+      );
+      check(
+        `getHeadgearClearSlots preserves Argonian horns under ${hgName}`,
+        argClear.length === 0,
+        `clear=${JSON.stringify(argClear)}`,
+      );
+    }
+    for (const helmName of ['dawnguard_helm.png', 'horned_helm.png']) {
+      const helmClear = getHeadgearClearSlots(
+        parsedCatalog,
+        `/character-layers/shared_parts/headgear/${helmName}`,
+        'argonian',
+      );
+      check(
+        `getHeadgearClearSlots still clears conflicting slots for enclosed ${helmName}`,
+        helmClear.includes('15_hair_front.png'),
+        `clear=${JSON.stringify(helmClear)}`,
+      );
+    }
+
+    const fullAnchorMap = buildUrlAnchorMap(parsedCatalog);
+    if (updatedArgMale) {
+      const valkTasks = buildDrawTasks(
+        {
+          ...buildDefaultPortraitConfig(updatedArgMale),
+          slots: {
+            ...updatedArgMale.baseLayers,
+            '16_headgear_horns.png': '/character-layers/shared_parts/headgear/valkyrie_circlet.png',
+          },
+        },
+        parsedCatalog,
+        fullAnchorMap,
+        updatedArgMale,
+        false,
+      );
+      const valkFar = valkTasks.find((t) => t.slotKey === '16_headgear_horns.png' && t.depthSlice === 'hg_far_wing');
+      const valkFront = valkTasks.find((t) => t.slotKey === '16_headgear_horns.png' && t.depthSlice === 'hg_front_body');
+      const valkCrest = valkTasks.find((t) => t.slotKey === '15_hair_front.png' && !t.url.endsWith('_horns.png'));
+      const valkArch = valkTasks.find((t) => t.slotKey === '15_hair_front.png' && t.url.endsWith('_horns.png'));
+      check(
+        'buildDrawTasks layers Argonian valkyrie circlet with tucked far wing (-0.5), visible crown (4), crest (3.5), and real *_horns.png overlay (4.15)',
+        valkFar?.zDepth === -0.5 &&
+          valkFront?.zDepth === 4 &&
+          valkCrest?.zDepth === 3.5 &&
+          valkArch?.zDepth === 4.15 &&
+          !valkArch?.depthSlice,
+        `far=${valkFar?.zDepth} front=${valkFront?.zDepth} crest=${valkCrest?.zDepth} arch=${valkArch?.zDepth} url=${valkArch?.url}`,
+      );
+
+      for (const hgName of ['ice_crown.png', 'royal_diadem.png', 'bone_crown.png', 'sapphire_circlet.png']) {
+        const tasks = buildDrawTasks(
+          {
+            ...buildDefaultPortraitConfig(updatedArgMale),
+            slots: {
+              ...updatedArgMale.baseLayers,
+              '16_headgear_horns.png': `/character-layers/shared_parts/headgear/${hgName}`,
+            },
+          },
+          parsedCatalog,
+          fullAnchorMap,
+          updatedArgMale,
+          false,
+        );
+        const hgTask = tasks.find((t) => t.slotKey === '16_headgear_horns.png');
+        const archTask = tasks.find((t) => t.slotKey === '15_hair_front.png' && t.url.endsWith('_horns.png'));
+        const expectedUrl =
+          hgName === 'ice_crown.png'
+            ? '/character-layers/shared_parts/headgear/ice_crown_argonian.png'
+            : hgName === 'bone_crown.png'
+            ? '/character-layers/shared_parts/headgear/bone_crown_argonian.png'
+            : `/character-layers/shared_parts/headgear/${hgName}`;
+        check(
+          `buildDrawTasks puts Argonian ${hgName} (${expectedUrl}) at z=4 with real *_horns.png overlay at z=4.15`,
+          hgTask?.zDepth === 4 &&
+            hgTask?.url === expectedUrl &&
+            archTask?.zDepth === 4.15 &&
+            !archTask?.depthSlice,
+          `hg=${hgTask?.zDepth} url=${hgTask?.url} arch=${archTask?.zDepth}`,
+        );
+      }
+
+      const argHornedTasks = buildDrawTasks(
+        {
+          ...buildDefaultPortraitConfig(updatedArgMale),
+          slots: {
+            ...updatedArgMale.baseLayers,
+            '16_headgear_horns.png': '/character-layers/shared_parts/headgear/horned_helm.png',
+          },
+        },
+        parsedCatalog,
+        fullAnchorMap,
+        updatedArgMale,
+        false,
+      );
+      const argFarHorn = argHornedTasks.find(
+        (t) => t.slotKey === '16_headgear_horns.png' && t.url.endsWith('/horned_helm_beast_far.png'),
+      );
+      const argFrontHorn = argHornedTasks.find(
+        (t) => t.slotKey === '16_headgear_horns.png' && t.url.endsWith('/horned_helm_beast.png'),
+      );
+      check(
+        'buildDrawTasks routes Argonian horned_helm to horned_helm_beast_far (-0.5) + horned_helm_beast (4)',
+        argFarHorn?.zDepth === -0.5 && argFrontHorn?.zDepth === 4 && !argFrontHorn?.depthSlice,
+        `far=${argFarHorn?.zDepth} front=${argFrontHorn?.zDepth}`,
+      );
+
+      const argDawnTasks = buildDrawTasks(
+        {
+          ...buildDefaultPortraitConfig(updatedArgMale),
+          slots: {
+            ...updatedArgMale.baseLayers,
+            '16_headgear_horns.png': '/character-layers/shared_parts/headgear/dawnguard_helm.png',
+          },
+        },
+        parsedCatalog,
+        fullAnchorMap,
+        updatedArgMale,
+        false,
+      );
+      const argDawnTask = argDawnTasks.find((t) => t.slotKey === '16_headgear_horns.png');
+      check(
+        'buildDrawTasks routes Argonian dawnguard_helm to dawnguard_helm_argonian at z=4',
+        argDawnTask?.zDepth === 4 &&
+          argDawnTask?.url.endsWith('/dawnguard_helm_argonian.png') &&
+          !argDawnTask?.depthSlice,
+        `z=${argDawnTask?.zDepth} url=${argDawnTask?.url}`,
+      );
+
+      const eyePatchTasks = buildDrawTasks(
+        {
+          ...buildDefaultPortraitConfig(updatedArgMale),
+          slots: {
+            ...updatedArgMale.baseLayers,
+            '16_headgear_horns.png': '/character-layers/shared_parts/headgear/eyepatch.png',
+          },
+        },
+        parsedCatalog,
+        fullAnchorMap,
+        updatedArgMale,
+        false,
+      );
+      const eyePatchTask = eyePatchTasks.find((t) => t.slotKey === '16_headgear_horns.png');
+      const eyePatchArch = eyePatchTasks.find((t) => t.url.endsWith('_horns.png'));
+      check(
+        'buildDrawTasks keeps Argonian eyepatch at z=4 without horn overlay',
+        eyePatchTask?.zDepth === 4 && !eyePatchArch,
+        `eyepatchZ=${eyePatchTask?.zDepth} hasArch=${Boolean(eyePatchArch)}`,
+      );
+    }
+
+    const khajFemChar = parsedCatalog.characters.find((c) => c.id === 'khajiit_female');
+    if (khajFemChar) {
+      const khajTasks = buildDrawTasks(
+        {
+          ...buildDefaultPortraitConfig(khajFemChar),
+          earLayerOrder: 'over',
+          slots: {
+            ...khajFemChar.baseLayers,
+            '16_headgear_horns.png': '/character-layers/shared_parts/headgear/valkyrie_circlet.png',
+          },
+        },
+        parsedCatalog,
+        fullAnchorMap,
+        khajFemChar,
+        false,
+      );
+      const earFar = khajTasks.find((t) => t.slotKey === '03b_ears.png' && t.depthSlice === 'ear_far');
+      const earNear = khajTasks.find((t) => t.slotKey === '03b_ears.png' && t.depthSlice === 'ear_near');
+      const hgFar = khajTasks.find((t) => t.slotKey === '16_headgear_horns.png' && t.depthSlice === 'hg_far_wing');
+      const hgFront = khajTasks.find((t) => t.slotKey === '16_headgear_horns.png' && t.depthSlice === 'hg_front_body');
+      check(
+        'buildDrawTasks splits Khajiit ears and valkyrie circlet into far/near 3D slices',
+        earFar?.zDepth === 3.3 &&
+          earNear?.zDepth === 3.6 &&
+          hgFar?.zDepth === -0.5 &&
+          hgFront?.zDepth === 4,
+        `earFar=${earFar?.zDepth} earNear=${earNear?.zDepth} hgFar=${hgFar?.zDepth} hgFront=${hgFront?.zDepth}`,
+      );
+    }
+
+    for (const raceCharId of ['highelf_female', 'woodelf_female', 'darkelf_female', 'orc_female']) {
+      const elfChar = parsedCatalog.characters.find((c) => c.id === raceCharId);
+      if (!elfChar) continue;
+      const overTasks = buildDrawTasks(
+        { ...buildDefaultPortraitConfig(elfChar), earLayerOrder: 'over' },
+        parsedCatalog,
+        fullAnchorMap,
+        elfChar,
+        false,
+      );
+      const underTasks = buildDrawTasks(
+        { ...buildDefaultPortraitConfig(elfChar), earLayerOrder: 'under' },
+        parsedCatalog,
+        fullAnchorMap,
+        elfChar,
+        false,
+      );
+      const rootTask = overTasks.find((t) => t.slotKey === '03b_ears.png' && t.depthSlice === 'ear_root');
+      const tipTask = overTasks.find((t) => t.slotKey === '03b_ears.png' && t.depthSlice === 'ear_tip');
+      const underEarTasks = underTasks.filter((t) => t.slotKey === '03b_ears.png');
+      check(
+        `buildDrawTasks splits ${raceCharId} ears into ear_root (3.3) and ear_tip (3.6) only in over mode`,
+        rootTask?.zDepth === 3.3 &&
+          tipTask?.zDepth === 3.6 &&
+          underEarTasks.length === 1 &&
+          underEarTasks[0].zDepth === 3.3 &&
+          !underEarTasks[0].depthSlice,
+        `root=${rootTask?.zDepth} tip=${tipTask?.zDepth} underLen=${underEarTasks.length}`,
+      );
+    }
+
+    // Pure pixel tests for earless face marking clipping and 3D complementary splits
+    const fmW = 4;
+    const fmH = 4;
+    const fmFaceMask = new Uint8ClampedArray(fmW * fmH * 4);
+    const fmEarMask = new Uint8ClampedArray(fmW * fmH * 4);
+    const fmLayer = new Uint8ClampedArray(fmW * fmH * 4);
+    setPx(fmFaceMask, 1 * fmW + 1, 180, 140, 120, 255);
+    setPx(fmFaceMask, 1 * fmW + 2, 180, 140, 120, 255);
+    setPx(fmEarMask, 1 * fmW + 2, 180, 140, 120, 255);
+    setPx(fmLayer, 1 * fmW + 1, 200, 30, 30, 255);
+    setPx(fmLayer, 1 * fmW + 2, 200, 30, 30, 255);
+    const fmClipped = clipFaceMarkingsToEarlessMask(fmLayer, fmFaceMask, fmEarMask, fmW, fmH);
+    check(
+      'clipFaceMarkingsToEarlessMask preserves face markings inside skull and removes warpaint overlapping ears',
+      fmClipped[(1 * fmW + 1) * 4 + 3] === 255 && fmClipped[(1 * fmW + 2) * 4 + 3] === 0,
+      `faceAlpha=${fmClipped[(1 * fmW + 1) * 4 + 3]} earAlpha=${fmClipped[(1 * fmW + 2) * 4 + 3]}`,
+    );
+
+    const spW = 30;
+    const spH = 6;
+    const tuckedMask = new Uint8ClampedArray(spW * spH * 4);
+    const earMask = new Uint8ClampedArray(spW * spH * 4);
+    setPx(tuckedMask, 3 * spW + 20, 180, 140, 120, 255);
+    for (let x = 2; x <= 20; x++) {
+      setPx(earMask, 3 * spW + x, 190, 150, 130, 255);
+    }
+    const earRootPx = splitEarRootAndTipPixels(earMask, tuckedMask, spW, spH, 'ear_root', 12);
+    const earTipPx = splitEarRootAndTipPixels(earMask, tuckedMask, spW, spH, 'ear_tip', 12);
+    let overlapCount = 0;
+    let gapCount = 0;
+    for (let x = 2; x <= 20; x++) {
+      const ra = earRootPx[(3 * spW + x) * 4 + 3] > 0;
+      const ta = earTipPx[(3 * spW + x) * 4 + 3] > 0;
+      if (ra && ta) overlapCount++;
+      if (!ra && !ta) gapCount++;
+    }
+    check(
+      'splitEarRootAndTipPixels partitions ear pixels into exact root (dist<=12) and tip (dist>12) with 0 overlap or gap',
+      overlapCount === 0 &&
+        gapCount === 0 &&
+        earRootPx[(3 * spW + 8) * 4 + 3] === 255 &&
+        earTipPx[(3 * spW + 7) * 4 + 3] === 255,
+      `overlap=${overlapCount} gap=${gapCount} x8Root=${earRootPx[(3 * spW + 8) * 4 + 3]} x7Tip=${earTipPx[(3 * spW + 7) * 4 + 3]}`,
+    );
+
+    const kW = 764;
+    const kH = 350;
+    const kEar = new Uint8ClampedArray(kW * kH * 4);
+    setPx(kEar, 200 * kW + 250, 210, 180, 140, 255); // near ear
+    setPx(kEar, 200 * kW + 540, 210, 180, 140, 255); // far ear
+    const kNear = splitKhajiitEarPixels(kEar, kW, kH, 'ear_near', 450);
+    const kFar = splitKhajiitEarPixels(kEar, kW, kH, 'ear_far', 450);
+    check(
+      'splitKhajiitEarPixels cleanly separates near ear (x<450) from far ear (x>=450)',
+      kNear[(200 * kW + 250) * 4 + 3] === 255 &&
+        kNear[(200 * kW + 540) * 4 + 3] === 0 &&
+        kFar[(200 * kW + 540) * 4 + 3] === 255 &&
+        kFar[(200 * kW + 250) * 4 + 3] === 0,
+      `near=${kNear[(200 * kW + 250) * 4 + 3]} far=${kFar[(200 * kW + 540) * 4 + 3]}`,
+    );
+
+    const kHg = new Uint8ClampedArray(kW * kH * 4);
+    setPx(kHg, 180 * kW + 520, 220, 220, 230, 255); // far wing upper (x>=493, y<292)
+    setPx(kHg, 320 * kW + 545, 220, 220, 230, 255); // winged_circlet extra feather pocket (x>=540, y<326)
+    setPx(kHg, 330 * kW + 220, 220, 220, 230, 255); // near wing / front band
+    const wFar = splitKhajiitFarHeadgearPixels(kHg, kW, kH, '/character-layers/shared_parts/headgear/winged_circlet.png', 'hg_far_wing');
+    const wFront = splitKhajiitFarHeadgearPixels(kHg, kW, kH, '/character-layers/shared_parts/headgear/winged_circlet.png', 'hg_front_body');
+    const vFar = splitKhajiitFarHeadgearPixels(kHg, kW, kH, '/character-layers/shared_parts/headgear/valkyrie_circlet.png', 'hg_far_wing');
+    check(
+      'splitKhajiitFarHeadgearPixels separates far wing (with winged_circlet feather pocket) from front brow band without overlap',
+      wFar[(180 * kW + 520) * 4 + 3] === 255 &&
+        wFar[(320 * kW + 545) * 4 + 3] === 255 &&
+        wFar[(330 * kW + 220) * 4 + 3] === 0 &&
+        wFront[(330 * kW + 220) * 4 + 3] === 255 &&
+        wFront[(180 * kW + 520) * 4 + 3] === 0 &&
+        vFar[(320 * kW + 545) * 4 + 3] === 0,
+      `wFarUpper=${wFar[(180 * kW + 520) * 4 + 3]} wFarPocket=${wFar[(320 * kW + 545) * 4 + 3]} vPocket=${vFar[(320 * kW + 545) * 4 + 3]}`,
+    );
+
+    const orcMaleTusksPath = join(
+      process.cwd(),
+      'public/character-layers/shared_parts/tusks/orc_male.png',
+    );
+    const orcMaleTusksBuf = existsSync(orcMaleTusksPath) ? readFileSync(orcMaleTusksPath) : null;
+    const orcMaleTusksW = orcMaleTusksBuf ? orcMaleTusksBuf.readUInt32BE(16) : 0;
+    const orcMaleTusksH = orcMaleTusksBuf ? orcMaleTusksBuf.readUInt32BE(20) : 0;
+    check(
+      'public/character-layers/shared_parts/tusks/orc_male.png exists at 764x1024 with full extracted tusk artwork',
+      Boolean(orcMaleTusksBuf && orcMaleTusksBuf.length > 2000 && orcMaleTusksW === 764 && orcMaleTusksH === 1024),
+      `size=${orcMaleTusksBuf?.length ?? 0} dims=${orcMaleTusksW}x${orcMaleTusksH}`,
+    );
+
+    // Race-adapted headgear + Argonian horn overlay URL resolution tests
+    check(
+      'resolveRaceHeadgearAssetUrl resolves beast horned_helm and Argonian dawnguard_helm cleanly',
+      resolveRaceHeadgearAssetUrl('/character-layers/shared_parts/headgear/horned_helm.png', 'argonian').endsWith(
+        '/horned_helm_beast.png',
+      ) &&
+        resolveRaceHeadgearAssetUrl('/character-layers/shared_parts/headgear/horned_helm.png', 'khajiit').endsWith(
+          '/horned_helm_beast.png',
+        ) &&
+        resolveRaceHeadgearAssetUrl('/character-layers/shared_parts/headgear/horned_helm.png', 'nord').endsWith(
+          '/horned_helm.png',
+        ) &&
+        resolveRaceHeadgearAssetUrl('/character-layers/shared_parts/headgear/dawnguard_helm.png', 'argonian').endsWith(
+          '/dawnguard_helm_argonian.png',
+        ) &&
+        resolveRaceHeadgearAssetUrl('/character-layers/shared_parts/headgear/dawnguard_helm.png', 'khajiit').endsWith(
+          '/dawnguard_helm.png',
+        ) &&
+        getRaceHeadgearFarOverlayUrl('/character-layers/shared_parts/headgear/horned_helm.png', 'khajiit')?.endsWith(
+          '/horned_helm_beast_far.png',
+        ) === true &&
+        getRaceHeadgearFarOverlayUrl('/character-layers/shared_parts/headgear/horned_helm.png', 'nord') === null &&
+        getArgonianHornOverlayUrl('/character-layers/shared_parts/beast/argonian_female_horns_f.png')?.endsWith(
+          '/argonian_female_horns_horns.png',
+        ) === true &&
+        getArgonianHornOverlayUrl('/character-layers/shared_parts/beast/argonian_male_spikes_f.png') === null,
+    );
+
+    // Argonian sclera-less reptile eye recolor test (skipEyelidSkinMask: true)
+    const argEyePx = new Uint8ClampedArray(4);
+    argEyePx[0] = 60;
+    argEyePx[1] = 175;
+    argEyePx[2] = 95;
+    argEyePx[3] = 255; // green iris matching green reptile skin hue
+    const rawGreenSkin = sampleSkinRampFromPixels(
+      (() => {
+        const b = new Uint8ClampedArray(4);
+        b[0] = 52;
+        b[1] = 160;
+        b[2] = 85;
+        b[3] = 255;
+        return b;
+      })(),
+      1,
+      1,
+    );
+    const argRecoloredEye = remapPixelsToColor(argEyePx, '#38bdf8', {
+      eyesMode: true,
+      skipEyelidSkinMask: true,
+      rawSkinRamp: rawGreenSkin,
+      width: 1,
+      height: 1,
+    });
+    const [reEyeH] = rgbToHsl(argRecoloredEye[0], argRecoloredEye[1], argRecoloredEye[2]);
+    check(
+      'remapPixelsToColor with skipEyelidSkinMask recolors green Argonian reptile iris to ice blue instead of treating it as eyelid skin',
+      reEyeH >= 180 && reEyeH <= 220,
+      `hue=${reEyeH.toFixed(1)} rgb=${argRecoloredEye[0]},${argRecoloredEye[1]},${argRecoloredEye[2]}`,
+    );
+
+    // Cross-race Human hair on Argonian wearing open crown must NOT emit *_horns.png overlay
+    if (updatedArgMale) {
+      const crossHairTasks = buildDrawTasks(
+        {
+          ...buildDefaultPortraitConfig(updatedArgMale),
+          unlockAllRaces: true,
+          slots: {
+            ...updatedArgMale.baseLayers,
+            '15_hair_front.png': '/character-layers/shared_parts/hair/male_warrior_front.png',
+            '16_headgear_horns.png': '/character-layers/shared_parts/headgear/valkyrie_circlet.png',
+          },
+        },
+        parsedCatalog,
+        fullAnchorMap,
+        updatedArgMale,
+        false,
+      );
+      const hasFalseArch = crossHairTasks.some((t) => t.url.endsWith('_horns.png'));
+      check(
+        'buildDrawTasks does NOT emit *_horns.png on Argonian wearing cross-race human hair',
+        !hasFalseArch,
+        `hasArch=${hasFalseArch}`,
+      );
+    }
+
+    // High Elf / Mer sclera-less golden iris recolors to ice blue uniformly when skipEyelidSkinMask is true
+    const merGoldEye = new Uint8ClampedArray(4);
+    setPx(merGoldEye, 0, 212, 168, 52, 255);
+    const rawGoldSkin = sampleSkinRampFromPixels(
+      (() => {
+        const b = new Uint8ClampedArray(4);
+        setPx(b, 0, 208, 174, 68, 255);
+        return b;
+      })(),
+      1,
+      1,
+    );
+    const merRecolored = remapPixelsToColor(merGoldEye, '#38bdf8', {
+      eyesMode: true,
+      skipEyelidSkinMask: true,
+      rawSkinRamp: rawGoldSkin,
+      width: 1,
+      height: 1,
+    });
+    const [merH] = rgbToHsl(merRecolored[0], merRecolored[1], merRecolored[2]);
+    check(
+      'remapPixelsToColor with skipEyelidSkinMask uniformly recolors Altmer/Mer golden iris to frost blue',
+      merH >= 180 && merH <= 220,
+      `hue=${merH.toFixed(1)} rgb=${merRecolored[0]},${merRecolored[1]},${merRecolored[2]}`,
+    );
+
+    // 1. Load-bearing asset contract: every catalog + race-adapted companion URL exists on disk & is exact 764x1024 PNG
+    const allCatalogUrls = new Set<string>(RACE_ADAPTED_EXTRA_ASSETS);
+    for (const ch of parsedCatalog.characters) {
+      if (ch.earOverlayUrl) allCatalogUrls.add(ch.earOverlayUrl);
+      if (ch.baseTuckedUrl) allCatalogUrls.add(ch.baseTuckedUrl);
+      Object.values(ch.baseLayers).forEach((u) => u && allCatalogUrls.add(u));
+      ch.variants.forEach((v) => Object.values(v.layers).forEach((u) => u && allCatalogUrls.add(u)));
+    }
+    const missingUrls: string[] = [];
+    const badDimsUrls: string[] = [];
+    for (const url of allCatalogUrls) {
+      const fp = join(process.cwd(), 'public', url.replace(/^\//, ''));
+      if (!existsSync(fp)) {
+        missingUrls.push(url);
+        continue;
+      }
+      const buf = readFileSync(fp);
+      const pw = buf.length >= 24 ? buf.readUInt32BE(16) : 0;
+      const ph = buf.length >= 24 ? buf.readUInt32BE(20) : 0;
+      if (pw !== 764 || ph !== 1024) {
+        badDimsUrls.push(`${url}(${pw}x${ph})`);
+      }
+    }
+    check(
+      `all ${allCatalogUrls.size} unique catalog layer assets exist on disk at 764x1024 PNG`,
+      missingUrls.length === 0 && badDimsUrls.length === 0 && allCatalogUrls.size >= 600,
+      `count=${allCatalogUrls.size} missing=${missingUrls.length} badDims=${badDimsUrls.length}`,
+    );
+
+    // 2. All 20 character rigs produce valid deterministic sorted draw stacks & stature/build modifiers
+    for (const ch of parsedCatalog.characters) {
+      const tasks = buildDrawTasks(buildDefaultPortraitConfig(ch), parsedCatalog, fullAnchorMap, ch, false);
+      const slotsPresent = new Set(tasks.map((t) => t.slotKey));
+      const isSorted = tasks.every((t, i) => i === 0 || t.zDepth >= tasks[i - 1].zDepth);
+      const rig = getRaceStatureRig(ch.raceId);
+      const mod = getBodyBuildModifier('athletic');
+      check(
+        `${ch.id} default buildDrawTasks produces valid sorted core layers and stature modifiers`,
+        isSorted &&
+          slotsPresent.has('03_body_head_base.png') &&
+          slotsPresent.has('05_nose.png') &&
+          slotsPresent.has('06_mouth.png') &&
+          slotsPresent.has('08_eyes.png') &&
+          slotsPresent.has('13_armor_torso.png') &&
+          rig.headScaleX > 0.8 &&
+          mod.torsoScaleX === 1,
+        `sorted=${isSorted} core=${slotsPresent.size}`,
+      );
+    }
+
+    // 3. Khajiit horned_helm swaps cleanly to real beast helmet PNGs (far horn at z=-0.5, helm at z=4)
+    const khajMaleChar = parsedCatalog.characters.find((c) => c.id === 'khajiit_male');
+    if (khajMaleChar) {
+      const kHelmTasks = buildDrawTasks(
+        {
+          ...buildDefaultPortraitConfig(khajMaleChar),
+          slots: {
+            ...khajMaleChar.baseLayers,
+            '16_headgear_horns.png': '/character-layers/shared_parts/headgear/horned_helm.png',
+          },
+        },
+        parsedCatalog,
+        fullAnchorMap,
+        khajMaleChar,
+        false,
+      );
+      const kFarTask = kHelmTasks.find(
+        (t) => t.slotKey === '16_headgear_horns.png' && t.url.endsWith('/horned_helm_beast_far.png'),
+      );
+      const kHelmTask = kHelmTasks.find(
+        (t) => t.slotKey === '16_headgear_horns.png' && t.url.endsWith('/horned_helm_beast.png'),
+      );
+      check(
+        'buildDrawTasks routes Khajiit horned_helm to real horned_helm_beast_far (-0.5) + horned_helm_beast (4) assets',
+        kFarTask?.zDepth === -0.5 && kHelmTask?.zDepth === 4 && !kHelmTask?.depthSlice,
+        `far=${kFarTask?.zDepth} helm=${kHelmTask?.zDepth} slice=${kHelmTask?.depthSlice}`,
+      );
+    }
   }
 }
 

@@ -109,19 +109,43 @@ const RACE_DEFAULT_SKIN: Record<string, string> = {
 };
 
 const SKIN_PRESET_WORDS: Record<string, string> = {
+  "Nordic Zinc (Fair)": "fair ivory skin",
+  "Imperial Tin (Olive)": "warm olive-tan skin",
+  "Bosmer Bronze": "warm bronzed tan skin",
+  "Redguard Nickel (Deep)": "rich deep umber skin",
+  "Altmer Gold": "golden Altmer skin",
+  "Dunmer Ash (Nigredo)": "ash-gray Dunmer skin",
+  "Orsimer Verdigris": "olive-green Orsimer skin",
+  "Vampire Pale": "vampiric pale skin",
+  "Shadowscale Cinnabar": "dark crimson-cinnabar reptilian scales",
+  "Khajiit Charcoal": "charcoal-dark feline fur",
+  "Khajiit Ash Silver": "ash-silver feline fur",
+  "Maormer Sea-Glass": "pale sea-glass skin",
+  "Reachman Wind-Flush": "wind-flushed ruddy skin",
+  // Legacy preset names retained for backwards compatibility
   "Fair Nordic": "fair ivory skin",
   "Sun-Bronzed": "sun-bronzed tan skin",
   "Deep Umber": "deep umber skin",
-  "Vampire Pale": "vampiric pale skin",
   "Ash Dunmer": "ash-gray Dunmer skin",
-  "Altmer Gold": "golden Altmer skin",
   "Orsimer Jade": "olive-jade Orsimer skin",
 };
 
 const CLOTH_PIGMENT_STRIP_RE =
   /\b(espresso|auburn|chestnut|brunette|blonde|blond|ginger|rose-copper|copper-auburn|copper|raven|jet-black|midnight-black|midnight|ash-brown|ash-black|ash-blond|ash-blonde|ash-grey|ash-gray|salt-and-pepper|iron-grey|iron-gray|platinum|pearlescent|pearl-white|ivory|obsidian|ebony|sandy-brown|dark-brown|dark brown|light-brown|light brown|dark-auburn|black-brown|brown|black|dark(?!\s+(?:brotherhood|steel|iron))|crimson-copper|crimson-amber|crimson-red|crimson|bloodmoon|blood-crimson|blood-red|scarlet|ruby|garnet|burgundy|maroon|amber-gold|amber-orange|amber-brown|amber|solar-gold|molten gold|molten amber|fiery-amber|fiery|volcanic ember|golden-hazel|golden-white|golden-amber|golden-brown|golden-blonde|emerald-gold|emerald-cyan|emerald|malachite|eldritch green|fel emerald|forest-green|moss-green|sage-green|jade-green|jade|pale-green|olive-brown|olive|green|turquoise|teal-violet|teal|cerulean|cobalt|azure|sapphire|pale-cyan|arcane cyan|neon-cyan|bioluminescent cyan|cyan|ice-blue|steel-blue|grey-blue|gray-blue|pale-blue|pale-ice|dark blue|blue|indigo-purple|indigo|bioluminescent violet|nocturnal violet|royal violet|violet|amethyst|magenta|purple|pale-ochre|ochre|pale-gold|pale-jade|cream-sand|cream|hazel-brown|hazel|grey|gray|white|tan)\b/gi;
 
-function describeSkinTint(tint?: PortraitTint): string | null {
+function describeSkinTint(tint?: PortraitTint, skinHex?: string): string | null {
+  if (skinHex) {
+    const swatchPreset = TINT_PRESETS.skin.find(
+      (p) => p.swatch.toLowerCase() === skinHex.toLowerCase()
+    );
+    if (swatchPreset) {
+      if (swatchPreset.name !== "Natural") {
+        return SKIN_PRESET_WORDS[swatchPreset.name] || swatchPreset.name.toLowerCase();
+      }
+    } else {
+      return "custom skin tone matching reference";
+    }
+  }
   if (!tint) return null;
   if (tint.hueRotate === 0 && tint.saturate === 100 && tint.brightness === 100) return null;
   const preset = TINT_PRESETS.skin.find(
@@ -182,7 +206,8 @@ function formatStructuralFeature(
   rawLabel: string,
   sourceChar: CatalogCharacter | undefined,
   defaultGroup: "skin" | "hair" | "eyes" | "warpaint" | "gear" | "cloak" | "none",
-  tints: PortraitConfig["tints"] | undefined
+  tints: PortraitConfig["tints"] | undefined,
+  paletteOptions?: PortraitConfig["paletteOptions"]
 ): string {
   const cleaned = cleanSlotDisplayLabel(slotKey, rawLabel, sourceChar);
   const lower = cleaned.toLowerCase();
@@ -199,9 +224,12 @@ function formatStructuralFeature(
 
   const effectiveGroup = getEffectiveTintGroup(slotKey, rawLabel, defaultGroup);
   const activeTint = effectiveGroup !== "none" ? tints?.[effectiveGroup] : undefined;
+  const hasGroupColorOverride =
+    effectiveGroup !== "none" && Boolean(paletteOptions?.groupColors?.[effectiveGroup]);
   const hasTintOverride =
-    activeTint &&
-    (activeTint.hueRotate !== 0 || activeTint.saturate !== 100 || activeTint.brightness !== 100);
+    hasGroupColorOverride ||
+    (activeTint &&
+      (activeTint.hueRotate !== 0 || activeTint.saturate !== 100 || activeTint.brightness !== 100));
 
   if (hasTintOverride && (effectiveGroup === "cloak" || effectiveGroup === "gear" || effectiveGroup === "warpaint")) {
     const noHue = cleaned
@@ -259,7 +287,14 @@ export function compileRenderPrompt(params: {
     if (!entry || shouldSkipSlotLabel(entry.label)) continue;
     const defaultGroup = catalog.slots?.[key]?.tintGroup || "none";
     visualFeatures.push(
-      formatStructuralFeature(key, entry.label, entry.sourceChar, defaultGroup, portrait.tints)
+      formatStructuralFeature(
+        key,
+        entry.label,
+        entry.sourceChar,
+        defaultGroup,
+        portrait.tints,
+        portrait.paletteOptions
+      )
     );
   }
 
@@ -328,7 +363,7 @@ export function compileRenderPrompt(params: {
     .join(", ");
 
   const targetSkinTone =
-    describeSkinTint(portrait.tints?.skin) ||
+    describeSkinTint(portrait.tints?.skin, portrait.paletteOptions?.groupColors?.skin) ||
     RACE_DEFAULT_SKIN[baseChar?.raceId || ""] ||
     "consistent natural skin";
 

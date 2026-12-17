@@ -35,6 +35,15 @@ interface CreatorState {
   characterName: string;
 }
 
+const INITIAL_CREATOR_STATE: CreatorState = {
+  selectedRace: null,
+  portrait: undefined,
+  selectedStone: null,
+  selectedSkills: [],
+  selectedKit: null,
+  characterName: "",
+};
+
 const STEP_TITLES = [
   "Choose Your Race",
   "Choose Your Standing Stone",
@@ -47,18 +56,18 @@ const STEP_TITLES = [
 export function CharacterCreatorModal({ isOpen, onClose, onCharacterCreated }: CharacterCreatorModalProps) {
   const stepScrollRef = useRef<HTMLDivElement | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
+  const [creatorState, setCreatorState] = useState<CreatorState>(INITIAL_CREATOR_STATE);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setCurrentStep(0);
+      setCreatorState(INITIAL_CREATOR_STATE);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     stepScrollRef.current?.scrollTo({ top: 0 });
   }, [currentStep]);
-  const [creatorState, setCreatorState] = useState<CreatorState>({
-    selectedRace: null,
-    portrait: undefined,
-    selectedStone: null,
-    selectedSkills: [],
-    selectedKit: null,
-    characterName: "",
-  });
 
   const canProceed = () => {
     switch (currentStep) {
