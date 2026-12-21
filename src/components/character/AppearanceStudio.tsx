@@ -75,6 +75,102 @@ import {
   Wand2,
 } from "lucide-react";
 
+interface CommittedSliderProps {
+  label: string;
+  ariaLabel?: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  unit?: string;
+  onCommit: (next: number) => void;
+}
+
+function CommittedSlider({
+  label,
+  ariaLabel,
+  min,
+  max,
+  step,
+  value,
+  unit = "",
+  onCommit,
+}: CommittedSliderProps) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => {
+    setDraft(value);
+  }, [value]);
+  return (
+    <div>
+      <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
+        <span>{label}</span>
+        <span>
+          {draft}
+          {unit}
+        </span>
+      </div>
+      <Slider
+        aria-label={ariaLabel}
+        min={min}
+        max={max}
+        step={step}
+        value={[draft]}
+        onValueChange={([v]) => setDraft(v)}
+        onValueCommit={([v]) => onCommit(v)}
+      />
+    </div>
+  );
+}
+
+interface DebouncedColorInputProps {
+  ariaLabel: string;
+  value: string;
+  className?: string;
+  delayMs?: number;
+  onCommit: (hex: string) => void;
+}
+
+function DebouncedColorInput({
+  ariaLabel,
+  value,
+  className,
+  delayMs = 120,
+  onCommit,
+}: DebouncedColorInputProps) {
+  const [draft, setDraft] = useState(value);
+  const timerRef = useRef<number | null>(null);
+  const onCommitRef = useRef(onCommit);
+  onCommitRef.current = onCommit;
+
+  useEffect(() => {
+    setDraft(value);
+  }, [value]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  return (
+    <input
+      type="color"
+      aria-label={ariaLabel}
+      value={draft}
+      onChange={(e) => {
+        const nextHex = e.target.value;
+        setDraft(nextHex);
+        if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+        timerRef.current = window.setTimeout(() => {
+          timerRef.current = null;
+          onCommitRef.current(nextHex);
+        }, delayMs);
+      }}
+      className={className}
+    />
+  );
+}
+
 interface AppearanceStudioProps {
   value: PortraitConfig | undefined;
   raceId: string;
@@ -901,20 +997,16 @@ export function AppearanceStudio({
                             }
                           />
                         </div>
-                        <div className="space-y-1">
-                          <div className="flex justify-between text-[11px] text-muted-foreground">
-                            <span>Root Seam Blend (grows into skin)</span>
-                            <span>{activePaletteOpts.seamBlend ?? 0}%</span>
-                          </div>
-                          <Slider
-                            aria-label="Root Seam Blend"
-                            min={0}
-                            max={100}
-                            step={5}
-                            value={[activePaletteOpts.seamBlend ?? 0]}
-                            onValueChange={([v]) => updatePaletteOptions({ seamBlend: v })}
-                          />
-                        </div>
+                        <CommittedSlider
+                          label="Root Seam Blend (grows into skin)"
+                          ariaLabel="Root Seam Blend"
+                          min={0}
+                          max={100}
+                          step={5}
+                          unit="%"
+                          value={activePaletteOpts.seamBlend ?? 0}
+                          onCommit={(v) => updatePaletteOptions({ seamBlend: v })}
+                        />
                       </Card>
                     )}
                     {slotsForCategory(category).map(([slotKey, meta]) => {
@@ -1020,11 +1112,13 @@ export function AppearanceStudio({
                                 <span className="font-cinzel font-semibold text-sm text-primary">
                                   {unifiedCardTitle}
                                 </span>
-                                <Badge variant="outline" className="text-[10px]">
-                                  {isLockedStarterSlot
-                                    ? "Kit Locked"
-                                    : `${options.length} ${options.length === 1 ? "option" : "options"}`}
-                                </Badge>
+                                {(isLockedStarterSlot || options.length > 0) && (
+                                  <Badge variant="outline" className="text-[10px]">
+                                    {isLockedStarterSlot
+                                      ? "Kit Locked"
+                                      : `${options.length} ${options.length === 1 ? "option" : "options"}`}
+                                  </Badge>
+                                )}
                               </div>
                               {slotKey === "15_hair_front.png" && (
                                 <p className="text-[11px] text-muted-foreground">
@@ -1357,11 +1451,10 @@ export function AppearanceStudio({
                           Horn / Bone / Trim Accent
                         </span>
                         <div className="flex items-center gap-1.5">
-                          <input
-                            type="color"
-                            aria-label="Horn Accent Color Picker"
+                          <DebouncedColorInput
+                            ariaLabel="Horn Accent Color Picker"
                             value={activePaletteOpts.hairAccentHex || "#b88d58"}
-                            onChange={(e) => updatePaletteOptions({ hairAccentHex: e.target.value })}
+                            onCommit={(hex) => updatePaletteOptions({ hairAccentHex: hex })}
                             className="h-6 w-8 rounded border border-border bg-transparent cursor-pointer p-0"
                           />
                           {activePaletteOpts.hairAccentHex && (
@@ -1406,34 +1499,26 @@ export function AppearanceStudio({
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
-                        <span>Root Seam Blending</span>
-                        <span>{activePaletteOpts.seamBlend ?? 0}%</span>
-                      </div>
-                      <Slider
-                        aria-label="Root Seam Blending"
-                        min={0}
-                        max={100}
-                        step={5}
-                        value={[activePaletteOpts.seamBlend ?? 0]}
-                        onValueChange={([v]) => updatePaletteOptions({ seamBlend: v })}
-                      />
-                    </div>
-                    <div>
-                      <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
-                        <span>Palette Smoothing</span>
-                        <span>{activePaletteOpts.paletteSmoothing ?? 0}%</span>
-                      </div>
-                      <Slider
-                        aria-label="Palette Smoothing"
-                        min={0}
-                        max={100}
-                        step={5}
-                        value={[activePaletteOpts.paletteSmoothing ?? 0]}
-                        onValueChange={([v]) => updatePaletteOptions({ paletteSmoothing: v })}
-                      />
-                    </div>
+                    <CommittedSlider
+                      label="Root Seam Blending"
+                      ariaLabel="Root Seam Blending"
+                      min={0}
+                      max={100}
+                      step={5}
+                      unit="%"
+                      value={activePaletteOpts.seamBlend ?? 0}
+                      onCommit={(v) => updatePaletteOptions({ seamBlend: v })}
+                    />
+                    <CommittedSlider
+                      label="Palette Smoothing"
+                      ariaLabel="Palette Smoothing"
+                      min={0}
+                      max={100}
+                      step={5}
+                      unit="%"
+                      value={activePaletteOpts.paletteSmoothing ?? 0}
+                      onCommit={(v) => updatePaletteOptions({ paletteSmoothing: v })}
+                    />
                   </div>
 
                   <div className="space-y-1.5">
@@ -1441,11 +1526,10 @@ export function AppearanceStudio({
                       <span className="text-[11px] font-medium text-muted-foreground">
                         Ambient Light Harmonizer
                       </span>
-                      <input
-                        type="color"
-                        aria-label="Ambient Harmonize Color Picker"
+                      <DebouncedColorInput
+                        ariaLabel="Ambient Harmonize Color Picker"
                         value={activePaletteOpts.harmonizeHex || "#3b5d82"}
-                        onChange={(e) => updatePaletteOptions({ harmonizeHex: e.target.value })}
+                        onCommit={(hex) => updatePaletteOptions({ harmonizeHex: hex })}
                         className="h-5 w-7 rounded border border-border bg-transparent cursor-pointer p-0"
                       />
                     </div>
@@ -1563,11 +1647,10 @@ export function AppearanceStudio({
                         <div className="flex items-center gap-1.5">
                           <label className="flex items-center gap-1 text-[11px] text-muted-foreground cursor-pointer">
                             <span>Color:</span>
-                            <input
-                              type="color"
-                              aria-label={`${label} Color Picker`}
+                            <DebouncedColorInput
+                              ariaLabel={`${label} Color Picker`}
                               value={customHex || presets[0]?.swatch || "#888888"}
-                              onChange={(e) => handleGroupColorChange(key, e.target.value)}
+                              onCommit={(hex) => handleGroupColorChange(key, hex)}
                               className="h-6 w-8 rounded border border-border bg-transparent cursor-pointer p-0"
                             />
                           </label>
@@ -1624,45 +1707,33 @@ export function AppearanceStudio({
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                        <div>
-                          <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
-                            <span>Hue</span>
-                            <span>{tint.hueRotate}°</span>
-                          </div>
-                          <Slider
-                            min={-180}
-                            max={180}
-                            step={2}
-                            value={[tint.hueRotate]}
-                            onValueChange={([v]) => handleTintChange(key, { hueRotate: v })}
-                          />
-                        </div>
-                        <div>
-                          <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
-                            <span>Saturation</span>
-                            <span>{tint.saturate}%</span>
-                          </div>
-                          <Slider
-                            min={0}
-                            max={200}
-                            step={5}
-                            value={[tint.saturate]}
-                            onValueChange={([v]) => handleTintChange(key, { saturate: v })}
-                          />
-                        </div>
-                        <div>
-                          <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
-                            <span>Brightness</span>
-                            <span>{tint.brightness}%</span>
-                          </div>
-                          <Slider
-                            min={45}
-                            max={155}
-                            step={5}
-                            value={[tint.brightness]}
-                            onValueChange={([v]) => handleTintChange(key, { brightness: v })}
-                          />
-                        </div>
+                        <CommittedSlider
+                          label="Hue"
+                          min={-180}
+                          max={180}
+                          step={2}
+                          unit="°"
+                          value={tint.hueRotate}
+                          onCommit={(v) => handleTintChange(key, { hueRotate: v })}
+                        />
+                        <CommittedSlider
+                          label="Saturation"
+                          min={0}
+                          max={200}
+                          step={5}
+                          unit="%"
+                          value={tint.saturate}
+                          onCommit={(v) => handleTintChange(key, { saturate: v })}
+                        />
+                        <CommittedSlider
+                          label="Brightness"
+                          min={45}
+                          max={155}
+                          step={5}
+                          unit="%"
+                          value={tint.brightness}
+                          onCommit={(v) => handleTintChange(key, { brightness: v })}
+                        />
                       </div>
                     </Card>
                   );

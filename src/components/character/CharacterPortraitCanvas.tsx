@@ -13,8 +13,10 @@ import {
   drawPortraitFrame,
   getLoadedImageSync,
   loadImage,
-  prepareDrawTaskSources,
+  prepareDrawTaskSourcesAsync,
 } from "@/lib/portraitRenderer";
+
+let nextPortraitChannelId = 1;
 
 interface CharacterPortraitCanvasProps {
   portrait?: PortraitConfig;
@@ -36,6 +38,10 @@ export function CharacterPortraitCanvas({
   onCanvasElement,
 }: CharacterPortraitCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const channelIdRef = useRef<string>("");
+  if (!channelIdRef.current) {
+    channelIdRef.current = `portrait-canvas-${nextPortraitChannelId++}`;
+  }
   const [catalog, setCatalog] = useState<PortraitCatalog | null>(null);
   const [renderedOk, setRenderedOk] = useState(false);
 
@@ -75,55 +81,58 @@ export function CharacterPortraitCanvas({
       tuckedImg: HTMLImageElement | null
     ) => {
       if (cancelled || !canvasRef.current) return;
-      const canvas = canvasRef.current;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
 
-      const { width, height } = catalog.canvas;
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-
-      const { preparedTasks, preparedImages } = prepareDrawTaskSources(
+      prepareDrawTaskSourcesAsync(
         drawTasks,
         rawImages,
         portrait,
         targetChar,
-        tuckedImg
-      );
+        tuckedImg,
+        { channelId: channelIdRef.current }
+      ).then(({ preparedTasks, preparedImages, superseded }) => {
+        if (cancelled || superseded || !canvasRef.current) return;
+        const canvas = canvasRef.current;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
 
-      drawPortraitFrame(ctx, width, height, preparedTasks, preparedImages, raceRig, buildMod, targetChar, 0, animated);
-      setRenderedOk(true);
-
-      if (!animated) return;
-
-      let startTime = performance.now();
-      let lastDrawnFrame = 0;
-
-      const tick = (now: number) => {
-        if (cancelled || !canvasRef.current) return;
-        const nextFrame = Math.floor((now - startTime) / FPS_15_STEP_MS);
-        if (nextFrame > lastDrawnFrame) {
-          lastDrawnFrame = nextFrame;
-          drawPortraitFrame(
-            ctx,
-            width,
-            height,
-            preparedTasks,
-            preparedImages,
-            raceRig,
-            buildMod,
-            targetChar,
-            nextFrame,
-            true
-          );
+        const { width, height } = catalog.canvas;
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
         }
-        rafId = window.requestAnimationFrame(tick);
-      };
 
-      startTime = performance.now();
-      rafId = window.requestAnimationFrame(tick);
+        drawPortraitFrame(ctx, width, height, preparedTasks, preparedImages, raceRig, buildMod, targetChar, 0, animated);
+        setRenderedOk(true);
+
+        if (!animated) return;
+
+        let startTime = performance.now();
+        let lastDrawnFrame = 0;
+
+        const tick = (now: number) => {
+          if (cancelled || !canvasRef.current) return;
+          const nextFrame = Math.floor((now - startTime) / FPS_15_STEP_MS);
+          if (nextFrame > lastDrawnFrame) {
+            lastDrawnFrame = nextFrame;
+            drawPortraitFrame(
+              ctx,
+              width,
+              height,
+              preparedTasks,
+              preparedImages,
+              raceRig,
+              buildMod,
+              targetChar,
+              nextFrame,
+              true
+            );
+          }
+          rafId = window.requestAnimationFrame(tick);
+        };
+
+        startTime = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      });
     };
 
     const tuckedUrl = targetChar?.baseTuckedUrl ?? null;

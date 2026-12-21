@@ -23,7 +23,11 @@ import {
   isPointedEarRace,
   resolveRaceHeadgearAssetUrl,
 } from "@/lib/portraitCatalog";
-import { LayerDepthSlice, prepareProcessedLayerSources } from "@/lib/portraitPalette";
+import {
+  LayerDepthSlice,
+  prepareProcessedLayerSources,
+  prepareProcessedLayerSourcesAsync,
+} from "@/lib/portraitPalette";
 
 export const FPS_15_STEP_MS = 1000 / 15;
 const NECK_SPLIT_Y = 665;
@@ -523,6 +527,33 @@ export function prepareDrawTaskSources(
   return {
     preparedTasks: preparedTasks as DrawTask[],
     preparedImages,
+  };
+}
+
+export async function prepareDrawTaskSourcesAsync(
+  tasks: DrawTask[],
+  rawImages: Array<HTMLImageElement | null>,
+  portrait: PortraitConfig,
+  targetChar: CatalogCharacter | undefined,
+  baseTuckedImg?: HTMLImageElement | null,
+  options?: { channelId?: string }
+): Promise<{
+  preparedTasks: DrawTask[];
+  preparedImages: Array<HTMLImageElement | HTMLCanvasElement | null>;
+  superseded?: boolean;
+}> {
+  const { preparedTasks, preparedImages, superseded } = await prepareProcessedLayerSourcesAsync(
+    tasks,
+    rawImages,
+    portrait,
+    targetChar,
+    baseTuckedImg,
+    options
+  );
+  return {
+    preparedTasks: preparedTasks as DrawTask[],
+    preparedImages,
+    superseded,
   };
 }
 

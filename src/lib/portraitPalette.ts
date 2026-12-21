@@ -173,22 +173,65 @@ export function applyTintToRgb(
 export function applyTintToPixels(data: Uint8ClampedArray, tint?: PortraitTint): Uint8ClampedArray {
   const out = new Uint8ClampedArray(data);
   if (!tint || isDefaultTint(tint)) return out;
-  const lut = new Map<number, number>();
+
+  const hasHue = tint.hueRotate !== 0;
+  let m00 = 1, m01 = 0, m02 = 0;
+  let m10 = 0, m11 = 1, m12 = 0;
+  let m20 = 0, m21 = 0, m22 = 1;
+  if (hasHue) {
+    const rad = (tint.hueRotate * Math.PI) / 180;
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+    const lumR = 0.213;
+    const lumG = 0.715;
+    const lumB = 0.072;
+    m00 = lumR + cos * (1 - lumR) + sin * -lumR;
+    m01 = lumG + cos * -lumG + sin * -lumG;
+    m02 = lumB + cos * -lumB + sin * (1 - lumB);
+    m10 = lumR + cos * -lumR + sin * 0.143;
+    m11 = lumG + cos * (1 - lumG) + sin * 0.14;
+    m12 = lumB + cos * -lumB + sin * -0.283;
+    m20 = lumR + cos * -lumR + sin * -(1 - lumR);
+    m21 = lumG + cos * -lumG + sin * lumG;
+    m22 = lumB + cos * (1 - lumB) + sin * lumB;
+  }
+
+  const hasSat = tint.saturate !== 100;
+  const s = hasSat ? Math.max(0, tint.saturate / 100) : 1;
+  const hasBright = tint.brightness !== 100;
+  const br = hasBright ? Math.max(0, tint.brightness / 100) : 1;
+
   for (let i = 0; i < out.length; i += 4) {
     if (out[i + 3] < 10) continue;
-    const r = out[i];
-    const g = out[i + 1];
-    const b = out[i + 2];
-    const key = (r << 16) | (g << 8) | b;
-    let packed = lut.get(key);
-    if (packed === undefined) {
-      const [nr, ng, nb] = applyTintToRgb(r, g, b, tint);
-      packed = (nr << 16) | (ng << 8) | nb;
-      lut.set(key, packed);
+    let nr = out[i];
+    let ng = out[i + 1];
+    let nb = out[i + 2];
+
+    if (hasHue) {
+      const tr = nr * m00 + ng * m01 + nb * m02;
+      const tg = nr * m10 + ng * m11 + nb * m12;
+      const tb = nr * m20 + ng * m21 + nb * m22;
+      nr = tr;
+      ng = tg;
+      nb = tb;
     }
-    out[i] = (packed >> 16) & 255;
-    out[i + 1] = (packed >> 8) & 255;
-    out[i + 2] = packed & 255;
+
+    if (hasSat) {
+      const gray = 0.2126 * nr + 0.7152 * ng + 0.0722 * nb;
+      nr = gray + (nr - gray) * s;
+      ng = gray + (ng - gray) * s;
+      nb = gray + (nb - gray) * s;
+    }
+
+    if (hasBright) {
+      nr *= br;
+      ng *= br;
+      nb *= br;
+    }
+
+    out[i] = clamp(Math.round(nr), 0, 255);
+    out[i + 1] = clamp(Math.round(ng), 0, 255);
+    out[i + 2] = clamp(Math.round(nb), 0, 255);
   }
   return out;
 }
@@ -525,7 +568,6 @@ export function remapPixelsToColor(
   const isSkinMatch = Boolean(ramp);
   const midLRef = 0.44;
   const hairStats = options.hairMatchMode ? computeHairLuminanceStats(out) : null;
-  const lut = options.eyesMode ? null : new Map<number, number>();
   const inkCut = hairStats ? hairStats.inkCut : 0.13;
 
   for (let i = 0, p = 0; i < out.length; i += 4, p++) {
@@ -534,28 +576,17 @@ export function remapPixelsToColor(
     const g = out[i + 1];
     const b = out[i + 2];
 
-    if (lut) {
-      const key = (r << 16) | (g << 8) | b;
-      const cached = lut.get(key);
-      if (cached !== undefined) {
-        if (cached >= 0) {
-          out[i] = (cached >> 16) & 255;
-          out[i + 1] = (cached >> 8) & 255;
-          out[i + 2] = cached & 255;
-        }
-        continue;
-      }
+    const [h, s, l] = rgbToHsl(r, g, b);
 
-      const [h, s, l] = rgbToHsl(r, g, b);
-      if (l < inkCut || !targetHsl) {
-        lut.set(key, -1);
-        continue;
-      }
+    // Keep crisp dark pixel-art ink outlines intact (using adaptive floor for naturally jet-black beards/brows)
+    if (l < inkCut) continue;
+
+    if (!options.eyesMode) {
+      if (!targetHsl) continue;
       const [tH, tS, tL] = targetHsl;
 
       // Keep neutral silver/steel jewelry piercings untouched when preserving accents on crests
       if (options.preserveAccents && Math.max(r, g, b) - Math.min(r, g, b) <= 14 && l > 0.34) {
-        lut.set(key, -1);
         continue;
       }
 
@@ -568,13 +599,9 @@ export function remapPixelsToColor(
           const nextS = clamp(as * (0.72 + 0.32 * Math.min(1, s / 0.5)), 0.08, 0.94);
           const nextL = clamp(l * 0.68 + al * 0.32, 0.14, 0.92);
           const [nr, ng, nb] = hslToRgb(ah, nextS, nextL);
-          const packed = (nr << 16) | (ng << 8) | nb;
-          lut.set(key, packed);
           out[i] = nr;
           out[i + 1] = ng;
           out[i + 2] = nb;
-        } else {
-          lut.set(key, -1);
         }
         continue;
       }
@@ -601,18 +628,11 @@ export function remapPixelsToColor(
         const nextL = l > 0.88 ? l : shiftedL;
         [nr, ng, nb] = hslToRgb(tH, nextS, nextL);
       }
-      const packed = (nr << 16) | (ng << 8) | nb;
-      lut.set(key, packed);
       out[i] = nr;
       out[i + 1] = ng;
       out[i + 2] = nb;
       continue;
     }
-
-    const [h, s, l] = rgbToHsl(r, g, b);
-
-    // Keep crisp dark pixel-art ink outlines intact (using adaptive floor for naturally jet-black beards/brows)
-    if (l < inkCut) continue;
 
     // Eyes mode: protect sclera, dark pupil/lashes, and periorbital eyelid skin; remap only true iris pixels
     if (options.skipEyelidSkinMask) {
@@ -797,7 +817,6 @@ export function applyPaletteSmoothingToPixels(
 
   const out = new Uint8ClampedArray(data);
   const [hH, hS] = rgbToHsl(harmonizeRgb[0], harmonizeRgb[1], harmonizeRgb[2]);
-  const lut = new Map<number, number>();
   const tintW = 0.08 * sNorm;
   const ambR = harmonizeRgb[0] * 0.25 * tintW;
   const ambG = harmonizeRgb[1] * 0.25 * tintW;
@@ -808,36 +827,27 @@ export function applyPaletteSmoothingToPixels(
     const r = out[i];
     const g = out[i + 1];
     const b = out[i + 2];
-    const key = (r << 16) | (g << 8) | b;
-    let packed = lut.get(key);
-    if (packed === undefined) {
-      const [h, s, l] = rgbToHsl(r, g, b);
-      let nr: number;
-      let ng: number;
-      let nb: number;
-      if (l < 0.12) {
-        nr = clamp(Math.round(r * (1 - tintW) + ambR), 0, 255);
-        ng = clamp(Math.round(g * (1 - tintW) + ambG), 0, 255);
-        nb = clamp(Math.round(b * (1 - tintW) + ambB), 0, 255);
-      } else {
-        let nextS = s;
-        if (nextS > 0.82) {
-          nextS = nextS - (nextS - 0.78) * Math.min(1, sNorm * 1.1);
-        }
-        const hueBlend = (l < 0.38 ? 0.24 : 0.11) * sNorm;
-        let dH = hH - h;
-        if (dH > 180) dH -= 360;
-        if (dH < -180) dH += 360;
-        const nextH = hS > 0.05 ? h + dH * hueBlend : h;
-        const nextSWithAmb = nextS * (1 - hueBlend * 0.35) + hS * (hueBlend * 0.35);
-        [nr, ng, nb] = hslToRgb(nextH, clamp(nextSWithAmb, 0, 0.94), l);
+    const [h, s, l] = rgbToHsl(r, g, b);
+    if (l < 0.12) {
+      out[i] = clamp(Math.round(r * (1 - tintW) + ambR), 0, 255);
+      out[i + 1] = clamp(Math.round(g * (1 - tintW) + ambG), 0, 255);
+      out[i + 2] = clamp(Math.round(b * (1 - tintW) + ambB), 0, 255);
+    } else {
+      let nextS = s;
+      if (nextS > 0.82) {
+        nextS = nextS - (nextS - 0.78) * Math.min(1, sNorm * 1.1);
       }
-      packed = (nr << 16) | (ng << 8) | nb;
-      lut.set(key, packed);
+      const hueBlend = (l < 0.38 ? 0.24 : 0.11) * sNorm;
+      let dH = hH - h;
+      if (dH > 180) dH -= 360;
+      if (dH < -180) dH += 360;
+      const nextH = hS > 0.05 ? h + dH * hueBlend : h;
+      const nextSWithAmb = nextS * (1 - hueBlend * 0.35) + hS * (hueBlend * 0.35);
+      const [nr, ng, nb] = hslToRgb(nextH, clamp(nextSWithAmb, 0, 0.94), l);
+      out[i] = nr;
+      out[i + 1] = ng;
+      out[i + 2] = nb;
     }
-    out[i] = (packed >> 16) & 255;
-    out[i + 1] = (packed >> 8) & 255;
-    out[i + 2] = packed & 255;
   }
   return out;
 }
@@ -846,7 +856,7 @@ export function applyPaletteSmoothingToPixels(
 // Browser Canvas Pixel Extraction & LRU Cache (no-op in pure Node tests)
 // ---------------------------------------------------------------------------
 
-const MAX_LAYER_CACHE = 72;
+const MAX_LAYER_CACHE = 144;
 const processedLayerCache = new Map<string, HTMLCanvasElement>();
 const rawPixelCache = new WeakMap<HTMLImageElement, { data: Uint8ClampedArray; width: number; height: number }>();
 let scratchReadCanvas: HTMLCanvasElement | null = null;
@@ -1208,27 +1218,294 @@ const FULL_IRIS_RACES = new Set<string>([
   "orc",
 ]);
 
-export function prepareProcessedLayerSources(
+export interface WorkerRawPixels {
+  data: Uint8ClampedArray;
+  width: number;
+  height: number;
+}
+
+export interface WorkerLayerJob {
+  taskIdx: number;
+  cacheKey: string;
+  url: string;
+  slotKey: string;
+  dx: number;
+  dy: number;
+  tintGroup: TintGroup;
+  appliedTint?: PortraitTint;
+  depthSlice?: LayerDepthSlice;
+  isBeastCrest: boolean;
+  preserveArgonianHornAccents: boolean;
+  directGroupHex: string;
+  applySkinMatchHere: boolean;
+  applyHairSyncHere: boolean;
+  applyEyeSkinSync: boolean;
+  applyBaseMaskClip: boolean;
+  applySeamHere: boolean;
+  applySmoothHere: boolean;
+  isFullIrisRace: boolean;
+}
+
+export interface WorkerLayerBatchPayload {
+  baseUrl: string;
+  baseOffset: { dx: number; dy: number };
+  baseSkinTargetHex: string;
+  baseSkinTint?: PortraitTint;
+  baseSmoothStrength: number;
+  harmonizeRgb: [number, number, number];
+  isBeastRace: boolean;
+  skinRamp: SkinColorRamp;
+  rawSkinRamp: SkinColorRamp;
+  syncedHairRamp: SkinColorRamp | null;
+  seamStrength: number;
+  smoothStrength: number;
+  accentHex: string;
+  tuckedUrl: string;
+  earOverlayUrl: string;
+  jobs: WorkerLayerJob[];
+}
+
+export interface WorkerLayerBatchRequest extends WorkerLayerBatchPayload {
+  rawMap: Map<string, WorkerRawPixels>;
+}
+
+export interface WorkerLayerBatchResultItem {
+  taskIdx: number;
+  cacheKey: string;
+  width: number;
+  height: number;
+  data: Uint8ClampedArray | null;
+}
+
+/**
+ * Pure, worker-safe batch processor shared by both the Web Worker and the synchronous fallback.
+ * Computes the processed base head at most once and reuses it for both the base layer output
+ * and root seam blending.
+ */
+export function processPortraitLayerBatch(req: WorkerLayerBatchRequest): WorkerLayerBatchResultItem[] {
+  const {
+    baseUrl,
+    baseOffset,
+    baseSkinTargetHex,
+    baseSkinTint,
+    baseSmoothStrength,
+    harmonizeRgb,
+    isBeastRace,
+    skinRamp,
+    rawSkinRamp,
+    syncedHairRamp,
+    seamStrength,
+    accentHex,
+    tuckedUrl,
+    earOverlayUrl,
+    rawMap,
+    jobs,
+  } = req;
+
+  const baseRaw = rawMap.get(baseUrl) ?? null;
+  const tuckedRaw = tuckedUrl ? rawMap.get(tuckedUrl) ?? null : null;
+  const earRaw = earOverlayUrl ? rawMap.get(earOverlayUrl) ?? null : null;
+
+  let baseProcessedPixels: Uint8ClampedArray | null = null;
+  let baseProcessedForSeam: Uint8ClampedArray | null = null;
+
+  const ensureBaseProcessed = (): Uint8ClampedArray | null => {
+    if (baseProcessedPixels) return baseProcessedPixels;
+    if (!baseRaw) return null;
+    let buf = baseSkinTargetHex
+      ? remapPixelsToColor(baseRaw.data, baseSkinTargetHex)
+      : applyTintToPixels(baseRaw.data, baseSkinTint);
+    if (baseSmoothStrength > 0) {
+      buf = applyPaletteSmoothingToPixels(buf, baseSmoothStrength, harmonizeRgb);
+    }
+    baseProcessedPixels = buf;
+    return baseProcessedPixels;
+  };
+
+  const ensureBaseForSeam = (): Uint8ClampedArray | null => {
+    if (baseProcessedForSeam) return baseProcessedForSeam;
+    const processed = ensureBaseProcessed();
+    if (!processed || !baseRaw) return null;
+    baseProcessedForSeam = shiftPixelsByOffset(processed, baseRaw.width, baseRaw.height, baseOffset.dx, baseOffset.dy);
+    return baseProcessedForSeam;
+  };
+
+  const results: WorkerLayerBatchResultItem[] = [];
+
+  for (const job of jobs) {
+    const rawPx = rawMap.get(job.url);
+    if (!rawPx) {
+      results.push({ taskIdx: job.taskIdx, cacheKey: job.cacheKey, width: 0, height: 0, data: null });
+      continue;
+    }
+
+    let work: Uint8ClampedArray;
+    const isReusableBaseHead =
+      job.slotKey === "03_body_head_base.png" &&
+      job.url === baseUrl &&
+      !job.applySkinMatchHere &&
+      !job.applyHairSyncHere &&
+      !job.applySeamHere &&
+      !job.applyBaseMaskClip &&
+      !job.depthSlice &&
+      ((job.directGroupHex === baseSkinTargetHex && Boolean(baseSkinTargetHex)) ||
+        (!job.directGroupHex && !baseSkinTargetHex)) &&
+      ((job.applySmoothHere ? req.smoothStrength : 0) === baseSmoothStrength);
+
+    if (isReusableBaseHead) {
+      const reused = ensureBaseProcessed();
+      // Copy so transferring this result's buffer in the worker never detaches the cached base buffer
+      work = reused ? new Uint8ClampedArray(reused) : new Uint8ClampedArray(rawPx.data);
+    } else {
+      work = rawPx.data;
+      if (job.applySkinMatchHere) {
+        work = remapPixelsToColor(work, skinRamp.hex, {
+          preserveAccents: job.preserveArgonianHornAccents,
+          accentHex: job.preserveArgonianHornAccents ? accentHex || undefined : undefined,
+          matchSkinRamp: skinRamp,
+        });
+      } else if (job.applyHairSyncHere && syncedHairRamp) {
+        work = remapPixelsToColor(work, syncedHairRamp.hex, {
+          hairMatchMode: true,
+          matchSkinRamp: syncedHairRamp,
+        });
+      } else if (job.directGroupHex || job.applyEyeSkinSync) {
+        if (job.slotKey === "08_eyes.png") {
+          work = remapPixelsToColor(work, job.directGroupHex, {
+            eyesMode: true,
+            skipEyelidSkinMask: job.isFullIrisRace,
+            rawSkinRamp,
+            skinOverrideHex: baseSkinTargetHex || undefined,
+            skinTint: baseSkinTargetHex ? undefined : baseSkinTint,
+            irisTint: job.directGroupHex ? undefined : job.appliedTint,
+            width: rawPx.width,
+            height: rawPx.height,
+          });
+        } else {
+          work = remapPixelsToColor(work, job.directGroupHex, {
+            hairMatchMode: job.tintGroup === "hair",
+          });
+        }
+      } else if (job.appliedTint && !isDefaultTint(job.appliedTint)) {
+        work = applyTintToPixels(work, job.appliedTint);
+      }
+
+      if (job.applySeamHere) {
+        const baseData = ensureBaseForSeam();
+        if (baseData && baseData.length === work.length) {
+          const alignedLayer =
+            job.dx !== 0 || job.dy !== 0
+              ? shiftPixelsByOffset(work, rawPx.width, rawPx.height, job.dx, job.dy)
+              : work;
+          const isCrest =
+            job.isBeastCrest ||
+            (isBeastRace && (job.slotKey === "15_hair_front.png" || job.slotKey === "02_hair_back.png"));
+          const blendedAligned = applyRootSeamBlend(alignedLayer, baseData, rawPx.width, rawPx.height, seamStrength, {
+            radius: 10,
+            isBeastCrest: isCrest,
+          });
+          work =
+            job.dx !== 0 || job.dy !== 0
+              ? shiftPixelsByOffset(blendedAligned, rawPx.width, rawPx.height, -job.dx, -job.dy)
+              : blendedAligned;
+        }
+      }
+
+      if (job.applySmoothHere) {
+        work = applyPaletteSmoothingToPixels(work, req.smoothStrength, harmonizeRgb);
+      }
+
+      if (job.applyBaseMaskClip && baseRaw && baseRaw.width === rawPx.width && baseRaw.height === rawPx.height) {
+        if (job.slotKey === "10_face_markings.png") {
+          const faceMaskData =
+            tuckedRaw && tuckedRaw.width === rawPx.width && tuckedRaw.height === rawPx.height
+              ? tuckedRaw.data
+              : baseRaw.data;
+          const earMaskData =
+            earRaw && earRaw.width === rawPx.width && earRaw.height === rawPx.height
+              ? earRaw.data
+              : null;
+          work = clipFaceMarkingsToEarlessMask(
+            work,
+            faceMaskData,
+            earMaskData,
+            rawPx.width,
+            rawPx.height,
+            job.dx,
+            job.dy,
+            baseOffset.dx,
+            baseOffset.dy
+          );
+        } else {
+          work = clipPixelsToAlphaMask(
+            work,
+            baseRaw.data,
+            rawPx.width,
+            rawPx.height,
+            job.dx,
+            job.dy,
+            baseOffset.dx,
+            baseOffset.dy
+          );
+        }
+      }
+
+      if (job.depthSlice) {
+        if (job.depthSlice === "ear_root" || job.depthSlice === "ear_tip") {
+          const tuckedData =
+            tuckedRaw && tuckedRaw.width === rawPx.width && tuckedRaw.height === rawPx.height
+              ? tuckedRaw.data
+              : null;
+          work = splitEarRootAndTipPixels(work, tuckedData, rawPx.width, rawPx.height, job.depthSlice, 12);
+        } else if (job.depthSlice === "ear_far" || job.depthSlice === "ear_near") {
+          work = splitKhajiitEarPixels(work, rawPx.width, rawPx.height, job.depthSlice, 450);
+        } else if (job.depthSlice === "hg_far_wing" || job.depthSlice === "hg_front_body") {
+          work = splitKhajiitFarHeadgearPixels(work, rawPx.width, rawPx.height, job.url, job.depthSlice);
+        }
+      }
+
+      // Ensure output owns its buffer before returning (never expose rawMap's backing buffer)
+      if (work === rawPx.data) {
+        work = new Uint8ClampedArray(work);
+      }
+    }
+
+    results.push({
+      taskIdx: job.taskIdx,
+      cacheKey: job.cacheKey,
+      width: rawPx.width,
+      height: rawPx.height,
+      data: work,
+    });
+  }
+
+  return results;
+}
+
+interface PreparedLayerPlan {
+  preparedTasks: PaletteLayerTask[];
+  preparedImages: Array<HTMLImageElement | HTMLCanvasElement | null>;
+  payload: WorkerLayerBatchPayload | null;
+  urlImages: Map<string, HTMLImageElement>;
+}
+
+function buildPreparedLayerPlan(
   tasks: PaletteLayerTask[],
   rawImages: Array<HTMLImageElement | null>,
   portrait: PortraitConfig,
   targetChar: CatalogCharacter | undefined,
   baseTuckedImg?: HTMLImageElement | null
-): { preparedTasks: PaletteLayerTask[]; preparedImages: Array<HTMLImageElement | HTMLCanvasElement | null> } {
-  if (typeof document === "undefined") {
-    return { preparedTasks: tasks, preparedImages: rawImages };
-  }
-
+): PreparedLayerPlan {
+  const urlImages = new Map<string, HTMLImageElement>();
   const defaultOpts = targetChar ? getDefaultPaletteOptionsForRace(targetChar.id) : undefined;
   const opts = portrait.paletteOptions ?? defaultOpts;
   const groupColors = opts?.groupColors || {};
 
-  // Locate live base head pixels first so skin sampling, closed-lid blinks, and seam blending always reflect active skin color
   const baseTaskIdx = tasks.findIndex((t) => t.slotKey === "03_body_head_base.png");
   const baseImg = baseTaskIdx >= 0 ? rawImages[baseTaskIdx] : null;
   const baseRawPixels = baseImg ? readImagePixels(baseImg) : null;
-  if (!baseRawPixels) {
-    return { preparedTasks: tasks, preparedImages: rawImages };
+  if (!baseRawPixels || !baseImg) {
+    return { preparedTasks: tasks, preparedImages: rawImages, payload: null, urlImages };
   }
 
   const tuckedRawPixels = baseTuckedImg ? readImagePixels(baseTuckedImg) : null;
@@ -1273,7 +1550,7 @@ export function prepareProcessedLayerSources(
     (t) => t.slotKey === "04_body_markings.png" || t.slotKey === "10_face_markings.png" || Boolean(t.depthSlice)
   );
   if (!isPaletteEngineActive(opts, targetChar) && !needsGeometryPass) {
-    return { preparedTasks, preparedImages: rawImages };
+    return { preparedTasks, preparedImages: rawImages, payload: null, urlImages };
   }
 
   const matchHairToSkin = Boolean(opts?.matchHairToSkin);
@@ -1283,7 +1560,6 @@ export function prepareProcessedLayerSources(
   const isBeastRace = targetChar?.raceId === "argonian" || targetChar?.raceId === "khajiit";
   const syncBrowsAndBeard = !isBeastRace && (opts?.syncBrowsAndBeardToHair ?? true);
 
-  // Sample live front hair color when auto-syncing eyebrows & facial hair to natural/tinted hair
   let syncedHairRamp: SkinColorRamp | null = null;
   let syncedHairSourceUrl = "";
   if (syncBrowsAndBeard && !matchHairToSkin && !groupColors.hair) {
@@ -1296,29 +1572,23 @@ export function prepareProcessedLayerSources(
     }
   }
 
-  let harmonizeRgb = hexToRgb(opts?.harmonizeHex || "") || [skinRamp.r, skinRamp.g, skinRamp.b];
+  let harmonizeRgb: [number, number, number] = hexToRgb(opts?.harmonizeHex || "") || [
+    skinRamp.r,
+    skinRamp.g,
+    skinRamp.b,
+  ];
   if (harmonizeRgb[0] === 0 && harmonizeRgb[1] === 0 && harmonizeRgb[2] === 0) {
     harmonizeRgb = [skinRamp.r, skinRamp.g, skinRamp.b];
   }
 
-  // Build processed baseHead pixel array (in portrait space) for seam blending
   const baseUrl =
     baseTaskIdx >= 0 ? tasks[baseTaskIdx].url : targetChar?.baseLayers?.["03_body_head_base.png"] || "";
   const baseOffset = baseTaskIdx >= 0 ? { dx: tasks[baseTaskIdx].dx, dy: tasks[baseTaskIdx].dy } : { dx: 0, dy: 0 };
   const skinTintKey = skinTint ? `${skinTint.hueRotate}:${skinTint.saturate}:${skinTint.brightness}` : "none";
-  let baseProcessedForSeam: Uint8ClampedArray | null = null;
-  const ensureBaseForSeam = () => {
-    if (baseProcessedForSeam) return baseProcessedForSeam;
-    let buf = skinTargetHex
-      ? remapPixelsToColor(baseRawPixels.data, skinTargetHex)
-      : applyTintToPixels(baseRawPixels.data, skinTint);
-    if (smoothStrength > 0) {
-      buf = applyPaletteSmoothingToPixels(buf, smoothStrength, harmonizeRgb);
-    }
-    baseProcessedForSeam = shiftPixelsByOffset(buf, baseRawPixels.width, baseRawPixels.height, baseOffset.dx, baseOffset.dy);
-    return baseProcessedForSeam;
-  };
+  const tuckedUrl = tuckedRawPixels && targetChar?.baseTuckedUrl ? targetChar.baseTuckedUrl : "";
+  const earOverlayUrl = earRawPixels && targetChar?.earOverlayUrl ? targetChar.earOverlayUrl : "";
 
+  const jobs: WorkerLayerJob[] = [];
   const preparedImages: Array<HTMLImageElement | HTMLCanvasElement | null> = rawImages.map((img, idx) => {
     if (!img) return null;
     const task = preparedTasks[idx];
@@ -1370,7 +1640,6 @@ export function prepareProcessedLayerSources(
         ? `${task.appliedTint.hueRotate}:${task.appliedTint.saturate}:${task.appliedTint.brightness}`
         : "none";
 
-    // Include full base skin state, depth slice, mask URLs, hair sync ramp, and crest classification in LRU key
     const cacheKey = [
       task.url,
       task.slotKey,
@@ -1407,123 +1676,274 @@ export function prepareProcessedLayerSources(
       return cached;
     }
 
-    const rawPx = readImagePixels(img);
-    if (!rawPx) {
-      return img;
-    }
-
-    let work = rawPx.data;
-    if (applySkinMatchHere) {
-      work = remapPixelsToColor(work, skinRamp.hex, {
-        preserveAccents: preserveArgonianHornAccents,
-        accentHex: preserveArgonianHornAccents ? accentHex || undefined : undefined,
-        matchSkinRamp: skinRamp,
-      });
-    } else if (applyHairSyncHere && syncedHairRamp) {
-      work = remapPixelsToColor(work, syncedHairRamp.hex, {
-        hairMatchMode: true,
-        matchSkinRamp: syncedHairRamp,
-      });
-    } else if (directGroupHex || applyEyeSkinSync) {
-      if (task.slotKey === "08_eyes.png") {
-        work = remapPixelsToColor(work, directGroupHex, {
-          eyesMode: true,
-          skipEyelidSkinMask: isFullIrisRace,
-          rawSkinRamp,
-          skinOverrideHex: skinTargetHex || undefined,
-          skinTint: skinTargetHex ? undefined : skinTint,
-          irisTint: directGroupHex ? undefined : task.appliedTint,
-          width: rawPx.width,
-          height: rawPx.height,
-        });
-      } else {
-        work = remapPixelsToColor(work, directGroupHex, {
-          hairMatchMode: task.tintGroup === "hair",
-        });
-      }
-    } else if (task.appliedTint && !isDefaultTint(task.appliedTint)) {
-      work = applyTintToPixels(work, task.appliedTint);
-    }
-
-    if (applySeamHere) {
-      const baseData = ensureBaseForSeam();
-      if (baseData.length === work.length) {
-        // Align layer temporarily with base if it has an auto/user offset, blend, or evaluate directly when aligned
-        const alignedLayer =
-          task.dx !== 0 || task.dy !== 0
-            ? shiftPixelsByOffset(work, rawPx.width, rawPx.height, task.dx, task.dy)
-            : work;
-        const isCrest =
-          Boolean(task.isBeastCrest) ||
-          (isBeastRace && (task.slotKey === "15_hair_front.png" || task.slotKey === "02_hair_back.png"));
-        const blendedAligned = applyRootSeamBlend(alignedLayer, baseData, rawPx.width, rawPx.height, seamStrength, {
-          radius: 10,
-          isBeastCrest: isCrest,
-        });
-        work =
-          task.dx !== 0 || task.dy !== 0
-            ? shiftPixelsByOffset(blendedAligned, rawPx.width, rawPx.height, -task.dx, -task.dy)
-            : blendedAligned;
-      }
-    }
-
-    if (applySmoothHere) {
-      work = applyPaletteSmoothingToPixels(work, smoothStrength, harmonizeRgb);
-    }
-
-    if (applyBaseMaskClip && baseRawPixels.width === rawPx.width && baseRawPixels.height === rawPx.height) {
-      if (task.slotKey === "10_face_markings.png") {
-        const faceMaskData =
-          tuckedRawPixels && tuckedRawPixels.width === rawPx.width && tuckedRawPixels.height === rawPx.height
-            ? tuckedRawPixels.data
-            : baseRawPixels.data;
-        const earMaskData =
-          earRawPixels && earRawPixels.width === rawPx.width && earRawPixels.height === rawPx.height
-            ? earRawPixels.data
-            : null;
-        work = clipFaceMarkingsToEarlessMask(
-          work,
-          faceMaskData,
-          earMaskData,
-          rawPx.width,
-          rawPx.height,
-          task.dx,
-          task.dy,
-          baseOffset.dx,
-          baseOffset.dy
-        );
-      } else {
-        work = clipPixelsToAlphaMask(
-          work,
-          baseRawPixels.data,
-          rawPx.width,
-          rawPx.height,
-          task.dx,
-          task.dy,
-          baseOffset.dx,
-          baseOffset.dy
-        );
-      }
-    }
-
-    if (task.depthSlice) {
-      if (task.depthSlice === "ear_root" || task.depthSlice === "ear_tip") {
-        const tuckedData =
-          tuckedRawPixels && tuckedRawPixels.width === rawPx.width && tuckedRawPixels.height === rawPx.height
-            ? tuckedRawPixels.data
-            : null;
-        work = splitEarRootAndTipPixels(work, tuckedData, rawPx.width, rawPx.height, task.depthSlice, 12);
-      } else if (task.depthSlice === "ear_far" || task.depthSlice === "ear_near") {
-        work = splitKhajiitEarPixels(work, rawPx.width, rawPx.height, task.depthSlice, 450);
-      } else if (task.depthSlice === "hg_far_wing" || task.depthSlice === "hg_front_body") {
-        work = splitKhajiitFarHeadgearPixels(work, rawPx.width, rawPx.height, task.url, task.depthSlice);
-      }
-    }
-
-    const outCanvas = pixelsToCanvas(work, rawPx.width, rawPx.height);
-    setCacheEntry(cacheKey, outCanvas);
-    return outCanvas;
+    urlImages.set(task.url, img);
+    jobs.push({
+      taskIdx: idx,
+      cacheKey,
+      url: task.url,
+      slotKey: task.slotKey,
+      dx: task.dx,
+      dy: task.dy,
+      tintGroup: task.tintGroup,
+      appliedTint: task.appliedTint,
+      depthSlice: task.depthSlice,
+      isBeastCrest: Boolean(task.isBeastCrest),
+      preserveArgonianHornAccents,
+      directGroupHex,
+      applySkinMatchHere,
+      applyHairSyncHere,
+      applyEyeSkinSync,
+      applyBaseMaskClip,
+      applySeamHere,
+      applySmoothHere,
+      isFullIrisRace,
+    });
+    return img;
   });
 
-  return { preparedTasks, preparedImages };
+  if (jobs.length === 0) {
+    return { preparedTasks, preparedImages, payload: null, urlImages };
+  }
+
+  urlImages.set(baseUrl, baseImg);
+  if (tuckedUrl && baseTuckedImg) urlImages.set(tuckedUrl, baseTuckedImg);
+  if (earOverlayUrl && earOverlayImg) urlImages.set(earOverlayUrl, earOverlayImg);
+
+  const payload: WorkerLayerBatchPayload = {
+    baseUrl,
+    baseOffset,
+    baseSkinTargetHex: skinTargetHex,
+    baseSkinTint: skinTint,
+    baseSmoothStrength: smoothStrength,
+    harmonizeRgb,
+    isBeastRace,
+    skinRamp,
+    rawSkinRamp,
+    syncedHairRamp,
+    seamStrength,
+    smoothStrength,
+    accentHex,
+    tuckedUrl,
+    earOverlayUrl,
+    jobs,
+  };
+
+  return { preparedTasks, preparedImages, payload, urlImages };
+}
+
+export function prepareProcessedLayerSources(
+  tasks: PaletteLayerTask[],
+  rawImages: Array<HTMLImageElement | null>,
+  portrait: PortraitConfig,
+  targetChar: CatalogCharacter | undefined,
+  baseTuckedImg?: HTMLImageElement | null
+): { preparedTasks: PaletteLayerTask[]; preparedImages: Array<HTMLImageElement | HTMLCanvasElement | null> } {
+  if (typeof document === "undefined") {
+    return { preparedTasks: tasks, preparedImages: rawImages };
+  }
+
+  const plan = buildPreparedLayerPlan(tasks, rawImages, portrait, targetChar, baseTuckedImg);
+  if (!plan.payload) {
+    return { preparedTasks: plan.preparedTasks, preparedImages: plan.preparedImages };
+  }
+
+  const rawMap = new Map<string, WorkerRawPixels>();
+  for (const [url, img] of plan.urlImages.entries()) {
+    const px = readImagePixels(img);
+    if (px) rawMap.set(url, px);
+  }
+
+  const results = processPortraitLayerBatch({ ...plan.payload, rawMap });
+  for (const item of results) {
+    if (!item.data || !item.width || !item.height) continue;
+    const outCanvas = pixelsToCanvas(item.data, item.width, item.height);
+    setCacheEntry(item.cacheKey, outCanvas);
+    plan.preparedImages[item.taskIdx] = outCanvas;
+  }
+
+  return { preparedTasks: plan.preparedTasks, preparedImages: plan.preparedImages };
+}
+
+// ---------------------------------------------------------------------------
+// Singleton Web Worker Client with Raw-Buffer Upload Cache & Click Coalescing
+// ---------------------------------------------------------------------------
+
+interface WorkerQueueEntry {
+  channelId: string;
+  payload: WorkerLayerBatchPayload;
+  urlImages: Map<string, HTMLImageElement>;
+  resolve: (results: WorkerLayerBatchResultItem[] | null) => void;
+  reject: (err: unknown) => void;
+}
+
+const MAX_UPLOADED_URLS = 48; // Strictly below worker's 64-entry LRU
+let paletteWorker: Worker | null = null;
+let workerDisabled = false;
+let workerNextReqId = 1;
+const workerUploadedUrls = new Set<string>();
+let workerInFlight: { id: number; entry: WorkerQueueEntry } | null = null;
+const workerPendingByChannel = new Map<string, WorkerQueueEntry>();
+
+function touchUploadedUrl(url: string): void {
+  if (workerUploadedUrls.has(url)) workerUploadedUrls.delete(url);
+  workerUploadedUrls.add(url);
+  while (workerUploadedUrls.size > MAX_UPLOADED_URLS) {
+    const oldest = workerUploadedUrls.values().next().value;
+    if (oldest !== undefined) workerUploadedUrls.delete(oldest);
+    else break;
+  }
+}
+
+function failWorkerAndReset(err: unknown): void {
+  workerDisabled = true;
+  if (paletteWorker) {
+    try {
+      paletteWorker.terminate();
+    } catch {
+      // ignore
+    }
+    paletteWorker = null;
+  }
+  workerUploadedUrls.clear();
+  if (workerInFlight) {
+    const inflight = workerInFlight;
+    workerInFlight = null;
+    inflight.entry.reject(err);
+  }
+  const pending = Array.from(workerPendingByChannel.values());
+  workerPendingByChannel.clear();
+  for (const entry of pending) {
+    entry.reject(err);
+  }
+}
+
+function ensurePaletteWorker(): Worker | null {
+  if (workerDisabled || typeof Worker === "undefined") return null;
+  if (paletteWorker) return paletteWorker;
+  try {
+    const w = new Worker(new URL("./portraitPaletteWorker.ts", import.meta.url), { type: "module" });
+    w.onmessage = (event: MessageEvent<{ id: number; results?: WorkerLayerBatchResultItem[]; error?: string }>) => {
+      const { id, results, error } = event.data;
+      if (!workerInFlight || workerInFlight.id !== id) {
+        return;
+      }
+      const finished = workerInFlight.entry;
+      workerInFlight = null;
+      if (error) {
+        finished.reject(new Error(error));
+      } else {
+        finished.resolve(results ?? []);
+      }
+      flushNextWorkerJob();
+    };
+    w.onerror = (event) => {
+      failWorkerAndReset(event.error || new Error(event.message || "Portrait palette worker failed"));
+    };
+    paletteWorker = w;
+    return w;
+  } catch {
+    workerDisabled = true;
+    return null;
+  }
+}
+
+function flushNextWorkerJob(): void {
+  if (workerInFlight || workerPendingByChannel.size === 0) return;
+  const w = ensurePaletteWorker();
+  if (!w) {
+    const pending = Array.from(workerPendingByChannel.values());
+    workerPendingByChannel.clear();
+    for (const entry of pending) entry.reject(new Error("Worker unavailable"));
+    return;
+  }
+
+  const nextIter = workerPendingByChannel.entries().next();
+  if (nextIter.done) return;
+  const [channelId, entry] = nextIter.value;
+  workerPendingByChannel.delete(channelId);
+
+  const uploads: Array<{ url: string; width: number; height: number; buffer: ArrayBuffer }> = [];
+  const transferables: Transferable[] = [];
+  for (const [url, img] of entry.urlImages.entries()) {
+    if (workerUploadedUrls.has(url)) {
+      touchUploadedUrl(url);
+      continue;
+    }
+    const px = readImagePixels(img);
+    if (!px) continue;
+    // Copy before transferring so the main-thread rawPixelCache buffer is never detached
+    const copy = new Uint8ClampedArray(px.data);
+    uploads.push({ url, width: px.width, height: px.height, buffer: copy.buffer });
+    transferables.push(copy.buffer);
+    touchUploadedUrl(url);
+  }
+
+  const id = workerNextReqId++;
+  workerInFlight = { id, entry };
+  try {
+    w.postMessage({ id, uploads, payload: entry.payload }, transferables);
+  } catch (err) {
+    failWorkerAndReset(err);
+  }
+}
+
+function runWorkerBatch(
+  channelId: string,
+  payload: WorkerLayerBatchPayload,
+  urlImages: Map<string, HTMLImageElement>
+): Promise<WorkerLayerBatchResultItem[] | null> {
+  return new Promise((resolve, reject) => {
+    const existing = workerPendingByChannel.get(channelId);
+    if (existing) {
+      // Latest-wins coalescing: supersede older queued click for this canvas channel
+      workerPendingByChannel.delete(channelId);
+      existing.resolve(null);
+    }
+    workerPendingByChannel.set(channelId, { channelId, payload, urlImages, resolve, reject });
+    flushNextWorkerJob();
+  });
+}
+
+export async function prepareProcessedLayerSourcesAsync(
+  tasks: PaletteLayerTask[],
+  rawImages: Array<HTMLImageElement | null>,
+  portrait: PortraitConfig,
+  targetChar: CatalogCharacter | undefined,
+  baseTuckedImg?: HTMLImageElement | null,
+  options?: { channelId?: string }
+): Promise<{
+  preparedTasks: PaletteLayerTask[];
+  preparedImages: Array<HTMLImageElement | HTMLCanvasElement | null>;
+  superseded?: boolean;
+}> {
+  if (typeof document === "undefined") {
+    return { preparedTasks: tasks, preparedImages: rawImages };
+  }
+
+  const plan = buildPreparedLayerPlan(tasks, rawImages, portrait, targetChar, baseTuckedImg);
+  if (!plan.payload) {
+    return { preparedTasks: plan.preparedTasks, preparedImages: plan.preparedImages };
+  }
+
+  if (!ensurePaletteWorker()) {
+    const fallback = prepareProcessedLayerSources(tasks, rawImages, portrait, targetChar, baseTuckedImg);
+    return fallback;
+  }
+
+  try {
+    const channelId = options?.channelId || "default";
+    const results = await runWorkerBatch(channelId, plan.payload, plan.urlImages);
+    if (results === null) {
+      return { preparedTasks: plan.preparedTasks, preparedImages: plan.preparedImages, superseded: true };
+    }
+    for (const item of results) {
+      if (!item.data || !item.width || !item.height) continue;
+      const outCanvas = pixelsToCanvas(item.data, item.width, item.height);
+      setCacheEntry(item.cacheKey, outCanvas);
+      plan.preparedImages[item.taskIdx] = outCanvas;
+    }
+    return { preparedTasks: plan.preparedTasks, preparedImages: plan.preparedImages };
+  } catch {
+    return prepareProcessedLayerSources(tasks, rawImages, portrait, targetChar, baseTuckedImg);
+  }
 }
