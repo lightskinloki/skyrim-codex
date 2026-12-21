@@ -173,12 +173,22 @@ export function applyTintToRgb(
 export function applyTintToPixels(data: Uint8ClampedArray, tint?: PortraitTint): Uint8ClampedArray {
   const out = new Uint8ClampedArray(data);
   if (!tint || isDefaultTint(tint)) return out;
+  const lut = new Map<number, number>();
   for (let i = 0; i < out.length; i += 4) {
     if (out[i + 3] < 10) continue;
-    const [r, g, b] = applyTintToRgb(out[i], out[i + 1], out[i + 2], tint);
-    out[i] = r;
-    out[i + 1] = g;
-    out[i + 2] = b;
+    const r = out[i];
+    const g = out[i + 1];
+    const b = out[i + 2];
+    const key = (r << 16) | (g << 8) | b;
+    let packed = lut.get(key);
+    if (packed === undefined) {
+      const [nr, ng, nb] = applyTintToRgb(r, g, b, tint);
+      packed = (nr << 16) | (ng << 8) | nb;
+      lut.set(key, packed);
+    }
+    out[i] = (packed >> 16) & 255;
+    out[i + 1] = (packed >> 8) & 255;
+    out[i + 2] = packed & 255;
   }
   return out;
 }
@@ -515,122 +525,141 @@ export function remapPixelsToColor(
   const isSkinMatch = Boolean(ramp);
   const midLRef = 0.44;
   const hairStats = options.hairMatchMode ? computeHairLuminanceStats(out) : null;
+  const lut = options.eyesMode ? null : new Map<number, number>();
+  const inkCut = hairStats ? hairStats.inkCut : 0.13;
 
   for (let i = 0, p = 0; i < out.length; i += 4, p++) {
     if (out[i + 3] < 15) continue;
     const r = out[i];
     const g = out[i + 1];
     const b = out[i + 2];
+
+    if (lut) {
+      const key = (r << 16) | (g << 8) | b;
+      const cached = lut.get(key);
+      if (cached !== undefined) {
+        if (cached >= 0) {
+          out[i] = (cached >> 16) & 255;
+          out[i + 1] = (cached >> 8) & 255;
+          out[i + 2] = cached & 255;
+        }
+        continue;
+      }
+
+      const [h, s, l] = rgbToHsl(r, g, b);
+      if (l < inkCut || !targetHsl) {
+        lut.set(key, -1);
+        continue;
+      }
+      const [tH, tS, tL] = targetHsl;
+
+      // Keep neutral silver/steel jewelry piercings untouched when preserving accents on crests
+      if (options.preserveAccents && Math.max(r, g, b) - Math.min(r, g, b) <= 14 && l > 0.34) {
+        lut.set(key, -1);
+        continue;
+      }
+
+      // Detect ivory/bone/gold horn & jewelry accents to preserve or route to accentHex (excluding bright orange feathers)
+      const isWarmAccent =
+        options.preserveAccents && h >= 22 && h <= 56 && r - b > 10 && s > 0.10 && s < 0.62 && l > 0.22;
+      if (isWarmAccent) {
+        if (accentHsl) {
+          const [ah, as, al] = accentHsl;
+          const nextS = clamp(as * (0.72 + 0.32 * Math.min(1, s / 0.5)), 0.08, 0.94);
+          const nextL = clamp(l * 0.68 + al * 0.32, 0.14, 0.92);
+          const [nr, ng, nb] = hslToRgb(ah, nextS, nextL);
+          const packed = (nr << 16) | (ng << 8) | nb;
+          lut.set(key, packed);
+          out[i] = nr;
+          out[i + 1] = ng;
+          out[i + 2] = nb;
+        } else {
+          lut.set(key, -1);
+        }
+        continue;
+      }
+
+      let nr: number;
+      let ng: number;
+      let nb: number;
+      if (options.hairMatchMode && hairStats) {
+        const z = clamp((l - hairStats.q50) / hairStats.span, -1.15, 1.05);
+        const hiRange = Math.min(0.20, Math.max(0.06, Math.min(0.90 - tL, tL * 1.15) * 0.62));
+        const loRange = Math.min(0.22, Math.max(0.06, (tL - 0.09) * 0.65));
+        const nextL = clamp(tL + z * (z >= 0 ? hiRange : loRange), 0.09, 0.94);
+        const satCurve = z > 0.6 ? 1.0 - (z - 0.6) * 0.22 : z < -0.6 ? 1.0 - (-z - 0.6) * 0.15 : 1.04;
+        const nextS = clamp(tS * satCurve, 0.02, 0.92);
+        [nr, ng, nb] = hslToRgb(tH, nextS, nextL);
+      } else if (isSkinMatch) {
+        const nextS = clamp(tS * (0.78 + 0.28 * Math.min(1, s / 0.55)), 0.06, 0.92);
+        const scaleL = clamp(l * (0.86 + 0.22 * (tL / Math.max(0.24, midLRef))), 0.12, 0.93);
+        const nextL = l > 0.86 ? l : scaleL;
+        [nr, ng, nb] = hslToRgb(tH, nextS, nextL);
+      } else {
+        const nextS = clamp(tS * (0.65 + 0.45 * Math.min(1, s / 0.5)), 0.05, 0.96);
+        const shiftedL = clamp(l * 0.65 + tL * 0.35, 0.12, 0.92);
+        const nextL = l > 0.88 ? l : shiftedL;
+        [nr, ng, nb] = hslToRgb(tH, nextS, nextL);
+      }
+      const packed = (nr << 16) | (ng << 8) | nb;
+      lut.set(key, packed);
+      out[i] = nr;
+      out[i + 1] = ng;
+      out[i + 2] = nb;
+      continue;
+    }
+
     const [h, s, l] = rgbToHsl(r, g, b);
 
     // Keep crisp dark pixel-art ink outlines intact (using adaptive floor for naturally jet-black beards/brows)
-    if (l < (hairStats ? hairStats.inkCut : 0.13)) continue;
+    if (l < inkCut) continue;
 
     // Eyes mode: protect sclera, dark pupil/lashes, and periorbital eyelid skin; remap only true iris pixels
-    if (options.eyesMode) {
-      if (options.skipEyelidSkinMask) {
-        if (l < 0.19 || (l > 0.88 && s < 0.15)) {
-          continue;
-        }
-      } else {
-        if (l < 0.19 || (s < 0.24 && l > 0.54)) {
-          continue;
-        }
-        const inEyeSlit = eyeSlitMask ? eyeSlitMask[p] === 1 : false;
-        const isWarmSkinTone =
-          rawSkin !== undefined &&
-          hueDistDeg(h, rawSkin.h) < 34 &&
-          Math.abs(s - rawSkin.s) < 0.28 &&
-          l >= 0.16 &&
-          l <= 0.86;
-        const isNeutralShadowLid = s < 0.18 && !(r - g > 20 && r - b > 20);
-        const isEyelidSkin = !inEyeSlit && (isWarmSkinTone || isNeutralShadowLid);
-        if (isEyelidSkin) {
-          if (skinOverrideHsl) {
-            const [sh, ss, sl] = skinOverrideHsl;
-            const nextS = clamp(ss * (0.65 + 0.45 * Math.min(1, s / 0.5)), 0.05, 0.94);
-            const nextL = clamp(l * 0.68 + sl * 0.32, 0.14, 0.90);
-            const [nr, ng, nb] = hslToRgb(sh, nextS, nextL);
-            out[i] = nr;
-            out[i + 1] = ng;
-            out[i + 2] = nb;
-          } else if (options.skinTint && !isDefaultTint(options.skinTint)) {
-            const [nr, ng, nb] = applyTintToRgb(r, g, b, options.skinTint);
-            out[i] = nr;
-            out[i + 1] = ng;
-            out[i + 2] = nb;
-          }
-          continue;
-        }
+    if (options.skipEyelidSkinMask) {
+      if (l < 0.19 || (l > 0.88 && s < 0.15)) {
+        continue;
       }
-      if (targetHsl) {
-        const [tH, tS, tL] = targetHsl;
-        const irisS = clamp(Math.max(tS, 0.42), 0.18, 0.96);
-        const irisL = clamp(l * 0.72 + tL * 0.28, 0.18, 0.86);
-        const [nr, ng, nb] = hslToRgb(tH, irisS, irisL);
-        out[i] = nr;
-        out[i + 1] = ng;
-        out[i + 2] = nb;
-      } else if (options.irisTint && !isDefaultTint(options.irisTint)) {
-        const [nr, ng, nb] = applyTintToRgb(r, g, b, options.irisTint);
-        out[i] = nr;
-        out[i + 1] = ng;
-        out[i + 2] = nb;
-      }
-      continue;
-    }
-
-    if (!targetHsl) continue;
-    const [tH, tS, tL] = targetHsl;
-
-    // Keep neutral silver/steel jewelry piercings untouched when preserving accents on crests
-    if (options.preserveAccents && Math.max(r, g, b) - Math.min(r, g, b) <= 14 && l > 0.34) {
-      continue;
-    }
-
-    // Detect ivory/bone/gold horn & jewelry accents to preserve or route to accentHex (excluding bright orange feathers)
-    const isWarmAccent =
-      options.preserveAccents && h >= 22 && h <= 56 && r - b > 10 && s > 0.10 && s < 0.62 && l > 0.22;
-    if (isWarmAccent) {
-      if (accentHsl) {
-        const [ah, as, al] = accentHsl;
-        const nextS = clamp(as * (0.72 + 0.32 * Math.min(1, s / 0.5)), 0.08, 0.94);
-        const nextL = clamp(l * 0.68 + al * 0.32, 0.14, 0.92);
-        const [nr, ng, nb] = hslToRgb(ah, nextS, nextL);
-        out[i] = nr;
-        out[i + 1] = ng;
-        out[i + 2] = nb;
-      }
-      continue;
-    }
-
-    if (options.hairMatchMode && hairStats) {
-      const z = clamp((l - hairStats.q50) / hairStats.span, -1.15, 1.05);
-      const hiRange = Math.min(0.20, Math.max(0.06, Math.min(0.90 - tL, tL * 1.15) * 0.62));
-      const loRange = Math.min(0.22, Math.max(0.06, (tL - 0.09) * 0.65));
-      const nextL = clamp(tL + z * (z >= 0 ? hiRange : loRange), 0.09, 0.94);
-      const satCurve = z > 0.6 ? 1.0 - (z - 0.6) * 0.22 : z < -0.6 ? 1.0 - (-z - 0.6) * 0.15 : 1.04;
-      const nextS = clamp(tS * satCurve, 0.02, 0.92);
-      const [nr, ng, nb] = hslToRgb(tH, nextS, nextL);
-      out[i] = nr;
-      out[i + 1] = ng;
-      out[i + 2] = nb;
-      continue;
-    }
-
-    if (isSkinMatch) {
-      const nextS = clamp(tS * (0.78 + 0.28 * Math.min(1, s / 0.55)), 0.06, 0.92);
-      const scaleL = clamp(l * (0.86 + 0.22 * (tL / Math.max(0.24, midLRef))), 0.12, 0.93);
-      const nextL = l > 0.86 ? l : scaleL;
-      const [nr, ng, nb] = hslToRgb(tH, nextS, nextL);
-      out[i] = nr;
-      out[i + 1] = ng;
-      out[i + 2] = nb;
     } else {
-      const nextS = clamp(tS * (0.65 + 0.45 * Math.min(1, s / 0.5)), 0.05, 0.96);
-      const shiftedL = clamp(l * 0.65 + tL * 0.35, 0.12, 0.92);
-      const nextL = l > 0.88 ? l : shiftedL;
-      const [nr, ng, nb] = hslToRgb(tH, nextS, nextL);
+      if (l < 0.19 || (s < 0.24 && l > 0.54)) {
+        continue;
+      }
+      const inEyeSlit = eyeSlitMask ? eyeSlitMask[p] === 1 : false;
+      const isWarmSkinTone =
+        rawSkin !== undefined &&
+        hueDistDeg(h, rawSkin.h) < 34 &&
+        Math.abs(s - rawSkin.s) < 0.28 &&
+        l >= 0.16 &&
+        l <= 0.86;
+      const isNeutralShadowLid = s < 0.18 && !(r - g > 20 && r - b > 20);
+      const isEyelidSkin = !inEyeSlit && (isWarmSkinTone || isNeutralShadowLid);
+      if (isEyelidSkin) {
+        if (skinOverrideHsl) {
+          const [sh, ss, sl] = skinOverrideHsl;
+          const nextS = clamp(ss * (0.65 + 0.45 * Math.min(1, s / 0.5)), 0.05, 0.94);
+          const nextL = clamp(l * 0.68 + sl * 0.32, 0.14, 0.90);
+          const [nr, ng, nb] = hslToRgb(sh, nextS, nextL);
+          out[i] = nr;
+          out[i + 1] = ng;
+          out[i + 2] = nb;
+        } else if (options.skinTint && !isDefaultTint(options.skinTint)) {
+          const [nr, ng, nb] = applyTintToRgb(r, g, b, options.skinTint);
+          out[i] = nr;
+          out[i + 1] = ng;
+          out[i + 2] = nb;
+        }
+        continue;
+      }
+    }
+    if (targetHsl) {
+      const [tH, tS, tL] = targetHsl;
+      const irisS = clamp(Math.max(tS, 0.42), 0.18, 0.96);
+      const irisL = clamp(l * 0.72 + tL * 0.28, 0.18, 0.86);
+      const [nr, ng, nb] = hslToRgb(tH, irisS, irisL);
+      out[i] = nr;
+      out[i + 1] = ng;
+      out[i + 2] = nb;
+    } else if (options.irisTint && !isDefaultTint(options.irisTint)) {
+      const [nr, ng, nb] = applyTintToRgb(r, g, b, options.irisTint);
       out[i] = nr;
       out[i + 1] = ng;
       out[i + 2] = nb;
@@ -768,41 +797,47 @@ export function applyPaletteSmoothingToPixels(
 
   const out = new Uint8ClampedArray(data);
   const [hH, hS] = rgbToHsl(harmonizeRgb[0], harmonizeRgb[1], harmonizeRgb[2]);
+  const lut = new Map<number, number>();
+  const tintW = 0.08 * sNorm;
+  const ambR = harmonizeRgb[0] * 0.25 * tintW;
+  const ambG = harmonizeRgb[1] * 0.25 * tintW;
+  const ambB = harmonizeRgb[2] * 0.25 * tintW;
 
   for (let i = 0; i < out.length; i += 4) {
     if (out[i + 3] < 15) continue;
     const r = out[i];
     const g = out[i + 1];
     const b = out[i + 2];
-    const [h, s, l] = rgbToHsl(r, g, b);
-
-    if (l < 0.12) {
-      // Very subtle shadow tinting on ink outlines at high smoothing
-      const tintW = 0.08 * sNorm;
-      out[i] = clamp(Math.round(r * (1 - tintW) + harmonizeRgb[0] * 0.25 * tintW), 0, 255);
-      out[i + 1] = clamp(Math.round(g * (1 - tintW) + harmonizeRgb[1] * 0.25 * tintW), 0, 255);
-      out[i + 2] = clamp(Math.round(b * (1 - tintW) + harmonizeRgb[2] * 0.25 * tintW), 0, 255);
-      continue;
+    const key = (r << 16) | (g << 8) | b;
+    let packed = lut.get(key);
+    if (packed === undefined) {
+      const [h, s, l] = rgbToHsl(r, g, b);
+      let nr: number;
+      let ng: number;
+      let nb: number;
+      if (l < 0.12) {
+        nr = clamp(Math.round(r * (1 - tintW) + ambR), 0, 255);
+        ng = clamp(Math.round(g * (1 - tintW) + ambG), 0, 255);
+        nb = clamp(Math.round(b * (1 - tintW) + ambB), 0, 255);
+      } else {
+        let nextS = s;
+        if (nextS > 0.82) {
+          nextS = nextS - (nextS - 0.78) * Math.min(1, sNorm * 1.1);
+        }
+        const hueBlend = (l < 0.38 ? 0.24 : 0.11) * sNorm;
+        let dH = hH - h;
+        if (dH > 180) dH -= 360;
+        if (dH < -180) dH += 360;
+        const nextH = hS > 0.05 ? h + dH * hueBlend : h;
+        const nextSWithAmb = nextS * (1 - hueBlend * 0.35) + hS * (hueBlend * 0.35);
+        [nr, ng, nb] = hslToRgb(nextH, clamp(nextSWithAmb, 0, 0.94), l);
+      }
+      packed = (nr << 16) | (ng << 8) | nb;
+      lut.set(key, packed);
     }
-
-    // Damp harsh neon saturation spikes (> 0.82) toward 0.78
-    let nextS = s;
-    if (nextS > 0.82) {
-      nextS = nextS - (nextS - 0.78) * Math.min(1, sNorm * 1.1);
-    }
-
-    // Blend hue slightly toward harmonize temperature (stronger in shadow crevices l < 0.38)
-    const hueBlend = (l < 0.38 ? 0.24 : 0.11) * sNorm;
-    let dH = hH - h;
-    if (dH > 180) dH -= 360;
-    if (dH < -180) dH += 360;
-    const nextH = hS > 0.05 ? h + dH * hueBlend : h;
-    const nextSWithAmb = nextS * (1 - hueBlend * 0.35) + hS * (hueBlend * 0.35);
-
-    const [nr, ng, nb] = hslToRgb(nextH, clamp(nextSWithAmb, 0, 0.94), l);
-    out[i] = nr;
-    out[i + 1] = ng;
-    out[i + 2] = nb;
+    out[i] = (packed >> 16) & 255;
+    out[i + 1] = (packed >> 8) & 255;
+    out[i + 2] = packed & 255;
   }
   return out;
 }
@@ -813,6 +848,7 @@ export function applyPaletteSmoothingToPixels(
 
 const MAX_LAYER_CACHE = 72;
 const processedLayerCache = new Map<string, HTMLCanvasElement>();
+const rawPixelCache = new WeakMap<HTMLImageElement, { data: Uint8ClampedArray; width: number; height: number }>();
 let scratchReadCanvas: HTMLCanvasElement | null = null;
 
 function getCacheEntry(key: string): HTMLCanvasElement | undefined {
@@ -836,6 +872,9 @@ function setCacheEntry(key: string, canvas: HTMLCanvasElement): void {
 
 function readImagePixels(img: HTMLImageElement): { data: Uint8ClampedArray; width: number; height: number } | null {
   if (typeof document === "undefined") return null;
+  const cached = rawPixelCache.get(img);
+  if (cached) return cached;
+
   const w = img.naturalWidth || img.width;
   const h = img.naturalHeight || img.height;
   if (!w || !h || !img.complete) return null;
@@ -854,7 +893,9 @@ function readImagePixels(img: HTMLImageElement): { data: Uint8ClampedArray; widt
   ctx.drawImage(img, 0, 0, w, h);
   try {
     const imgData = ctx.getImageData(0, 0, w, h);
-    return { data: imgData.data, width: w, height: h };
+    const entry = { data: new Uint8ClampedArray(imgData.data), width: w, height: h };
+    rawPixelCache.set(img, entry);
+    return entry;
   } catch {
     return null;
   }

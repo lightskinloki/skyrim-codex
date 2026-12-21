@@ -225,16 +225,12 @@ The Suite currently leans on a hand-authored `registry.json`/`annotations.json` 
 
 *Note: Networked combat will be a major update deployed during the next campaign hiatus to avoid disrupting active gameplay.*
 
-### Phase 9: Character Portrait & AI Art Generator *(Planned)*
-The goal is a cohesive, consistent art style for every character in the campaign.
+### Phase 9: Character Portrait & Layered Appearance Studio *(Shipped)*
+Every character has a crisp, cohesive pixel-art portrait with zero AI required by default — stored compactly as a `PortraitConfig` JSON referencing layers in `public/character-layers/catalog.json` so portraits travel cleanly on export/import.
 
-- [ ] `characterArt?: string` field on Character type — reserved now so existing exports stay compatible
-- [ ] Portrait slot on Character Card with placeholder and Generate button
-- [ ] **Guided Appearance Form:** Build/body type, hair, eyes, distinguishing features, demeanor, additional flavor
-- [ ] **Auto-Prompt Builder:** Combines form inputs with character sheet data into a structured prompt. Fixed style suffix appended to every generation for visual consistency across all characters.
-- [ ] **Live Prompt Preview:** Full constructed prompt shown and editable before generation
-- [ ] **Pollinations.ai Integration:** Free, no-API-key image generation via `https://image.pollinations.ai/prompt/{encoded_prompt}`
-- [ ] Portrait persists on export — generated URL saved to character JSON and survives import/export cycles
+- [x] **20-Rig Layered Portrait Engine:** All 10 Skyrim races (female & male) rendered live on a `764×1024` canvas with 15 fps idle animation, eyelid blinks, relief slices, ear depth sorting, Argonian horn overlays, Khajiit far-headgear splitting, and race-adapted beast helmets/crowns
+- [x] **Appearance Studio & Color Studio:** Swappable hair, beards, eyes, brows, warpaints, scars, crowns/helmets, cloaks, armor, and weapons with pixel-level palette remapping, skin-ramp matching, seam blending, and canonical equipment sync
+- [x] **Legacy AI Portrait Upscaler (`/legacy-creator`):** Preserved as an opt-in legacy route for players who want the old Stage 2 Google AI Mode upscaling step
 
 ---
 

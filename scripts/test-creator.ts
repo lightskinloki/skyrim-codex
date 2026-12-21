@@ -1,7 +1,8 @@
 // Checks for the creator's data and its artwork contract.
 // Run: npm run test:creator
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { inflateSync } from 'node:zlib';
 import { skills } from '@/data/skills';
 import { kits, STANDARD_ADVENTURERS_PACK, mergeWithStandardAdventurersPack } from '@/data/kits';
 import { officialEquipment } from '@/data/equipment';
@@ -1618,6 +1619,71 @@ function check(label: string, condition: boolean, detail = '') {
         `far=${kFarTask?.zDepth} helm=${kHelmTask?.zDepth} slice=${kHelmTask?.depthSlice}`,
       );
     }
+
+    // 4. Regression check: all canonical armor PNGs have an open transparent mid-throat window (y=625..675, x=375..445)
+    const paeth = (a: number, b: number, c: number) => {
+      const p = a + b - c;
+      const pa = Math.abs(p - a);
+      const pb = Math.abs(p - b);
+      const pc = Math.abs(p - c);
+      return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+    };
+    const countOpaqueBox = (buf: Buffer, x0: number, y0: number, x1: number, y1: number): number => {
+      const w = buf.readUInt32BE(16);
+      const h = buf.readUInt32BE(20);
+      const colorType = buf[25];
+      if (w !== 764 || h !== 1024 || colorType !== 6) return -1;
+      const idats: Buffer[] = [];
+      let off = 8;
+      while (off < buf.length) {
+        const len = buf.readUInt32BE(off);
+        const type = buf.subarray(off + 4, off + 8).toString('ascii');
+        if (type === 'IDAT') idats.push(buf.subarray(off + 8, off + 8 + len));
+        if (type === 'IEND') break;
+        off += 12 + len;
+      }
+      const raw = inflateSync(Buffer.concat(idats));
+      const bpp = 4;
+      const stride = w * bpp;
+      const prev = Buffer.alloc(stride);
+      const cur = Buffer.alloc(stride);
+      let opaque = 0;
+      let rOff = 0;
+      for (let y = 0; y < h && y < y1; y++) {
+        const f = raw[rOff++];
+        for (let i = 0; i < stride; i++) {
+          const x = raw[rOff + i];
+          const a = i >= bpp ? cur[i - bpp] : 0;
+          const b = prev[i];
+          const c = i >= bpp ? prev[i - bpp] : 0;
+          if (f === 0) cur[i] = x;
+          else if (f === 1) cur[i] = (x + a) & 255;
+          else if (f === 2) cur[i] = (x + b) & 255;
+          else if (f === 3) cur[i] = (x + ((a + b) >> 1)) & 255;
+          else cur[i] = (x + paeth(a, b, c)) & 255;
+        }
+        rOff += stride;
+        if (y >= y0) {
+          for (let px = x0; px < x1; px++) {
+            if (cur[px * 4 + 3] > 20) opaque++;
+          }
+        }
+        cur.copy(prev);
+      }
+      return opaque;
+    };
+    const canonArmDir = join(process.cwd(), 'public', 'character-layers', 'shared_parts', 'canonical_armor');
+    const armorPngs = readdirSync(canonArmDir).filter((f) => f.endsWith('.png')).sort();
+    const blockedThroat: string[] = [];
+    for (const f of armorPngs) {
+      const cnt = countOpaqueBox(readFileSync(join(canonArmDir, f)), 375, 625, 445, 675);
+      if (cnt < 0 || cnt >= 50) blockedThroat.push(`${f}(${cnt})`);
+    }
+    check(
+      `all ${armorPngs.length} canonical armors keep the mid-throat neck opening transparent (y=625..675, x=375..445)`,
+      armorPngs.length >= 60 && blockedThroat.length === 0,
+      blockedThroat.join(', '),
+    );
   }
 }
 

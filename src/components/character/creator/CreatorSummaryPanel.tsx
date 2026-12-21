@@ -83,6 +83,7 @@ export function CreatorSummaryPanel({
               <CharacterPortraitCanvas
                 portrait={portrait}
                 bodyBuild={portrait?.renderOptions?.bodyType}
+                animated={false}
                 fallbackRaceImage={race?.image}
                 fallbackAlt={race?.name || "Character preview"}
                 className="w-full h-full"

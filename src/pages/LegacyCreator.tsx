@@ -328,6 +328,7 @@ export default function LegacyCreator() {
             allowSkeletonSwitch={false}
             starterMode={true}
             selectedKit={creatorState.selectedKit}
+            legacyAiRender={true}
           />
         );
       case 5:

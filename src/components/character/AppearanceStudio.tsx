@@ -84,6 +84,7 @@ interface AppearanceStudioProps {
   starterMode?: boolean;
   selectedKit?: Kit | null;
   characterEquipment?: Equipment[];
+  legacyAiRender?: boolean;
 }
 
 const SLOT_DISPLAY_ORDER: Record<string, number> = {
@@ -139,6 +140,7 @@ export function AppearanceStudio({
   starterMode = false,
   selectedKit = null,
   characterEquipment,
+  legacyAiRender = false,
 }: AppearanceStudioProps) {
   const [catalog, setCatalog] = useState<PortraitCatalog | null>(null);
   const [activeTab, setActiveTab] = useState("presets");
@@ -150,6 +152,16 @@ export function AppearanceStudio({
     ...DEFAULT_RENDER_OPTIONS,
     ...(value?.renderOptions || {}),
   };
+
+  const tabsList = useMemo(
+    () =>
+      BASE_TABS.map((t) =>
+        t.id === "physique"
+          ? { ...t, label: legacyAiRender ? "Physique & Vibe" : "Physique" }
+          : t
+      ),
+    [legacyAiRender]
+  );
 
   useEffect(() => {
     let mounted = true;
@@ -195,7 +207,6 @@ export function AppearanceStudio({
   }
 
   const unlockAllRaces = Boolean(value.unlockAllRaces);
-  const tabsList = BASE_TABS;
 
   const enforceGearConstraints = (cfg: PortraitConfig): PortraitConfig => {
     let next = cfg;
@@ -217,6 +228,37 @@ export function AppearanceStudio({
     return next;
   };
 
+  const preserveStylingOnSwitch = (fresh: PortraitConfig): PortraitConfig => {
+    const sharedSlots = [
+      "16_headgear_horns.png",
+      "14_cloak_mantle.png",
+      "10_face_markings.png",
+      "04_body_markings.png",
+      "01b_weapon_back.png",
+      "01c_shield_back.png",
+    ] as const;
+    const nextSlots = { ...fresh.slots };
+    for (const key of sharedSlots) {
+      if (value.slots && Object.prototype.hasOwnProperty.call(value.slots, key)) {
+        nextSlots[key] = value.slots[key];
+      }
+    }
+    return enforceGearConstraints({
+      ...fresh,
+      slots: nextSlots,
+      tints: value.tints,
+      paletteOptions: value.paletteOptions,
+      backdropStyle: value.backdropStyle,
+      renderOptions: value.renderOptions,
+      earLayerOrder: value.earLayerOrder,
+      autoSyncEquipment: value.autoSyncEquipment,
+      unlockAllRaces: value.unlockAllRaces,
+      offhandWeaponUrl: value.offhandWeaponUrl,
+      weaponTint: value.weaponTint,
+      offhandWeaponTint: value.offhandWeaponTint,
+    });
+  };
+
   const handleGenderSwitch = (gender: "female" | "male") => {
     const nextChar =
       catalog.characters.find(
@@ -228,7 +270,7 @@ export function AppearanceStudio({
       starterMode: Boolean(starterMode),
       selectedKit: selectedKit ?? null,
     });
-    onChange(enforceGearConstraints({ ...fresh, renderOptions: value.renderOptions }));
+    onChange(preserveStylingOnSwitch(fresh));
   };
 
   const handleSkeletonSwitch = (charId: string) => {
@@ -239,7 +281,7 @@ export function AppearanceStudio({
       starterMode: Boolean(starterMode),
       selectedKit: selectedKit ?? null,
     });
-    onChange(enforceGearConstraints({ ...fresh, renderOptions: value.renderOptions }));
+    onChange(preserveStylingOnSwitch(fresh));
   };
 
   const handleApplyVariant = (variantId: string) => {
@@ -979,7 +1021,9 @@ export function AppearanceStudio({
                                   {unifiedCardTitle}
                                 </span>
                                 <Badge variant="outline" className="text-[10px]">
-                                  {isLockedStarterSlot ? "Kit Locked" : `${options.length} options`}
+                                  {isLockedStarterSlot
+                                    ? "Kit Locked"
+                                    : `${options.length} ${options.length === 1 ? "option" : "options"}`}
                                 </Badge>
                               </div>
                               {slotKey === "15_hair_front.png" && (
@@ -1041,7 +1085,7 @@ export function AppearanceStudio({
                                   </div>
                                 )}
 
-                                {meta.canHide && (
+                                {meta.canHide && options.length > 0 && (
                                   <Button
                                     size="sm"
                                     variant={currentUrl === null ? "default" : "outline"}
@@ -1133,7 +1177,9 @@ export function AppearanceStudio({
                               })}
                                 {filteredOptions.length === 0 && (
                                   <p className="col-span-full text-xs text-muted-foreground py-2 text-center">
-                                    No styles matching &ldquo;{slotSearch[slotKey]}&rdquo;
+                                    {options.length === 0
+                                      ? "Not available for this race."
+                                      : `No styles matching \u201c${slotSearch[slotKey]}\u201d`}
                                   </p>
                                 )}
                               </div>
@@ -1172,63 +1218,69 @@ export function AppearanceStudio({
                       </Button>
                     ))}
                   </div>
-                  <Input
-                    value={renderOptions.customBodyNote || ""}
-                    onChange={(e) => updateRenderOptions({ customBodyNote: e.target.value })}
-                    placeholder="Optional physique details (e.g., towering, stout, narrow shoulders)..."
-                    className="h-8 text-xs"
-                  />
+                  {legacyAiRender && (
+                    <Input
+                      value={renderOptions.customBodyNote || ""}
+                      onChange={(e) => updateRenderOptions({ customBodyNote: e.target.value })}
+                      placeholder="Optional physique details (e.g., towering, stout, narrow shoulders)..."
+                      className="h-8 text-xs"
+                    />
+                  )}
                 </Card>
 
-                <Card className="p-3 border-border space-y-2">
-                  <Label className="text-xs font-semibold uppercase tracking-wider text-primary block">
-                    Facial Expression &amp; Demeanor
-                  </Label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {(Object.keys(EXPRESSION_DESCRIPTIONS) as PortraitRenderExpression[]).map((key) => (
-                      <Button
-                        key={key}
-                        size="sm"
-                        variant={renderOptions.expression === key ? "default" : "outline"}
-                        className="h-7 text-xs px-2.5"
-                        onClick={() => updateRenderOptions({ expression: key })}
-                      >
-                        {EXPRESSION_DESCRIPTIONS[key].label}
-                      </Button>
-                    ))}
-                  </div>
-                  <Input
-                    value={renderOptions.customExpressionNote || ""}
-                    onChange={(e) => updateRenderOptions({ customExpressionNote: e.target.value })}
-                    placeholder="Optional expression detail (e.g., clenched jaw, sly grin, fierce focus)..."
-                    className="h-8 text-xs"
-                  />
-                </Card>
+                {legacyAiRender && (
+                  <>
+                    <Card className="p-3 border-border space-y-2">
+                      <Label className="text-xs font-semibold uppercase tracking-wider text-primary block">
+                        Facial Expression &amp; Demeanor
+                      </Label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(Object.keys(EXPRESSION_DESCRIPTIONS) as PortraitRenderExpression[]).map((key) => (
+                          <Button
+                            key={key}
+                            size="sm"
+                            variant={renderOptions.expression === key ? "default" : "outline"}
+                            className="h-7 text-xs px-2.5"
+                            onClick={() => updateRenderOptions({ expression: key })}
+                          >
+                            {EXPRESSION_DESCRIPTIONS[key].label}
+                          </Button>
+                        ))}
+                      </div>
+                      <Input
+                        value={renderOptions.customExpressionNote || ""}
+                        onChange={(e) => updateRenderOptions({ customExpressionNote: e.target.value })}
+                        placeholder="Optional expression detail (e.g., clenched jaw, sly grin, fierce focus)..."
+                        className="h-8 text-xs"
+                      />
+                    </Card>
 
-                <Card className="p-3 border-border space-y-2">
-                  <Label className="text-xs font-semibold uppercase tracking-wider text-primary block">
-                    Age &amp; Weathering
-                  </Label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {(Object.keys(AGE_DESCRIPTIONS) as PortraitRenderAge[]).map((key) => (
-                      <Button
-                        key={key}
-                        size="sm"
-                        variant={renderOptions.age === key ? "default" : "outline"}
-                        className="h-7 text-xs px-2.5"
-                        onClick={() => updateRenderOptions({ age: key })}
-                      >
-                        {AGE_DESCRIPTIONS[key].label}
-                      </Button>
-                    ))}
-                  </div>
-                  <Input
-                    value={renderOptions.customAgeNote || ""}
-                    onChange={(e) => updateRenderOptions({ customAgeNote: e.target.value })}
-                    placeholder="Optional weathering details (e.g., frostbite scars, ash-worn skin)..."
-                    className="h-8 text-xs"
-                  />
-                </Card>
+                    <Card className="p-3 border-border space-y-2">
+                      <Label className="text-xs font-semibold uppercase tracking-wider text-primary block">
+                        Age &amp; Weathering
+                      </Label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(Object.keys(AGE_DESCRIPTIONS) as PortraitRenderAge[]).map((key) => (
+                          <Button
+                            key={key}
+                            size="sm"
+                            variant={renderOptions.age === key ? "default" : "outline"}
+                            className="h-7 text-xs px-2.5"
+                            onClick={() => updateRenderOptions({ age: key })}
+                          >
+                            {AGE_DESCRIPTIONS[key].label}
+                          </Button>
+                        ))}
+                      </div>
+                      <Input
+                        value={renderOptions.customAgeNote || ""}
+                        onChange={(e) => updateRenderOptions({ customAgeNote: e.target.value })}
+                        placeholder="Optional weathering details (e.g., frostbite scars, ash-worn skin)..."
+                        className="h-8 text-xs"
+                      />
+                    </Card>
+                  </>
+                )}
               </div>
             </ScrollArea>
           </TabsContent>

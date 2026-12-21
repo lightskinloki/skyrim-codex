@@ -22,7 +22,7 @@ These govern every feature decision. Read `README.md` for full detail.
 2. **GM Vision** — The GM's only job at the table is to decide what happens. The app handles everything else.
 3. **Mirror Principle** — Every AI feature has an excellent non-AI equivalent built first. AI is opt-in enhancement, never a requirement.
 4. **Privacy by Design** — All AI runs locally in-browser (WebLLM/Transformers.js). No data ever leaves the device. No API keys. This is architectural, not a policy promise.
-5. **User-Account / `$0` Server Cost Mandate (Stage 2 Portraits)** — Stage 2 portrait finalization runs strictly through the user's own browser Google session via Google Search AI Mode (`Nano Banana`) and the Chrome companion extension (`render-bridge-extension/`). NEVER add server-side AI endpoints, paid/developer-billed API bindings (e.g., Cloudflare Workers AI, OpenAI, or shared Gemini API keys), or global quota pools charged to the project owner.
+5. **User-Account / `$0` Server Cost Mandate (Legacy AI Stage 2 Portraits)** — The default Character Creator renders layered pixel-art portraits live 100% client-side with no AI required. The opt-in legacy AI upscaling flow (`/legacy-creator`, Stage 2) runs strictly through the user's own browser Google session via Google Search AI Mode (`Nano Banana`) and the Chrome companion extension (`render-bridge-extension/`). NEVER add server-side AI endpoints, paid/developer-billed API bindings (e.g., Cloudflare Workers AI, OpenAI, or shared Gemini API keys), or global quota pools charged to the project owner.
 6. **Director Approval Before Architectural Changes** — The project owner is the director. NEVER switch image models, rewrite prompt schemas, alter backend/billing bindings, or push UX/architectural pivots without first discussing options, costs, and trade-offs with the owner and getting explicit approval. If a step requires owner credentials/action (e.g., Chrome Web Store publish), stop and state that plainly.
 
 ---
@@ -167,6 +167,50 @@ onUpdateCharacter({ ...character, usedAbilities: newUsed });
 ---
 
 ## Current State
+
+**Scene workspace — 2026-12-19:** Live Play and Forge rehearsal now render one
+complete scene through `SceneWorkspaceView` (the `FlowRunsheetView` export remains
+compatible). Stops do not paginate. Responses and director nodes open in place;
+same-scene search reveals ancestors and cross-scene references leave the scene
+mounted. Scene context is editable in Forge. Per-campaign/module runtime state,
+records, promises, findings and drafts use `utils/sceneWorkspace.ts`; old flow
+saves migrate without overwriting their key. JSON import/export preserves context,
+block placement and separated GM handout text. Generated campaign data, combat IDs,
+networking and player sheets are unchanged. Read `docs/GM-LIVE-FLOW.md` for the
+current model; the older moment-page notes below are historical. No commit/push
+or hosted publication was requested in this work turn.
+
+Verification on 19 December: application TypeScript check, production build,
+14 workspace state/source tests, 14 legacy-flow compatibility checks and all
+11 isolated-browser scenarios passed. Browser checks include the actual
+Ivarstead scene, nested answers, reading return, refresh, legacy migration,
+position export/import, deferred promises, unfinished drafts, inline director
+state, Forge parity and optional-widget read-only safety. Artifacts/report:
+`C:/Users/fbrown/.codex/worktrees/8d78/Frogs-5-skyrim/scratch/workspace-tests/`.
+The workspace itself fits 1024/736/360px; the pre-existing GM application header
+still causes 45px document overflow at 360px. Do not call the whole mobile app
+fixed. The first real Ivarstead run remains the table-usability test.
+Final audit added eight passing browser regressions: malformed JSON and malformed
+v2 save preservation, independent legacy fallback, closed director-answer search,
+mustSayNote retention, reference-parent inheritance, and safe optional-director
+search in Live/rehearsal. Damaged saved payloads block automatic writes and expose
+a visible recovery warning; malformed imports are rejected. Final typecheck and
+production build passed after these fixes.
+The final combined browser rerun also passed all 19 scenarios with zero failures
+or page errors. `workspace-browser-test.json` is that final report; the eight-case
+review report is preserved as `workspace-browser-review-eight.json`.
+
+**Live navigation — 2026-12-17:** Live Play and Forge Try it out now share
+`FlowRunsheetView`, backed by `utils/moduleFlow.ts`. The ordered scene blocks
+remain authoritative; optional `module.flow` (version1/start/groups) and
+`block.flow` (title/breakAfter) are native, editable metadata. Export/import
+module JSON is lossless; legacy markdown is not. Migration preserves flow.
+Live cursor, preview and Played are separate; progress persists per campaign
+and module. Preview/practice/source inspection do not mount live encounter or
+director persistence hooks. Existing combat/character data and IDs stay intact.
+Full design/limits: `docs/GM-LIVE-FLOW.md`. Tests: `scripts/test-flow.ts` and
+`scripts/test-flow-browser.cjs`. This work is local; no commit/push/deploy.
+The existing dirty `src/data/bleedingStairReturn.ts` was preserved unchanged.
 
 **Current session edition — 2026-12-09:** `src/data/bleedingStairReturn.ts`
 exports `bleeding-return:finale-2026-12-09`, titled
