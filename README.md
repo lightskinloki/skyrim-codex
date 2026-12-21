@@ -1,3 +1,5 @@
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+
 # Skyrim TTRPG Character Manager
 
 Welcome to the official Character Manager for the Skyrim TTRPG! This web application is a comprehensive digital companion for both players and GMs — built to let everyone at the table stay immersed in the story instead of hunting through rulebooks.
